@@ -5,10 +5,19 @@ import { CmpSheet } from '../../notation/sheet.js';
 import { Cmp, extend } from '../../app/cmp.js';
 
 extend(Cmp, {
+  // Index into KEYS / KEY_TONIC for a key signature. Keys stored without an idx (Play songs,
+  // Reps, a fresh score, Sight-Read, older saves) are matched by name, then by accidentals.
+  _keyIdx(ks){
+    if(ks && typeof ks.idx==='number') return ks.idx;
+    const K=this.KEYS||[], n=ks&&ks.name;
+    let i=K.findIndex(k=>k.name===n||k.rel===n);
+    if(i<0&&ks) i=K.findIndex(k=>k.acc===(ks.acc||0)&&(k.type===ks.type||!ks.acc));
+    return i<0?0:i;
+  },
   _enterPitchMode(){
     if(!this._clef||!this._keysig){Toast.show({ic:'⚠',title:'Pick clef and key first',sub:'',type:'e'});return;}
     // Initialize all non-rest notes to tonic staffPos if they don't already have one set
-    const tonicSP=CmpSheet._tonicStaffPos(this._clef,this._keysig.idx);
+    const tonicSP=CmpSheet._tonicStaffPos(this._clef,this._keyIdx(this._keysig));
     this.notes.forEach(n=>{
       if(!n.rest&&typeof n.staffPos!=='number') n.staffPos=tonicSP;
       if(!n.rest&&typeof n.acc!=='number') n.acc=null;
@@ -86,8 +95,8 @@ extend(Cmp, {
   _buildPitchButtons(){
     const row=document.getElementById('cmp-pitch-row');
     if(!row||!this._clef||!this._keysig)return;
-    let tonicSP=CmpSheet._tonicStaffPos(this._clef,this._keysig.idx);
-    let tonicLetter=CmpSheet.KEY_TONIC[this._keysig.idx].l;
+    let tonicSP=CmpSheet._tonicStaffPos(this._clef,this._keyIdx(this._keysig));
+    let tonicLetter=CmpSheet.KEY_TONIC[this._keyIdx(this._keysig)].l;
     // For minor keys: tonic is the 6th degree of the relative major (down 2 letter steps)
     if(!this._keysig.major){
       const NL=['C','D','E','F','G','A','B'];

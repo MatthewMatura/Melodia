@@ -212,8 +212,8 @@ extend(Cmp, {
       if(!this._clef||!this._keysig){Toast.show({ic:'🎼',title:'Pick a Clef and Tonic First',sub:'',type:'e'});return;}
       // Multi-measure melody surprise: if measures are selected, re-pitch only those
       const _melSingleMi=_melSingleMiEarly; // now an array of mi values or null
-      let tonicSP=CmpSheet._tonicStaffPos(this._clef,this._keysig.idx);
-      let tonicLetter=CmpSheet.KEY_TONIC[this._keysig.idx].l;
+      let tonicSP=CmpSheet._tonicStaffPos(this._clef,this._keyIdx(this._keysig));
+      let tonicLetter=CmpSheet.KEY_TONIC[this._keyIdx(this._keysig)].l;
       if(!this._keysig.major){
         const NL=['C','D','E','F','G','A','B'];
         const majIdx=NL.indexOf(tonicLetter);
