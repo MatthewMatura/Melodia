@@ -1,0 +1,51 @@
+/* Mojo Studios: Reset, base design tokens, page and view basics. */
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;}
+
+/* ===== TOKENS ===== */
+:root{
+color-scheme:dark;
+--bg:#0a0a0b;
+--surf:#151519;
+--surf2:#1e1e22;
+--red:#e8142a;
+--red2:rgba(232,20,42,.28);
+--gold:#f5c518;
+--gold2:rgba(245,197,24,.22);
+--jade:#00d97e;
+--jade2:rgba(0,217,126,.22);
+--ink:#f4f4f6;
+--dim:rgba(244,244,246,.55);
+--dimmer:rgba(244,244,246,.22);
+--gR:0 0 14px rgba(232,20,42,.6);
+--gG:0 0 14px rgba(245,197,24,.6);
+--gJ:0 0 14px rgba(0,217,126,.6);
+}
+
+/* ===== BASE ===== */
+body{
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+letter-spacing:-.005em;
+background-color:#0a0a0b;background-color:var(--bg);
+color:#f4f4f6;color:var(--ink);
+-webkit-font-smoothing:antialiased;
+-webkit-tap-highlight-color:transparent;
+touch-action:manipulation;
+}
+
+/* ===== VIEWS ===== */
+.view{
+position:fixed;top:0;left:0;right:0;bottom:0;
+display:none;flex-direction:column;overflow-y:auto;
+-webkit-overflow-scrolling:touch;
+}
+.view.active{display:flex;}
+#view-compose.active{display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#view-compose{background:radial-gradient(ellipse at top,#2f2f37 0%,#1b1b1e 40%,#0e0e10 100%);}
+#cmp-s3{background:transparent;display:flex;flex-direction:column;}
+#cmp-s3 .cmp-topbar{background:#151519;flex-shrink:0;}
+#cmp-s3 .cmp-tabs{background:#151519 !important;flex-shrink:0;}
+#cmp-s3 .cmp-input-area{background:transparent !important;}
+#cmp-s3 .cmp-staff-wrap{background:transparent !important;}
+

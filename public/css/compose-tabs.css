@@ -1,0 +1,263 @@
+/* Mojo Studios: Compose tabs (Rhythm, Melody, Parts, Harmony), pickers, Play mode, button rows. */
+/* Phase 1: Clef + Key pickers + Melody page shell */
+.cmp-clef-grid{display:flex;flex-wrap:wrap;gap:14px;padding:8px 16px 24px;justify-content:center;}
+.cmp-clef-btn{background:#151519;border:2px solid rgba(255,255,255,.1);border-radius:14px;width:130px;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#f5c518;font-family:inherit;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:10px;}
+.cmp-clef-btn:active{transform:scale(.96);background:rgba(245,197,24,.18);}
+.cmp-clef-glyph{font-size:64px;line-height:1;color:#f5c518;font-family:'Apple Symbols','Bravura','Times New Roman',serif;}
+.cmp-cof-wrap{display:flex;justify-content:center;align-items:center;padding:8px 16px 8px;}
+.cmp-cof{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.cmp-cof .cof-wedge{fill:#151519;stroke:rgba(245,197,24,.35);stroke-width:1.5;transition:fill 120ms;}
+.cmp-cof .cof-wedge.inner{fill:#101013;}
+.cmp-cof .cof-wedge:active{fill:#f5c518;}
+.cmp-cof text{fill:#f4f4f6;font-weight:700;font-family:inherit;text-anchor:middle;dominant-baseline:central;pointer-events:none;}
+.cmp-cof .cof-acc{fill:#f5c518;font-size:9px;}
+.cmp-mel-placeholder{padding:60px 30px;text-align:center;color:#f4f4f6;font-size:18px;line-height:1.6;letter-spacing:.1em;}
+/* Phase 2 reserve: pitch UI styles (used in s6) */
+.cmp-pitch-row{display:flex;flex-wrap:wrap;gap:5px;}
+.cmp-compose-title{font-size:14px;font-weight:700;color:#f5c518;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;flex-shrink:0;}
+.cmp-pitch-btn{min-width:38px;padding:8px 4px;border-radius:8px;border:2px solid rgba(244,244,246,.22);border:2px solid var(--dimmer);background:#fff;color:#151519;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;}
+.cmp-pitch-btn:active,.cmp-pitch-btn.on{background:#f5c518;color:#151519;border-color:#f5c518;}
+.cmp-pitch-btn .pb-acc{font-size:11px;opacity:.7;}
+.cmp-pitch-btn .pb-deg{font-size:8px;opacity:.55;letter-spacing:.1em;font-weight:700;}
+.cmp-pitchmode-btn{padding:9px 16px;border-radius:9px;border:2px solid #f5c518;background:#151519;color:#f5c518;font-family:inherit;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.cmp-pitchmode-btn.chromatic{border-color:#e8142a;color:#e8142a;background:rgba(232,20,42,.08);}
+.cmp-giraffe{display:block;}
+/* Phase 6B: visibility gate driven solely by tab classes (.pitch-mode rules retired) */
+/* Phase 6A: tab system — parallel to pitch-mode, will become the sole driver next phase */
+/* Phase 6B fix: visibility instead of display so hidden elements keep their layout slot
+and the staff position cannot shift when toggling tabs. */
+/* tab visibility now driven by display:none on inactive sections (above). */
+/* dead topbar/input-mid mascot swap rules removed */
+.cmp-tabs{display:flex;gap:6px;padding:0 12px;background:#151519;}
+.sightread-controls{display:none;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;padding:14px 12px;}
+.cmp-reps-bar{display:none}
+#cmp-s3.repsmode .cmp-reps-bar{display:flex;flex-direction:column;gap:8px;padding:12px 14px 6px;position:relative}
+.reps-mascot{position:absolute;top:4px;right:12px;pointer-events:none;z-index:1;line-height:0}
+.reps-mascot svg{height:96px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+#cmp-s3.repsmode .reps-row{padding-right:104px}
+#cmp-s3.repsmode .cmp-tabs{display:none}
+#cmp-s3.repsmode .sightread-controls{display:none}
+#cmp-s3.repsmode .cmp-play-toolbox{display:none !important}
+#cmp-s3.repsmode .cmp-approve-btn,#cmp-s3.repsmode .cmp-flag-btn,#cmp-s3.repsmode .cmp-easy-btn,#cmp-s3.repsmode .cmp-play-edit,#cmp-s3.repsmode .cmp-submit-btn{display:none !important}
+.reps-row{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.reps-row::-webkit-scrollbar{display:none}
+.reps-types{justify-content:center}
+.reps-type{flex:0 0 auto;background:#1e1e22;border:1.5px solid rgba(244,244,246,.18);color:#f4f4f6;font-weight:600;font-size:14px;border-radius:12px;padding:9px 20px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.reps-type.on{background:linear-gradient(135deg,#f5c518,#e0a800);border-color:#f5c518;color:#1a1400}
+.reps-lbl{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:rgba(244,244,246,.45);margin-top:2px}
+.reps-key{flex:0 0 auto;min-width:46px;background:#1e1e22;border:1.5px solid rgba(244,244,246,.16);color:#f4f4f6;font-weight:600;font-size:14px;border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.reps-key.on{background:rgba(245,197,24,.18);border-color:rgba(245,197,24,.7);color:#f5c518}
+.reps-opts{justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.reps-optgroup{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;flex:0 1 auto}
+.reps-optgroup-r{margin-left:auto}
+.reps-opt{flex:0 0 auto;background:#1e1e22;border:1.5px solid rgba(244,244,246,.16);color:#f4f4f6;font-weight:600;font-size:13px;border-radius:10px;padding:0 13px;min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.reps-opt.on{background:rgba(245,197,24,.18);border-color:rgba(245,197,24,.7);color:#f5c518}
+.reps-opt:active{transform:scale(.95)}
+.reps-opt:disabled{opacity:.32;cursor:default}
+.reps-opt.reps-oct{background:rgba(245,197,24,.14);border-color:rgba(245,197,24,.5)}
+.reps-div{width:1px;height:24px;background:rgba(244,244,246,.18);margin:0 4px;flex:0 0 auto}
+.reps-surprise{flex:0 0 auto;background:linear-gradient(135deg,#f5c518,#e0a800);border:none;color:#1a1400;font-weight:700;font-size:13px;border-radius:10px;padding:0 15px;min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.reps-surprise:active{transform:scale(.95)}
+.reps-menu{flex:0 0 auto;background:#1e1e22;border:1.5px solid rgba(244,244,246,.16);color:#f4f4f6;font-weight:600;font-size:13px;border-radius:10px;padding:0 14px;min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.reps-reroll{background:rgba(245,197,24,.14);border-color:rgba(245,197,24,.5)}
+.reps-menu:active{transform:scale(.96)}
+.reps-menu-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}
+.reps-menu-lbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#f5c518;font-weight:700;line-height:1}
+.reps-opts{align-items:flex-start}
+#cmp-s3.repsmode .cmp-lib-btn{display:none!important}
+.reps-modal-ov{position:fixed;inset:0;background:rgba(6,6,14,.72);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;-webkit-tap-highlight-color:transparent}
+.reps-modal{background:#1c1c20;border:1px solid rgba(255,255,255,.1);border-radius:18px;max-width:440px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.reps-modal-hd{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;color:#f5c518;padding:16px 18px;border-bottom:1px solid rgba(244,244,246,.12);position:sticky;top:0;background:#1c1c20}
+.reps-modal-x{background:none;border:none;color:#f4f4f6;font-size:18px;cursor:pointer;opacity:.7;padding:2px 6px}
+.reps-modal-body{padding:14px 16px 18px}
+.reps-modal-sec{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:rgba(244,244,246,.45);margin:14px 2px 8px}
+.reps-modal-sec:first-child{margin-top:0}
+.reps-modal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.reps-modal-opt{background:#27272c;border:1.5px solid rgba(244,244,246,.16);color:#f4f4f6;font-weight:600;font-size:14px;border-radius:11px;padding:13px 10px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.reps-modal-opt:active{transform:scale(.96)}
+.reps-modal-opt.on{background:linear-gradient(135deg,#f5c518,#e0a800);border-color:#f5c518;color:#1a1400}
+.sightread-controls .cmp-edit-btn,.sightread-controls .cmp-surprise-btn{flex:0 0 auto;min-width:118px;}
+.cmp-sr-randbtn{display:none;margin:10px 16px 2px;padding:12px 14px;border-radius:10px;border:2px solid rgba(245,197,24,.5);background:rgba(245,197,24,.08);color:#f5c518;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;width:calc(100% - 32px);-webkit-tap-highlight-color:transparent;}
+.cmp-saves-modal.sr-mode .cmp-sr-randbtn{display:block;}
+.cmp-sr-randbtn.on{background:rgba(245,197,24,.24);}
+#cmp-s3.sightread .sightread-controls{padding:10px 12px 4px;}
+#cmp-s3.sightread .cmp-input-area{min-height:0;}
+#cmp-s3.sightread .cmp-input-left{min-height:0;}
+.sightread-rand{display:none;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:0 12px 12px;}
+#cmp-s3.sightread .sightread-rand{display:flex;}
+.sr-rand-label{font-size:12px;font-weight:600;color:rgba(244,244,246,.6);}
+.sr-rand-chip{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:rgba(244,244,246,.72);border-radius:14px;padding:6px 14px;font-weight:600;font-size:12px;cursor:pointer;}
+.sr-rand-chip.on{background:rgba(245,197,24,.18);border-color:rgba(245,197,24,.55);color:#f5c518;}
+#cmp-s3.sightread .sightread-controls{display:flex;}
+#cmp-s3.sightread .cmp-tabs{display:none;}
+#cmp-s3.sightread .cmp-tools-row{display:none !important;}
+#cmp-s3.sightread .cmp-input-mid{display:none;}
+#cmp-s3.sightread .cmp-input-area{flex-direction:column;align-items:stretch;}
+#cmp-s3.sightread .cmp-staff-wrap{width:auto;align-self:stretch;}
+#cmp-s3.sightread .rhythm-only .cmp-notes-left{display:none;}
+#cmp-s3.sightread .pitch-only,#cmp-s3.sightread .parts-only,#cmp-s3.sightread .harmony-only{display:none !important;}
+/* ===== Play mode: the compose view stripped to playback-only until the Edit icon is tapped ===== */
+.cmp-play-edit{display:none;}
+#cmp-s3.playmode .cmp-play-edit{display:inline-flex;align-items:center;gap:5px;}
+#cmp-s3.playmode .cmp-submit-btn,#cmp-s3.playmode #cmp-admin-btn{display:none !important;}
+#cmp-s3.playmode:not(.editing) .cmp-tabs{display:none !important;}
+#cmp-s3.playmode:not(.editing) .cmp-tools-row{display:none !important;}
+.cmp-play-toolbox{display:none;}
+#cmp-s3.playmode:not(.editing) .cmp-play-toolbox{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 16px 12px;}
+#cmp-s3.playmode:not(.editing) .cmp-play-toolbox .cmp-edit-btn{flex:0 0 auto;min-width:130px;}
+#cmp-s3.playmode:not(.editing) .cmp-play-toolbox .cmp-play-reset{min-width:0;padding-left:14px;padding-right:14px;}
+.cmp-play-step{display:inline-flex;align-items:center;gap:5px;background:#1e1e22;border:1.5px solid rgba(244,244,246,.16);border-radius:12px;padding:4px 9px;}
+.cmp-play-step-lbl{font-size:11px;font-weight:600;color:#9a948a;margin-right:1px;white-space:nowrap;letter-spacing:.02em;}
+.cmp-play-step-btn{width:27px;height:27px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:#101013;color:#f5c518;font-size:19px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;padding:0;}
+.cmp-play-step-btn:active{transform:scale(.9);}
+.cmp-play-step-val{min-width:26px;text-align:center;font-weight:700;color:#f4f4f6;font-size:14px;font-variant-numeric:tabular-nums;}
+#cmp-semi-step{position:relative;}
+.cmp-nudge-toast{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%) translateY(-4px);background:#f5c518;color:#101013;font-weight:700;font-size:12px;padding:4px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.45);}
+.cmp-nudge-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.cmp-sheet-title{display:none;}
+#cmp-s3.playmode:not(.editing) .cmp-sheet-title{display:block;text-align:center;font-size:24px;font-weight:700;color:#f4f4f6;padding:14px 14px 6px;line-height:1.15;}
+#cmp-s3.playmode:not(.editing) .cmp-staff-wrap{min-height:46vh;justify-content:center;}
+.cmp-topbar-left{display:flex;align-items:center;gap:8px;}
+.cmp-lib-btn{display:none;}
+#cmp-s3.playmode .cmp-lib-btn{display:inline-flex;align-items:center;}
+#cmp-s3.playmode:not(.editing) .rhythm-only,
+#cmp-s3.playmode:not(.editing) .pitch-only,
+#cmp-s3.playmode:not(.editing) .parts-only,
+#cmp-s3.playmode:not(.editing) .harmony-only{display:none !important;}
+#cmp-s3.playmode.editing .cmp-play-edit{background:rgba(57,255,20,.16);border-color:rgba(57,255,20,.5);color:#bfffb0;}
+.cmp-easy-btn{display:none;}
+.cmp-flag-btn{display:none;}
+#cmp-s3.playmode:not(.editing) .cmp-flag-btn{display:inline-flex;align-items:center;gap:5px;}
+.cmp-flag-btn.on{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.5);color:#ffb0b0;}
+#cmp-s3.playmode.has-easy:not(.editing) .cmp-easy-btn{display:inline-flex;align-items:center;gap:5px;}
+.cmp-hdr-actions{display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.cmp-hdr-btn{flex:0 0 auto !important;padding:7px 9px !important;font-size:11px !important;}
+/* dead topbar mascot rules removed */
+.cmp-tempo-row .cmp-triplet-btn{flex:0 0 auto;}
+#cmp-s3 .cmp-songtitle-inline{flex:1 1 auto;min-width:0;width:auto;max-width:240px;padding:6px 10px;font-size:12px;}
+#cmp-s3 .rhythm-only .cmp-nbtn{padding:5px 4px 4px;min-width:34px;border-radius:8px;}
+#cmp-s3 .rhythm-only .cmp-nbtn svg{width:24px;height:24px;}
+#cmp-s3 .rhythm-only .cmp-nbtn-lbl{font-size:7px;}
+/* superseded by #cmp-s3 .rhythm-only.cmp-rhythm-stack rules above */
+.cmp-staff-spacer{height:14px;flex-shrink:0;}
+.cmp-zoom-btn .cmp-meas-ic{display:inline-block;width:14px;height:9px;border:1.5px solid currentColor;border-radius:1px;vertical-align:-1px;position:relative;}
+.cmp-zoom-btn .cmp-meas-ic.add::after{content:'+';position:absolute;top:-9px;right:-7px;font-size:11px;line-height:1;font-weight:700;color:currentColor;}
+.cmp-zoom-btn .cmp-meas-ic.rem::after{content:'−';position:absolute;top:-9px;right:-7px;font-size:11px;line-height:1;font-weight:700;color:currentColor;}
+.cmp-songtitle-inline{flex:1 1 auto;min-width:0;width:auto;padding:8px 12px;font-size:13px;font-weight:600;text-align:center;}
+#cmp-s3 .cmp-input-left > .parts-only{min-width:0;}
+/* old #cmp-s3 .rhythm-only flex-row rules removed — stack rules at top win now */
+#cmp-s3 .pitch-only{display:flex;align-items:center;gap:8px;}
+#cmp-s3 .pitch-only .cmp-pitch-row{flex:1 1 auto;min-width:0;}
+#cmp-s3 .pitch-only .cmp-pitchmode-btn{flex:0 0 auto;}
+#cmp-s3 .melody-toprow #cmp-pitchmode-btn{flex:0 0 auto;padding:8px 12px;font-size:11px;}
+#cmp-s3 .parts-only{display:flex;align-items:center;gap:8px;}
+.cmp-tab{flex:1;padding:6px 10px;border-radius:0 0 10px 10px;border:2px solid #2f2e36;border-top:none;background:#151519;color:#888;font-family:inherit;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s;}
+#cmp-s3.tab-rhythm .cmp-tab-rhythm{background:linear-gradient(135deg,#003d8a,#0066dd);color:#fff;border-color:#0066dd;}
+#cmp-s3.tab-melody .cmp-tab-melody{background:linear-gradient(135deg,#005c3a,#00d97e);color:#fff;border-color:#00d97e;}
+#cmp-s3.tab-parts .cmp-tab-parts{background:linear-gradient(135deg,#4a148c,#9c27b0);color:#fff;border-color:#9c27b0;}
+#cmp-s3.tab-harmony .cmp-tab-harmony{background:linear-gradient(135deg,#6b3300,#e8942a);color:#fff;border-color:#e8942a;}
+#cmp-s3.tab-playtime .cmp-tab-playtime{background:linear-gradient(135deg,#1a5c00,#4caf50);color:#fff;border-color:#4caf50;}
+/* obsolete grid-area / visibility rules removed */
+/* old conflicting rhythm-only flex-row rules removed — see lines 141-145 for stack rules */
+.cmp-input-left > .parts-only{min-width:0;}
+.cmp-parts-list{display:flex;flex-direction:column;gap:5px;max-height:140px;overflow-y:auto;}
+.cmp-part-row{padding:8px 12px;border-radius:7px;border:2px solid rgba(244,244,246,.22);background:#151519;color:#f4f4f6;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;}
+.cmp-part-row.active{border-color:#9c27b0;background:rgba(156,39,176,.18);color:#fff;}
+/* === Tab-specific beaver poses === */
+.cmp-beaver.bvr-rhythm .bvr-arm-r{transform:rotate(-55deg) translate(-2px,-10px);}
+.cmp-beaver.bvr-rhythm .bvr-arm-l{transform:rotate(55deg) translate(2px,-10px);}
+.cmp-beaver.bvr-rhythm .bvr-body{transform:rotate(-2deg);}
+.cmp-beaver.bvr-melody .bvr-arm-r{transform:rotate(-95deg) translate(-3px,-8px);}
+.cmp-beaver.bvr-melody .bvr-arm-l{transform:rotate(15deg) translate(0,-2px);}
+.cmp-beaver.bvr-melody .bvr-body{animation:bvrSing 1.8s ease-in-out infinite;transform-origin:50% 100%;}
+@keyframes bvrSing{0%,100%{transform:translateY(0);}50%{transform:translateY(-2px) rotate(-1deg);}}
+.cmp-beaver.bvr-parts .bvr-arm-r{transform:rotate(-30deg) translate(-2px,-4px);}
+.cmp-beaver.bvr-parts .bvr-arm-l{transform:rotate(30deg) translate(2px,-4px);}
+.cmp-beaver.bvr-parts .bvr-body{transform:rotate(1deg);}
+/* Playtime laying-down beaver */
+.cmp-beaver.bvr-playtime{transform:rotate(-72deg);transform-origin:50% 60%;}
+.cmp-beaver.bvr-playtime .bvr-arm-r{transform:rotate(-25deg) translate(-3px,-2px);}
+.cmp-beaver.bvr-playtime .bvr-arm-l{transform:rotate(20deg) translate(2px,-1px);}
+.cmp-playbar-mascot{flex:0 0 auto;}
+/* === Rhythm tab Notes/Rests labels === */
+.cmp-rhythm-grouplabel{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#f5c518;font-weight:700;margin-bottom:8px;line-height:1;}
+.cmp-rhythm-notegroup,.cmp-rhythm-restgroup{display:flex;flex-direction:column;flex:0 0 auto;}
+.cmp-rhythm-notegroup{margin-right:10px;}
+.cmp-rhythm-mainrow .cmp-rhythm-notegroup .cmp-note-row,
+.cmp-rhythm-mainrow .cmp-rhythm-restgroup .cmp-note-row{padding-bottom:0;}
+/* === Melody tab single-row layout: Clef | Key | Diatonic | pitches === */
+#cmp-s3 .pitch-only .cmp-rhythm-mainrow.melody-toprow{flex-wrap:wrap;align-items:center;gap:6px;}
+#cmp-s3 .pitch-only .cmp-rhythm-mainrow.melody-toprow #cmp-pitch-row{flex:1 1 auto;min-width:0;}
+/* === Parts tab align top with melody top row === */
+#cmp-s3 .parts-only > .cmp-notes-left,
+#cmp-s3 .pitch-only > .cmp-notes-left{justify-content:flex-start;align-self:stretch;}
+#cmp-s3 .parts-only .cmp-melody-actions{padding-top:0;}
+/* === Harmony tab === */
+#cmp-s3 .harmony-only{display:flex;flex-direction:column;gap:6px;padding:6px 0 0;}
+.cmp-harmony-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.cmp-chord-btn{padding:5px 8px;min-width:36px;border-radius:8px;border:2px solid rgba(232,148,42,.35);background:#1a1000;color:#e8942a;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:background .12s,border-color .12s,color .12s;-webkit-tap-highlight-color:transparent;line-height:1.2;text-align:center;}
+.cmp-chord-btn:active,.cmp-chord-btn.selected{background:linear-gradient(135deg,#6b3300,#e8942a);color:#fff;border-color:#e8942a;}
+.cmp-chord-quality-btn{padding:5px 10px;border-radius:8px;border:2px solid rgba(232,148,42,.3);background:#140d00;color:#c07820;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;transition:background .12s,border-color .12s,color .12s;-webkit-tap-highlight-color:transparent;}
+.cmp-chord-quality-btn.selected{background:linear-gradient(135deg,#5a2800,#c06820);color:#fff;border-color:#c07820;}
+.cmp-harmony-instrument-btn,.cmp-harmony-style-btn{padding:5px 10px;border-radius:8px;border:2px solid rgba(180,120,40,.3);background:#100d00;color:#999;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;transition:background .12s,color .12s;-webkit-tap-highlight-color:transparent;}
+.cmp-harmony-instrument-btn.active,.cmp-harmony-style-btn.active{background:rgba(232,148,42,.18);color:#e8942a;border-color:rgba(232,148,42,.5);}
+.cmp-harmony-chord-display{font-size:18px;font-weight:700;color:#e8942a;min-width:52px;padding:4px 10px;border-radius:8px;background:rgba(232,148,42,.14);border:2px solid rgba(232,148,42,.4);text-align:center;letter-spacing:-0.5px;}
+.cmp-harmony-hint{font-size:10px;color:#666;font-style:italic;}
+/* === Playtime tab hardening === */
+#cmp-s3.tab-playtime .cmp-playbar{display:flex !important;}
+#cmp-s3.tab-playtime .cmp-staff-wrap{display:flex !important;}
+#cmp-s3.tab-playtime .cmp-staff-spacer{display:block !important;}
+.cmp-playbar{background:#121215;}
+/* === Button row 2 vertical alignment across all tabs === */
+/* Row 1 area is locked at a fixed height, row 2 sits at predictable Y below */
+#cmp-s3 .melody-toprow,
+#cmp-s3 .parts-only > .cmp-notes-left > .cmp-melody-actions,
+#cmp-s3 .cmp-playbar > .cmp-notes-left > .cmp-melody-actions{min-height:74px;box-sizing:border-box;align-items:center;}
+#cmp-s3 .rhythm-only .cmp-rhythm-mainrow{align-items:flex-end;min-height:74px;}
+#cmp-s3 .cmp-notes-edit-actions{margin-top:0;align-items:center;}
+#cmp-s3 .pitch-only .cmp-notes-edit-actions,
+#cmp-s3 .parts-only > .cmp-notes-left > .cmp-notes-edit-actions{margin-top:0;}
+#cmp-s3 .cmp-playbar-row1{height:74px;min-height:74px;align-items:center;}
+#cmp-s3 .cmp-playbar-row2{margin-top:0;}
+/* Rhythm tab keeps a bit of gap so Notes/Rests labels don't crowd row 2 */
+#cmp-s3 .rhythm-only .cmp-notes-edit-actions{margin-top:8px;}
+/* Melody tab matches rhythm: bottom-align top row + same 8px gap to Surprise so the
+   Surprise button sits in the identical Y position when switching tabs. */
+#cmp-s3 .melody-toprow{align-items:flex-end;}
+#cmp-s3 .pitch-only > .cmp-notes-left > .cmp-notes-edit-actions{margin-top:8px;}
+/* Enlarged clef glyph inside the Clef picker button */
+.cmp-clef-glyph-inline{font-size:22px;line-height:1;display:inline-block;vertical-align:middle;margin-right:3px;position:relative;top:-1px;}
+/* MARKER:ROW2_ALIGN_v4 */
+/* === Uniform button height across all action buttons in row 1 + row 2 === */
+#cmp-s3 .cmp-rhythm-mainrow .cmp-edit-btn,
+#cmp-s3 .cmp-rhythm-mainrow .cmp-triplet-btn,
+#cmp-s3 .cmp-rhythm-mainrow .cmp-surprise-btn,
+#cmp-s3 .cmp-rhythm-mainrow #cmp-pitchmode-btn,
+#cmp-s3 .melody-toprow .cmp-edit-btn,
+#cmp-s3 .melody-toprow #cmp-pitchmode-btn,
+#cmp-s3 .cmp-melody-actions .cmp-edit-btn,
+#cmp-s3 .cmp-melody-actions .cmp-surprise-btn,
+#cmp-s3 .cmp-notes-edit-actions .cmp-edit-btn,
+#cmp-s3 .cmp-notes-edit-actions .cmp-triplet-btn,
+#cmp-s3 .cmp-notes-edit-actions .cmp-surprise-btn,
+#cmp-s3 .cmp-playbar-row1 .cmp-edit-btn,
+#cmp-s3 .cmp-playbar-row1 .cmp-surprise-btn,
+#cmp-s3 .cmp-playbar-row2 .cmp-edit-btn,
+#cmp-s3 .cmp-playbar-row2 .cmp-surprise-btn{
+  height:38px !important;padding:0 14px !important;font-size:12px !important;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:9px;line-height:1;flex:0 0 auto;
+}
+/* === Song title autosize + confirm button === */
+.cmp-songtitle-wrap{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;}
+.cmp-mgmt-row{display:flex !important;flex-wrap:nowrap !important;align-items:center;padding:5px 12px;}
+.cmp-mgmt-row .cmp-edit-btn,
+.cmp-mgmt-row .cmp-zoom-btn{flex:0 0 auto !important;padding:8px 10px !important;}
+#cmp-s3 .cmp-mgmt-row .cmp-songtitle-inline::placeholder{color:#f4f4f6;opacity:1;font-weight:700;}
+.cmp-mgmt-row .cmp-songtitle-wrap{flex:0 0 auto;margin-right:auto;}
+#cmp-s3 .cmp-mgmt-row .cmp-songtitle-inline{flex:0 0 auto !important;width:200px !important;min-width:200px !important;max-width:200px !important;padding:10px 12px !important;border-radius:10px !important;border:2px solid rgba(244,244,246,.22) !important;background:#151519 !important;color:#f4f4f6 !important;font-family:inherit !important;font-weight:700 !important;font-size:11px !important;text-align:left !important;box-sizing:border-box;line-height:1;}
+.cmp-songtitle-confirm{display:none;padding:7px 11px;border-radius:9px;border:2px solid #22c55e;background:rgba(34,197,94,.15);color:#22c55e;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1;}
+.cmp-songtitle-confirm:active{background:rgba(34,197,94,.3);}
+.cmp-songtitle-wrap.editing .cmp-songtitle-confirm{display:inline-block;}
+#cmp-s3 .cmp-songtitle-inline{width:auto !important;flex:0 0 auto !important;min-width:7ch !important;max-width:none !important;transition:none;}
+

@@ -1,0 +1,44 @@
+/* Mojo Studios: Modern skin overrides (loaded last on purpose: it wins over the rules above). */
+.mojo-closet-right .me-board-empty{position:static!important;transform:none!important;width:auto!important;text-align:left!important;padding:8px 0;}
+.lh-hero,.lh-grid{width:100%!important;max-width:680px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;}
+.lh-hero{padding-left:16px!important;padding-right:16px!important;}
+@media(min-width:640px){.lh-grid{grid-template-columns:repeat(3,1fr)!important;}}
+
+.shop-buy{background:var(--ms-card2,#1c1c24)!important;color:#f4f4f6!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important;font-weight:600!important;}
+.shop-buy:active{background:#26262f!important;}
+.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;vertical-align:-.12em;margin:0 .15em;background:radial-gradient(circle at 35% 30%,#ffe27a,#f5c518 55%,#c99a00);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);font-style:normal;}
+/* ===== Modern skin: calm neutral UI, colour reserved for actions and rewards. Loaded last on purpose. ===== */
+:root{--ms-bg:#0b0b0f;--ms-card:#15151b;--ms-card2:#1c1c24;--ms-line:rgba(255,255,255,.08);--ms-text:#f4f4f6;--ms-sub:#9a9aa6;--ms-gold:#f5c518;}
+/* Top bar */
+.cmp-topbar,#cmp-s3 .cmp-topbar{background:rgba(11,11,15,.92)!important;border-bottom:1px solid var(--ms-line)!important;-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);}
+.cmp-compose-title{color:var(--ms-text)!important;text-transform:none!important;letter-spacing:-.01em!important;font-size:17px!important;font-weight:600!important;}
+.cmp-menu-btn{color:var(--ms-text)!important;display:inline-grid;place-items:center;}
+.cmp-menu-btn svg{width:22px;height:22px;}
+.cmp-bux{background:var(--ms-card)!important;border:1px solid var(--ms-line)!important;color:var(--ms-text)!important;font-weight:600!important;font-variant-numeric:tabular-nums;padding:4px 11px 4px 5px!important;gap:6px!important;}
+.cmp-bux-ic{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#f5c518 55%,#c99a00);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);}
+/* Menu drawer */
+.cmp-menu-hdr{color:var(--ms-sub)!important;border-bottom-color:var(--ms-line)!important;letter-spacing:.08em!important;}
+.cmp-menu-item{font-size:16px!important;font-weight:500!important;border-radius:12px;padding:12px!important;}
+.cmp-menu-item:active,.cmp-menu-item:hover{background:rgba(255,255,255,.06)!important;}
+.cmp-menu-item .cmi-ic{width:22px;height:22px;color:var(--ms-sub);display:inline-grid;place-items:center;}
+.cmp-menu-item .cmi-ic svg{width:20px;height:20px;}
+/* Section labels: quiet grey instead of gold */
+.cmp-step-hdr,.cmp-ts-info-hdr,.cmp-input-label,.reps-menu-lbl,.cmp-rhythm-grouplabel,.lm-section-hdr,.play-mini-title{color:var(--ms-sub)!important;letter-spacing:.08em!important;}
+/* Learn */
+.lh-hero{text-align:left!important;padding:24px 20px 10px!important;max-width:680px;margin:0 auto;box-sizing:border-box;width:100%;}
+.lh-hero-title{background:none!important;-webkit-text-fill-color:var(--ms-text)!important;color:var(--ms-text)!important;font-size:28px!important;letter-spacing:-.03em!important;}
+.lh-hero-sub{color:var(--ms-sub)!important;font-weight:400!important;letter-spacing:0!important;font-size:15px!important;}
+.lh-card{background:var(--ms-card)!important;border:1px solid var(--ms-line)!important;color:var(--ms-text)!important;box-shadow:none!important;gap:4px!important;}
+.lh-card::before,.lh-card::after{display:none!important;}
+.lh-card:hover{background:var(--ms-card2)!important;}
+.lh-card-emoji{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px!important;filter:none!important;margin-bottom:8px;background:color-mix(in srgb,var(--c1) 22%,transparent);}
+.lh-card-title{text-shadow:none!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.01em!important;}
+.lh-card-sub{color:var(--ms-sub)!important;font-weight:400!important;font-size:13px!important;}
+.lh-topic-panel{background:var(--ms-bg)!important;}
+.lh-topic-header{border-bottom-color:var(--ms-line)!important;background:transparent!important;}
+.lh-mod-card{background:var(--ms-card)!important;border:1px solid var(--ms-line)!important;}
+.lh-mod-emoji{background:color-mix(in srgb,var(--c1,#f5c518) 22%,transparent)!important;box-shadow:none!important;font-size:24px!important;}
+.lh-mod-sub{color:var(--ms-sub)!important;}
+.lh-mod-arrow{color:#55555f!important;}
+/* Me */
+.me-section-hdr{color:var(--ms-sub)!important;}

@@ -1,0 +1,18 @@
+/* Mojo Studios: Top bar Bux counter. */
+.cmp-bux{position:absolute;left:20%;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:4px;background:rgba(245,197,24,.14);border:1px solid rgba(255,255,255,.1);color:#f5c518;border-radius:14px;padding:3px 10px 3px 8px;font-weight:700;font-family:inherit;font-size:13px;cursor:pointer;z-index:3}
+.cmp-bux-ic{font-size:14px;line-height:1}
+.cmp-bux-n{min-width:8px;text-align:left}
+#view-shop{background:radial-gradient(ellipse at top,#2f2f37 0%,#1b1b1e 40%,#0e0e10 100%);}
+.shop-cats{display:flex;gap:7px;overflow-x:auto;padding:10px 12px;flex-shrink:0;-webkit-overflow-scrolling:touch}
+.shop-cats::-webkit-scrollbar{display:none}
+.shop-cat{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(244,244,246,.7);border-radius:16px;padding:7px 13px;font-weight:600;font-size:12px;cursor:pointer;white-space:nowrap}
+.shop-cat.on{background:rgba(245,197,24,.16);border-color:rgba(245,197,24,.5);color:#f5c518}
+.shop-grid-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 28px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.shop-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 10px 11px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.shop-card-emoji{font-size:54px;line-height:1;margin:4px 0 2px}
+.sticker-emoji{display:inline-block;font-size:1em;line-height:1;-webkit-filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(1.5px -1.5px 0 #fff) drop-shadow(-1.5px 1.5px 0 #fff) drop-shadow(0 4px 5px rgba(0,0,0,.5));filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(1.5px -1.5px 0 #fff) drop-shadow(-1.5px 1.5px 0 #fff) drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+.shop-card-name{font-size:12px;font-weight:700;color:rgba(244,244,246,.85);min-height:2.2em;display:flex;align-items:center;justify-content:center}
+.shop-buy{display:inline-flex;align-items:center;gap:4px;background:#f5c518;color:#212127;border:none;border-radius:12px;padding:7px 15px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.shop-buy:active{transform:scale(.96)}
+.shop-owned{display:inline-flex;align-items:center;gap:4px;background:transparent;color:#39ff14;border:1px solid rgba(57,255,20,.4);border-radius:12px;padding:6px 14px;font-weight:700;font-size:12px;font-family:inherit}
