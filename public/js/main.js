@@ -1,5 +1,5 @@
 // Mojo Studios entry point. Imports run in this order, which matters:
-// Cmp is built up by each section, then mojo and the play library extend it, then Transcribe wraps navigation.
+// Cmp is built up by each section, then the start-up hooks and play library extend it, then Transcribe wraps navigation.
 
 import './boot/profile-cleanup.js';
 import './audio/ks-worklet.js';
@@ -13,9 +13,7 @@ import './audio/sample-bank.js';
 import './app/cmp.js';
 import './sections/compose/setup.js';
 import './sections/sightread.js';
-import './economy/bux-bank-shop.js';
 import './sections/me.js';
-import './economy/sticker-board-legacy.js';
 import './sections/learn/lessons.js';
 import './sections/learn/diagrams.js';
 import './sections/compose/harmony.js';
@@ -35,13 +33,9 @@ import './audio/scheduler.js';
 import './audio/tones.js';
 import './audio/transport.js';
 import './app/start.js';
-import './mojo/wardrobe.js';
-import './mojo/fit.js';
-import './mojo/closet.js';
+import './app/mascot.js';
 import './app/home.js';
-import './economy/shop.js';
-import './sections/compose/assignments.js';
-import './mojo/hooks.js';
+import './app/hooks.js';
 import '../songs.js'; // song library (window.SONG_LIBRARY)
 import './sections/play/library.js';
 import './sections/reps.js';

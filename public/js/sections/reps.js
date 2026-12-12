@@ -30,7 +30,7 @@ Object.assign(Cmp,{
       const s3=document.getElementById('cmp-s3');
       if(s3){ s3.classList.remove('sightread','editing','tab-melody','tab-harmony','has-easy'); s3.classList.add('playmode','tab-rhythm','repsmode'); }
       const ttl=document.querySelector('#cmp-s3 .cmp-compose-title'); if(ttl)ttl.textContent='Reps';
-      ['view-play','view-learn','view-shop','view-me'].forEach(vw=>document.getElementById(vw)?.classList.remove('active'));
+      ['view-play','view-learn','view-me'].forEach(vw=>document.getElementById(vw)?.classList.remove('active'));
       document.getElementById('view-compose')?.classList.add('active');
       this.closeMenu&&this.closeMenu();
       this._repsRender();
@@ -144,7 +144,6 @@ Object.assign(Cmp,{
       this._setPlayEditLabel&&this._setPlayEditLabel(false);
       this._repsRenderBar(); this._repsSave();
       this.render(); requestAnimationFrame(()=>this.render());
-      this._dressMascots&&this._dressMascots();
     },
     REPS_PATTERNS:[
       {id:'longshort',name:'Long–Short',cell:[3,1]},
@@ -247,7 +246,7 @@ Object.assign(Cmp,{
     repsShift(dir){ const st=this._repsState; const nv=Math.min(2,Math.max(-2,(st.shift||0)+dir)); if(nv===(st.shift||0))return; st.shift=nv; if(this.playing)this.stop(true); this._repsRender(); },
     repsNewRhythm(){ const st=this._repsState; if(!st)return; if(this.playing)this.stop(true);
       st.rhythmMode='random'; st.randRhythm=null;
-      this._repsRender(); this._spinDice&&this._spinDice();
+      this._repsRender();
       if(window.Toast)Toast.show({ic:'🎲',title:'New rhythm!',sub:'Same key — fresh groove'}); },
     repsSurprise(){ const st=this._repsState; if(!st)return; if(this.playing)this.stop(true);
       st.key=Math.floor(Math.random()*this.REPS_KEYS.length);

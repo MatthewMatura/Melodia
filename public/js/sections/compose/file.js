@@ -1,6 +1,5 @@
-// Mojo Studios: Compose: tap tempo, repeat, save, load, song title, submit.
+// Mojo Studios: Compose: tap tempo, repeat, save, load, song title.
 // Methods of the main app object (Cmp); `this` is Cmp.
-import { S, U } from '../../core/storage.js';
 import { Toast } from '../../ui/toast.js';
 import { Cmp, extend } from '../../app/cmp.js';
 
@@ -58,18 +57,7 @@ extend(Cmp, {
     saves[id]={title,ts:this.ts,totalMeasures:this.totalMeasures,tempo:this.tempo,tone:this.tone,_clef:this._legacyClef,_keysig:this._legacyKeysig,_tab:this._tab,_melodyFlow:this._melodyFlow,parts:this.parts.map(p=>({notes:p.notes.map(n=>({...n,current:false})),mute:!!p.mute,solo:!!p.solo,tone:p.tone||"piano",clef:p.clef||null,keysig:p.keysig||null})),_activePart:this._activePart,savedAt:Date.now()};
     try{localStorage.setItem('melodia:saves',JSON.stringify(saves));}
     catch(e){Toast.show({ic:'⚠',title:'Save failed',sub:'Browser storage may be full.',type:'e'});return;}
-    // Reward composing: +5 Bux for saving a real change (title/timestamp don't count, and
-    // re-saving identical content pays nothing — the signature must differ from last reward).
-    let earned=false;
-    try{
-      const sigObj=Object.assign({},saves[id]); delete sigObj.title; delete sigObj.savedAt;
-      const raw=JSON.stringify(sigObj); let sig=0;
-      for(let i=0;i<raw.length;i++){ sig=(sig*31+raw.charCodeAt(i))|0; }
-      let rmap={}; try{rmap=JSON.parse(localStorage.getItem('melodia:saveReward')||'{}');}catch(e){rmap={};}
-      if(rmap[id]!==sig){ rmap[id]=sig; try{localStorage.setItem('melodia:saveReward',JSON.stringify(rmap));}catch(e){} this.addBux(5,'💾 Saved a change',{ic:'💾',title:'Saved · +5 Bux!',sub:'Nice work composing — keep it up!'}); earned=true; }
-    }catch(e){}
-    if(!earned) Toast.show({ic:'💾',title:'Saved',sub:`"${title}" stored on this device.`});
-    try{ this._checkAssignment&&this._checkAssignment(); }catch(e){}
+    Toast.show({ic:'💾',title:'Saved',sub:`"${title}" stored on this device.`});
   },
 
   openLoadModal(){
@@ -166,33 +154,4 @@ extend(Cmp, {
 
   // Pitch → frequency. Rhythm-only (no clef/keysig or no staffPos) → constant D4.
   // In pitch mode: derive (letter, octave) from staffPos+clef, alteration from n.acc (override) or key sig default.
-  submit(){
-    const title=document.getElementById('c-title')?.value.trim();
-    if(!title){Toast.show({ic:'✏️',title:'Add a title',sub:'Give your song a name first.',type:'e'});return;}
-    if(this.notes.filter(n=>!n.rest).length<4){Toast.show({ic:'🎵',title:'Too short',sub:'Add at least 4 notes.',type:'e'});return;}
-    const u=U.get();
-    const songs=S.get('user-songs',[]);
-    songs.push({
-      id:'u-'+Date.now(),title,
-      composer:u.username||'Student',
-      diff:2,tempo:this.tempo,
-      ts:{b:this.ts.b,v:this.ts.v},ks:0,
-      notes:this.notes.map(n=>({p:n.p,d:n.d,dot:!!n.dot})),
-      userMade:true,stats:{plays:0,fails:0}
-    });
-    S.set('user-songs',songs);
-    U.badge('composer');
-    // Phase 6B: also persist to Load modal so user can re-open and edit submitted piece.
-    // Mirrors save() but silent (no extra toast — submit's toast is enough).
-    let saves={};
-    try{saves=JSON.parse(localStorage.getItem('melodia:saves')||'{}');}catch(e){saves={};}
-    const sid=Date.now().toString(36);
-    saves[sid]={title,ts:this.ts,totalMeasures:this.totalMeasures,tempo:this.tempo,tone:this.tone,_clef:this._legacyClef,_keysig:this._legacyKeysig,_tab:this._tab,_melodyFlow:this._melodyFlow,parts:this.parts.map(p=>({notes:p.notes.map(n=>({...n,current:false})),mute:!!p.mute,solo:!!p.solo,tone:p.tone||"piano",clef:p.clef||null,keysig:p.keysig||null})),_activePart:this._activePart,savedAt:Date.now(),submitted:true};
-    try{localStorage.setItem('melodia:saves',JSON.stringify(saves));}catch(e){}
-    Toast.show({ic:'📤',title:'Submitted!',sub:`"${title}" is now in the library!`,type:'s'});
-    this.notes=[];
-    document.getElementById('c-title').value='';
-    this.render();
-    this._showStep('compose'); // Phase 6A: was 'timesig' — s1+s2 stashed for later
-  },
 });

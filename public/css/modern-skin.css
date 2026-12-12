@@ -1,12 +1,8 @@
 /* Mojo Studios: Modern skin overrides (loaded last on purpose: it wins over the rules above). */
-.mojo-closet-right .me-board-empty{position:static!important;transform:none!important;width:auto!important;text-align:left!important;padding:8px 0;}
 .lh-hero,.lh-grid{width:100%!important;max-width:680px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;}
 .lh-hero{padding-left:16px!important;padding-right:16px!important;}
 @media(min-width:640px){.lh-grid{grid-template-columns:repeat(3,1fr)!important;}}
 
-.shop-buy{background:var(--ms-card2,#1c1c24)!important;color:#f4f4f6!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important;font-weight:600!important;}
-.shop-buy:active{background:#26262f!important;}
-.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;vertical-align:-.12em;margin:0 .15em;background:radial-gradient(circle at 35% 30%,#ffe27a,#f5c518 55%,#c99a00);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);font-style:normal;}
 /* ===== Modern skin: calm neutral UI, colour reserved for actions and rewards. Loaded last on purpose. ===== */
 :root{--ms-bg:#0b0b0f;--ms-card:#15151b;--ms-card2:#1c1c24;--ms-line:rgba(255,255,255,.08);--ms-text:#f4f4f6;--ms-sub:#9a9aa6;--ms-gold:#f5c518;}
 /* Top bar */
@@ -14,8 +10,6 @@
 .cmp-compose-title{color:var(--ms-text)!important;text-transform:none!important;letter-spacing:-.01em!important;font-size:17px!important;font-weight:600!important;}
 .cmp-menu-btn{color:var(--ms-text)!important;display:inline-grid;place-items:center;}
 .cmp-menu-btn svg{width:22px;height:22px;}
-.cmp-bux{background:var(--ms-card)!important;border:1px solid var(--ms-line)!important;color:var(--ms-text)!important;font-weight:600!important;font-variant-numeric:tabular-nums;padding:4px 11px 4px 5px!important;gap:6px!important;}
-.cmp-bux-ic{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#f5c518 55%,#c99a00);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);}
 /* Menu drawer */
 .cmp-menu-hdr{color:var(--ms-sub)!important;border-bottom-color:var(--ms-line)!important;letter-spacing:.08em!important;}
 .cmp-menu-item{font-size:16px!important;font-weight:500!important;border-radius:12px;padding:12px!important;}

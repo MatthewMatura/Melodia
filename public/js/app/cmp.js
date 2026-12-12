@@ -70,13 +70,12 @@ export const Cmp = {
     // Source HTML has unclosed cmp-s3 — elements that should be top-level get parsed
     // inside it. Move our top-level pieces to document.body so they don't disappear
     // when cmp-s3 loses cmp-active.
-    const toRelocate=['view-learn','view-shop','view-me','cmp-menu-drawer','lm-round-picker','lh-topic-sheet','cmp-ts-inplace-modal','cmp-admin-modal'].map(id=>document.getElementById(id))
+    const toRelocate=['view-learn','view-me','cmp-menu-drawer','lm-round-picker','lh-topic-sheet','cmp-ts-inplace-modal','cmp-admin-modal'].map(id=>document.getElementById(id))
       .concat([...document.querySelectorAll('.learn-modules')]);
     toRelocate.forEach(el=>{
       if(el && el.parentElement!==document.body) document.body.appendChild(el);
     });
-    try{this._refreshBux(); Toast.muted=!this._voiceOn;}catch(e){}
-    try{ this._accrueInterest(false); }catch(e){}
+    try{ Toast.muted=!this._voiceOn;}catch(e){}
     // Start fetching the default instrument's real samples right away so they're
     // decoded before the first Play tap (decode happens once the ctx exists).
     try{SampleBank.ensure('piano',null);}catch(e){}
@@ -185,16 +184,15 @@ export const Cmp = {
       }
       dest='compose'; // both live in the compose view
     }
-    const map={home:'view-home',compose:'view-compose',learn:'view-learn',shop:'view-shop',me:'view-me',play:'view-play'};
+    const map={home:'view-home',compose:'view-compose',learn:'view-learn',me:'view-me',play:'view-play'};
     Object.values(map).forEach(id=>document.getElementById(id)?.classList.remove('active'));
     document.getElementById(map[dest]||map.home)?.classList.add('active');
     // Render only AFTER the view is visible so the staff measures real width (zero width → garbled staff).
     if(swapRender){ this.render(); requestAnimationFrame(()=>this.render()); }
-    if(dest==='shop')this.renderShop();
     if(dest==='me')this.renderMe();
     if(dest==='home')this.renderHome&&this.renderHome();
     if(dest==='play'){ if(this.playing)this.stop(true); this.renderPlayLibrary&&this.renderPlayLibrary(); }
-    if(dest==='compose'){ if(!swapRender){ this.render(); requestAnimationFrame(()=>this.render()); } try{this._renderAsgnPanel&&this._renderAsgnPanel();}catch(e){} try{this._openComposeGate&&this._openComposeGate();}catch(e){} }
+    if(dest==='compose'){ if(!swapRender){ this.render(); requestAnimationFrame(()=>this.render()); } }
   },
   _captureState(){
     return JSON.parse(JSON.stringify({

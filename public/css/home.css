@@ -7,9 +7,6 @@
 .home-brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.02em;}
 .home-brand-mark{width:30px;height:30px;border-radius:9px;background:var(--hk-gold);color:#111;display:grid;place-items:center;}
 .home-brand-mark svg{width:17px;height:17px;}
-.home-bux{display:inline-flex;align-items:center;gap:7px;background:var(--hk-card);border:1px solid var(--hk-line);color:var(--hk-text);border-radius:999px;padding:7px 14px 7px 8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;}
-.home-bux-coin{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#f5c518 55%,#c99a00);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);}
-.home-bux-lbl{color:var(--hk-sub);font-weight:500;}
 .home-mascot{display:flex;justify-content:center;margin:4px 0 22px;}
 .home-mascot .cmp-beaver{display:block;width:150px;height:auto;transform-origin:50% 100%;animation:homeFloat 2.8s ease-in-out infinite;}
 @keyframes homeFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}

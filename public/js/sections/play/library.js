@@ -256,10 +256,9 @@ Object.assign(Cmp,{
       this._updateFlagBtn();
       this._updateApproveBtn();
       this._updatePlayToolbox();
-      ['view-play','view-learn','view-shop','view-me'].forEach(vw=>document.getElementById(vw)?.classList.remove('active'));
+      ['view-play','view-learn','view-me'].forEach(vw=>document.getElementById(vw)?.classList.remove('active'));
       document.getElementById('view-compose')?.classList.add('active');
       this.closeMenu&&this.closeMenu();
       this.render(); requestAnimationFrame(()=>this.render());
-      this._dressMascots&&this._dressMascots();
     }
 });

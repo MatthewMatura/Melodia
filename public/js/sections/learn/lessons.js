@@ -39,12 +39,11 @@ extend(Cmp, {
     let html='';
     const mb=(this._missedBank()||{})[moduleId]||[];
     if(mb.length){
-      const n=Math.min(10,mb.length), rb=Math.min(5,n);
       html+=`<button class="lh-mod-card" style="border-color:#f5c518" onclick="Cmp.openMissedReview('${moduleId}')">
         <div class="lh-mod-emoji">🔁</div>
         <div class="lh-mod-text">
           <div class="lh-mod-title">Missed Review</div>
-          <div style="font-size:11px;opacity:.75">${mb.length} question${mb.length===1?'':'s'} to master · earn up to +${rb} <i class="coin"></i></div>
+          <div style="font-size:11px;opacity:.75">${mb.length} question${mb.length===1?'':'s'} to master</div>
         </div>
         <div class="lh-mod-arrow">▸</div>
       </button>`;
@@ -291,20 +290,8 @@ extend(Cmp, {
     setTimeout(()=>{ Cmp.closeQuizClefPicker(); Cmp.openLesson(ctx.moduleId, ctx.roundId, shuffled); }, 430);
   },
   _todayStr(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); },
-  _retryBonusAvail(){
-    const q=this._lastQuiz||{}; if(!q.moduleId) return false;
-    try{ const m=JSON.parse(localStorage.getItem('melodia:retrybonus')||'{}'); return m[q.moduleId+':'+q.roundId]!==this._todayStr(); }catch(e){ return true; }
-  },
-  _markRetryBonus(){
-    const q=this._lastQuiz||{}; if(!q.moduleId) return;
-    try{ const m=JSON.parse(localStorage.getItem('melodia:retrybonus')||'{}'); m[q.moduleId+':'+q.roundId]=this._todayStr(); localStorage.setItem('melodia:retrybonus',JSON.stringify(m)); }catch(e){}
-  },
   retryQuiz(){
     const q=this._lastQuiz||{}; if(!q.moduleId) return;
-    if(this._retryBonusAvail()){
-      this._markRetryBonus();
-      this.addBux(2,'Grit bonus — tried again',{ic:'💪',title:'+2 💵 for not giving up!',sub:'Grit pays. Try again.'});
-    }
     this.openLesson(q.moduleId, q.roundId, q.clefs);
   },
   _missedBank(){ try{return JSON.parse(localStorage.getItem('melodia:missedbank')||'{}');}catch(e){return{};} },
@@ -365,12 +352,11 @@ extend(Cmp, {
     let n=0; Object.keys(bank).forEach(mid=>{ if(LEARN_DATA[mid]) n+=bank[mid].length; });
     if(!n){ if(card)card.remove(); return; }
     if(!card){ card=document.createElement('div'); card.id='lh-review-card'; hero.parentNode.insertBefore(card,hero.nextSibling); }
-    const rb=Math.min(5,Math.min(10,n));
     card.innerHTML=`<button class="lh-mod-card" style="border:2px solid #f5c518;margin:4px 16px 0;width:calc(100% - 32px);max-width:648px;display:flex" onclick="Cmp.openAllMissedReview()">
       <div class="lh-mod-emoji" style="background:#f5c518;color:#1a1400">🔁</div>
       <div class="lh-mod-text">
         <div class="lh-mod-title">Today's Review</div>
-        <div style="font-size:11px;opacity:.75">${n} missed question${n===1?'':'s'} across your topics · earn up to +${rb} <i class="coin"></i></div>
+        <div style="font-size:11px;opacity:.75">${n} missed question${n===1?'':'s'} across your topics</div>
       </div>
       <div class="lh-mod-arrow">▸</div>
     </button>`;
@@ -413,9 +399,7 @@ extend(Cmp, {
       startTime: Date.now(),
       tickInterval: null,
       finalTime: null,
-      buxQuestions: new Set(),
-      buxAwarded: false,
-      buxResult: null
+
     };
     let panel=document.getElementById('learn-modules-'+moduleId);
     if(!panel){
@@ -509,7 +493,6 @@ extend(Cmp, {
         <button class="lm-lesson-back" onclick="Cmp.closeLesson()" aria-label="Back to modules">←</button>
         ${this._progressHTML(pct)}
         <div class="lm-timer" id="lm-timer">${this._fmtTime(elapsed)}</div>
-        <div class="lm-buxtally" id="lm-buxtally" title="Bux earned this round"><span class="lm-buxtally-ic"><i class="coin"></i></span><span class="lm-buxtally-n">${st&&st.buxQuestions?st.buxQuestions.size:0}</span></div>
         <div class="lm-hearts">${this._heartsHTML()}</div>
       </div>`;
   },
@@ -781,7 +764,6 @@ extend(Cmp, {
     const explainHTML = q.explain ? `<div class="lm-fb-explain">${esc(q.explain)}</div>` : '';
     if(picked===correct){
       st.passed.add(st.currentIdx);
-      if(st.buxQuestions && !st.buxQuestions.has(st.currentIdx)) st.buxQuestions.add(st.currentIdx);
       const cheers=['🎉 Nailed it!','✨ Correct!','🔥 Yes!','✅ Got it!','💯 Right on!'];
       const msg=cheers[Math.floor(Math.random()*cheers.length)];
       feedback.innerHTML=`<div class="lm-fb-line">${msg}</div>${explainHTML}`;
@@ -903,48 +885,12 @@ extend(Cmp, {
     if(hearts) hearts.textContent=this._heartsHTML().replace(/<[^>]+>/g,'');
     const denom = st.reviewMode ? st.wrongFirstTry.size : st.lesson.questions.length;
     if(fill) fill.style.width=(denom>0?Math.round((st.passed.size/denom)*100):0)+'%';
-    const btn=panel?.querySelector('#lm-buxtally .lm-buxtally-n');
-    if(btn){ const n=st.buxQuestions?st.buxQuestions.size:0; if(btn.textContent!==String(n)){ btn.textContent=n; const chip=panel.querySelector('#lm-buxtally'); if(chip){ chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); } } }
   },
   _lessonContinue(){
     const st=this._lessonState; if(!st) return;
     if(st.advanceTimer){ clearTimeout(st.advanceTimer); st.advanceTimer=null; }
     if(st.hearts<=0){ this._renderFail(); return; }
     this._renderQuestion();
-  },
-  _awardQuizBux(isPerfect){
-    const st=this._lessonState; if(!st) return {base:0,bonus:0,total:0};
-    if(st.buxAwarded) return st.buxResult||{base:0,bonus:0,total:0};
-    const base = st.buxQuestions ? st.buxQuestions.size : 0;
-    const bonus = (isPerfect && base>0) ? 10 : 0;
-    const review = st.reviewDone ? Math.min(5, st.wrongFirstTry.size) : 0;
-    const total = base+bonus+review;
-    st.buxAwarded = true;
-    st.buxResult = {base,bonus,review,total};
-    if(total>0) this.addBux(total,(st.lesson&&st.lesson.title?st.lesson.title:'Quiz')+' quiz',{silent:true});
-    return st.buxResult;
-  },
-  _buxRewardHTML(award){
-    if(!award || award.total<=0) return '';
-    const bonus = award.bonus>0 ? `<div class="lm-bux-line bonus">⭐ Perfect bonus<span>+${award.bonus} <i class="coin"></i></span></div>` : '';
-    const review = award.review>0 ? `<div class="lm-bux-line bonus">📝 Review bonus<span>+${award.review} <i class="coin"></i></span></div>` : '';
-    return `<div class="lm-bux-reward">
-        <div class="lm-bux-reward-label"><i class="coin"></i> Bux Earned</div>
-        <div class="lm-bux-reward-total"><span class="lm-bux-reward-num" data-to="${award.total}">0</span></div>
-        <div class="lm-bux-lines">
-          <div class="lm-bux-line">✅ ${award.base} correct<span>+${award.base} <i class="coin"></i></span></div>
-          ${bonus}
-          ${review}
-        </div>
-      </div>`;
-  },
-  _animateBuxNum(scope){
-    const el=scope && scope.querySelector('.lm-bux-reward-num'); if(!el) return;
-    const to=parseInt(el.getAttribute('data-to'),10)||0;
-    if(to<=0){ el.textContent='0'; return; }
-    const dur=900, t0=performance.now();
-    const step=(t)=>{ const k=Math.min(1,(t-t0)/dur); const e=1-Math.pow(1-k,3); el.textContent=Math.round(e*to); if(k<1){ requestAnimationFrame(step); } else { el.textContent=to; el.classList.add('done'); } };
-    requestAnimationFrame(step);
   },
   _renderComplete(){
     const st=this._lessonState; if(!st) return;
@@ -956,8 +902,6 @@ extend(Cmp, {
       const missed = Array.from(st.wrongFirstTry);
       const total = st.lesson.questions.length;
       const perfect = total - missed.length;
-      const earned = st.buxQuestions ? st.buxQuestions.size : 0;
-      const rb = Math.min(5, missed.length);
       container.innerHTML=`${this._topbarHTML(100)}
         <div class="lm-screen lm-screen-result">
           <div class="lm-scroll">
@@ -967,11 +911,11 @@ extend(Cmp, {
               <div class="lm-stat"><div class="lm-stat-num">${perfect}/${total}</div><div class="lm-stat-lbl">First try</div></div>
               <div class="lm-stat lm-stat-warn"><div class="lm-stat-num">${missed.length}</div><div class="lm-stat-lbl">To review</div></div>
             </div>
-            <div class="lm-body">Run through the ones you missed to earn <b style="color:#f5c518">+${rb} <i class="coin"></i></b> (1 per question, up to 5) — or cash out now.</div>
+            <div class="lm-body">Run through the ones you missed — or finish now.</div>
           </div>
           <div class="lm-footer" style="display:flex;flex-direction:column;gap:8px">
-            <button class="lm-cta" onclick="Cmp._startReview()">Start Review · +${rb} <i class="coin"></i> bonus</button>
-            <button class="lm-cta" style="background:transparent;border:1px solid rgba(244,244,246,.35);color:rgba(244,244,246,.85)" onclick="Cmp._endWithoutReview()">End Session · collect ${earned} <i class="coin"></i></button>
+            <button class="lm-cta" onclick="Cmp._startReview()">Start Review</button>
+            <button class="lm-cta" style="background:transparent;border:1px solid rgba(244,244,246,.35);color:rgba(244,244,246,.85)" onclick="Cmp._endWithoutReview()">End Session</button>
           </div>
         </div>`;
       return;
@@ -983,7 +927,6 @@ extend(Cmp, {
     const total = st.lesson.questions.length;
     const perfectFirstTry = total - st.wrongFirstTry.size;
     const isPerfect = st.wrongFirstTry.size === 0;
-    const award = this._awardQuizBux(isPerfect);
     if(st.finalTime==null) st.finalTime = Math.floor((Date.now()-st.startTime)/1000);
     this._stopTimer();
     const timeStr = this._fmtTime(st.finalTime);
@@ -1009,14 +952,12 @@ extend(Cmp, {
             ${diffStr ? `<div class="lm-record-diff">${diffStr}</div>` : ''}
             ${prevStr ? `<div class="lm-record-prev">previous: ${prevStr}</div>` : '<div class="lm-record-prev">first flawless run!</div>'}
             <div class="lm-record-sub">${perfectFirstTry}/${total} on the first try</div>
-            ${this._buxRewardHTML(award)}
             <div class="lm-record-mascots">
               ${masSVG('tiger')}${masSVG('monkey')}${masSVG('panda')}${masSVG('dragon')}
             </div>
             <button class="lm-record-cta" onclick="Cmp.closeLesson()">Onward 🥋</button>
           </div>
         </div>`;
-      this._animateBuxNum(container);
       // Multi-burst confetti
       this._burstConfetti();
       setTimeout(()=>this._burstConfetti(), 350);
@@ -1040,11 +981,9 @@ extend(Cmp, {
           </div>
           ${wiseHTML}
           ${skipHTML}
-          ${this._buxRewardHTML(award)}
         </div>
         <div class="lm-footer"><button class="lm-cta" onclick="Cmp.closeLesson()">Done</button></div>
       </div>`;
-    this._animateBuxNum(container);
     if(isPerfect) this._burstConfetti();
   },
   _mascotForCelebration(c){
@@ -1075,7 +1014,6 @@ extend(Cmp, {
     const container=panel?.querySelector('.lm-lesson'); if(!container) return;
     const pct=Math.round((st.passed.size/st.lesson.questions.length)*100);
     const mId=st.moduleId, lId=st.lessonId;
-    const award=this._awardQuizBux(false);
     this._bankMissed(st);
     container.innerHTML=`${this._topbarHTML(pct)}
       <div class="lm-screen lm-screen-q">
@@ -1083,10 +1021,8 @@ extend(Cmp, {
           <div class="lm-emoji big">💔</div>
           <div class="lm-heading">Out of hearts!</div>
           <div class="lm-body">No worries — getting things wrong is how you actually learn. Give it another shot.</div>
-          ${this._buxRewardHTML(award)}
         </div>
-        <div class="lm-footer"><button class="lm-cta" onclick="Cmp.retryQuiz()">Try again${this._retryBonusAvail()?' · +2 <i class="coin"></i>':''}</button></div>
+        <div class="lm-footer"><button class="lm-cta" onclick="Cmp.retryQuiz()">Try again</button></div>
       </div>`;
-    this._animateBuxNum(container);
   },
 });

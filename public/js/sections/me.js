@@ -18,13 +18,9 @@ extend(Cmp, {
     document.getElementById('me-voice-toggle')?.classList.toggle('on',on);
     if(on)Toast.show({ic:'🔊',title:'Sage Voice on',sub:'I will speak each message aloud.',farLeft:true});
   },
-  resetStickers(){ try{localStorage.setItem('melodia:stickers','[]');localStorage.setItem('melodia:stickerpos','{}');localStorage.setItem('melodia:stickerboard','[]');}catch(e){} this._boardWork=null; this._boardDirty=false; this.renderMe(); if(document.getElementById('sb-modal')?.classList.contains('on'))this._renderStickerBoard(); Toast.show({ic:'🧹',title:'Sticker board cleared',sub:'Your collection has been reset.',farLeft:true}); },
   renderMe(){
-    this._refreshBux();
     const nm=document.getElementById('me-name'); if(nm&&document.activeElement!==nm)nm.value=this._profileName;
     const av=document.getElementById('me-avatar'); if(av)av.textContent=this._avatar;
-    const bx=document.getElementById('me-bux'); if(bx)bx.textContent=this._bux;
-    const oc=document.getElementById('me-owned'); if(oc)oc.textContent=(this._mojoOwned?this._mojoOwned():[]).length;
     document.getElementById('me-voice-toggle')?.classList.toggle('on',this._voiceOn);
   },
 });

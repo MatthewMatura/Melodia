@@ -197,7 +197,6 @@ extend(Cmp, {
         else{this.selectedMeasure=null;this.selectedMeasureEnd=null;this._surpriseMeasures=[];this._loopSel=[];if(this._partSel)delete this._partSel[this._activePart];this.deselectNote();}
       });
     }
-    try{ this._renderAsgnPanel&&this._renderAsgnPanel(); }catch(e){}
   },
 
   // FEATURE 3 — WebAudio violin D4 synthesis with proper pause/stop

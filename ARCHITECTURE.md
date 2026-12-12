@@ -28,6 +28,8 @@ The app is one object, `Cmp` (in `js/app/cmp.js`). Each section module adds its 
 | | `app/cmp.js` | `Cmp` core: shared state, `init()`, `navTo()`, menu, stashing state between modes; `extend()` |
 | | `app/start.js` | On DOMContentLoaded: sets up the user record, runs `Cmp.init()` |
 | | `app/home.js` | Home screen render |
+| | `app/mascot.js` | Draws the Mojo mascot (Home, Reps) |
+| | `app/hooks.js` | Learn review card on navigation, app version stamp, home render after load |
 | UI shell | `ui/toast.js` | `Toast`: messages and the mascot speech bubble |
 | | `ui/shell-events.js` | Button press feedback, speech warm-up |
 | Storage | `core/storage.js` | `S` (JSON under `pb_` keys), `U` (user record: XP, badges, streak) |
@@ -48,8 +50,7 @@ The app is one object, `Cmp` (in `js/app/cmp.js`). Each section module adds its 
 | | `sections/compose/selection.js` | Measure selection, copy and paste |
 | | `sections/compose/toggles.js` | Triplets, loop, metronome, drums, pitch labels, counting |
 | | `sections/compose/surprise.js`, `rhythm-validator.js` | Random rhythms and melodies, and their checker |
-| | `sections/compose/file.js` | Save, load, title, submit, tap tempo, repeat |
-| | `sections/compose/assignments.js` | Built-in composing challenges (goals, progress), chooser gate, checklist |
+| | `sections/compose/file.js` | Save, load, title, tap tempo, repeat |
 | Play | `sections/play/library.js` | Song library, search, favourites, flags, Easy mode, `openSong()` |
 | | `sections/play/toolbox.js` | Change a song's clef, key, octave |
 | Reps | `sections/reps.js` | Scales and arpeggios in any key, rhythms |
@@ -58,23 +59,17 @@ The app is one object, `Cmp` (in `js/app/cmp.js`). Each section module adds its 
 | | `sections/learn/diagrams.js` | Lesson diagrams |
 | Transcribe | `../transcribe.js` | Analysis core and the Transcribe screen |
 | Me | `sections/me.js` | Name, voice setting |
-| Game economy | `economy/bux-bank-shop.js` | Bux, savings bank, older Shop render |
-| | `economy/shop.js` | Clothes shop render, colour sort |
-| | `economy/sticker-board-legacy.js` | Unused leftover: stickers were removed, nothing opens this |
-| Mojo character | `mojo/wardrobe.js`, `mojo/fit.js` | Clothing data and art, fitted to Mojo's body |
-| | `mojo/closet.js` | Owned and equipped items, preview, buying |
-| | `mojo/hooks.js` | Wraps `navTo`, `renderMe`, `setTab` for Mojo; app version stamp; start-up |
 | Admin | `admin/admin.js` | Admin panel (logs, stats, flags) |
 
 ## Load order
 
 Modules run in the order `js/main.js` imports them. The order matters, because some modules wrap
-methods added earlier: `mojo/hooks.js` wraps `navTo`, and `transcribe.js` wraps `navTo` and `openSong`.
+methods added earlier: `app/hooks.js` wraps `navTo`, and `transcribe.js` wraps `navTo` and `openSong`.
 Keep new imports in the right place:
 
 1. Core (cleanup, data, storage, toast, notation, samples, `Cmp` core)
 2. Sections (each extends `Cmp`), then `app/start.js`
-3. Mojo, shop, assignments, `mojo/hooks.js`
+3. `app/mascot.js`, `app/home.js`, `app/hooks.js`
 4. `songs.js`, Play library, Reps
 5. `transcribe.js` (last)
 
@@ -86,20 +81,22 @@ All modules run before the page's `DOMContentLoaded` event. Start-up code that m
 The HTML uses inline handlers (`onclick="Cmp.navTo('play')"`), so these are also published on
 `window`: `Cmp`, `S`, `U`, `Toast`, `CmpSheet`, `SampleBank`, `BADGES`, `LEARN_DATA`. Modules
 import what they use. Data published only on `window`: `SONG_LIBRARY`, `Transcriber`,
-`MOJO_*` (wardrobe), `APP_VERSION`, `_MELODIA_KS_WORKLET`.
+`APP_VERSION`, `_MELODIA_KS_WORKLET`.
 
 ## Saved data (localStorage)
 
 Never rename these keys: existing users' data lives under them.
 
 - `melodia:*` — saves, name, voice, reps, favs, recents, songplays, flags, approved, srStats,
-  rhythmUsage, errors, missedbank, retrybonus, transcriptions, asgnActive, asgnClaim, saveReward,
-  bux, buxlog, bank*, stickers/stickerboard/stickerpos (old), avatar
-- `mojo:*` — owned, equip, wearcount
-- `pb_user`, `pb_user-songs` — via `S` in `core/storage.js`
+  rhythmUsage, errors, missedbank, transcriptions, avatar
+- `pb_user` — via `S` in `core/storage.js`
+- No longer used (Bux, Shop, stickers, closet and composing challenges were removed; old data is
+  left in place, unread): `melodia:bux`, `buxlog`, `bank*`, `stickers`, `stickerboard`, `stickerpos`,
+  `saveReward`, `retrybonus`, `asgnActive`, `asgnClaim`, `mojo:owned`, `mojo:equip`, `mojo:wearcount`,
+  `pb_user-songs`
 
 ## CSS
 
 `css/base.css` holds the reset and base tokens. Then one file per area (compose, toast, compose
-tabs, menu, home, learn, transcribe, top bar Bux, Me, compose gate, Mojo, Play library). Last is
+tabs, menu, home, learn, transcribe, Me, Play library). Last is
 `css/modern-skin.css`, which overrides earlier rules on purpose.
