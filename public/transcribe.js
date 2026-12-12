@@ -1,4 +1,4 @@
-/* Mojo Studios — Transcribe: turns a song's audio into sheet music. Loaded by index.html as <script src="transcribe.js">.
+/* Mojo Studios — Transcribe: turns a song's audio into sheet music. Loaded as a module by js/main.js (last, so it can wrap navigation).
    Pipeline: decode → pitch track (YIN for a solo line, harmonic salience for a full mix) → notes →
    tempo/beat grid → quantised rhythm → a SONG_LIBRARY-style song that opens in the compose engine.
    The analysis core (window.Transcriber) is plain JS with no DOM use so it also runs under node for testing. */
@@ -399,7 +399,7 @@
 (function(){
   if(typeof document==='undefined')return;
   const T=window.Transcriber, $=id=>document.getElementById(id);
-  // Cmp is a top-level const in index.html, so it is not on window.
+  // Cmp is the app object (js/app/cmp.js), also published on window.
   const app=()=>typeof Cmp!=='undefined'?Cmp:null;
   const STORE='melodia:transcriptions', MAX_SAVED=20;
   const st={file:null,url:null,res:null,mode:'mix',ts:'4/4',detail:'normal',bpm:0,shift:0,oct:0,rec:null};
@@ -570,5 +570,5 @@
       if(open)C.openSong=function(id,f){view.classList.remove('active');return open(id,f);};
     }
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  document.addEventListener('DOMContentLoaded',init); // modules run before DOMContentLoaded, so this keeps init after Cmp.init()
 })();
