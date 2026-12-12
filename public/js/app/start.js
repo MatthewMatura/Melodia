@@ -12,5 +12,4 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!u.songsCompleted)u.songsCompleted=[];
   });
   Cmp.init();
-  Cmp._adminUpdateBadge();
 });

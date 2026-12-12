@@ -92,11 +92,7 @@ extend(Cmp, {
     });
 
     if(errors.length){
-      this._adminLog(ts,notes,errors,false);
       Toast.show({ic:'⚠️',title:'Rhythm Error Detected',sub:errors[0],type:'e'});
-    } else {
-      this._adminLog(ts,notes,[],true);
     }
-    this._adminUpdateBadge();
   },
 });

@@ -26,7 +26,6 @@ import './sections/compose/selection.js';
 import './sections/compose/file.js';
 import './sections/compose/surprise.js';
 import './sections/compose/rhythm-validator.js';
-import './admin/admin.js';
 import './sections/compose/toggles.js';
 import './notation/render.js';
 import './audio/scheduler.js';

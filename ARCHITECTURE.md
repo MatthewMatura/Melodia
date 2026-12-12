@@ -58,7 +58,6 @@ The app is one object, `Cmp` (in `js/app/cmp.js`). Each section module adds its 
 | | `sections/learn/diagrams.js` | Lesson diagrams |
 | Transcribe | `../transcribe.js` | Analysis core and the Transcribe screen |
 | Me | `sections/me.js` | Name, voice setting |
-| Admin | `admin/admin.js` | Admin panel (logs, stats) |
 
 ## Load order
 

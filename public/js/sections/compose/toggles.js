@@ -93,7 +93,7 @@ extend(Cmp, {
   },
 
   // Sage Master quotes — kid-friendly, inspiring, and teaching accountability, discipline,
-  // focus, and patience. Reviewable in the Admin panel ("Sage" tab). _pickSage cycles through
+  // focus, and patience. _pickSage cycles through
   // each list without repeating until all have been shown this session.
   SAGE_QUOTES:{
     oneMeasure:[

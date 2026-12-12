@@ -152,7 +152,7 @@ extend(Cmp, {
     });
     this.parts[this._activePart].notes=notes;
     this.render();
-    if(!silent){ this._srTrack(); Toast.show({ic:'🎲',title:'New sight-reading',sub:'Fresh rhythm and notes — read it, then play to check.',farLeft:true}); }
+    if(!silent){ Toast.show({ic:'🎲',title:'New sight-reading',sub:'Fresh rhythm and notes — read it, then play to check.',farLeft:true}); }
   },
   // Shared rhythm pattern bank (single source of truth for BOTH the Compose Surprise and Sight-Read).
   // dur8 units: whole=8 half=4 dotted-half=6 quarter=2 dotted-quarter=3 eighth=1 dotted-eighth=1.5
@@ -226,22 +226,5 @@ extend(Cmp, {
     if(lv>=4){f.add('sixteenth');f.add('deighth');f.add('qt');} // sixteenths, dotted-eighths, quarter-note triplets
     if(lv>=6){f.add('st');}                                     // sixteenth-note triplets
     return f;
-  },
-  // Record which parameters each Surprise produced (sight-read analytics for the admin dashboard).
-  _srTrack(){
-    try{
-      const s=JSON.parse(localStorage.getItem('melodia:srStats')||'{}');
-      const bump=(cat,key)=>{ s[cat]=s[cat]||{}; s[cat][key]=(s[cat][key]||0)+1; };
-      const cl=this._legacyClef||'treble';
-      bump('clef', cl[0].toUpperCase()+cl.slice(1));
-      bump('bars', String(this.totalMeasures||4));
-      bump('ts', (((this.ts&&this.ts.b)||4))+'/'+(((this.ts&&this.ts.v)||4)));
-      const ks=this._keysig;
-      bump('tonic', (((ks&&ks.name)||'C'))+' '+((ks&&ks.major===false)?'minor':'Major'));
-      bump('scale', (this._scaleId&&this.SCALES[this._scaleId]?this.SCALES[this._scaleId].name:'Any pitch'));
-      bump('level', this._levelName(this._lastSightLevel||this._sightLevel||2));
-      s._total=(s._total||0)+1;
-      localStorage.setItem('melodia:srStats', JSON.stringify(s));
-    }catch(e){}
   },
 });

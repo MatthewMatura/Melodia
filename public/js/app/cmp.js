@@ -70,7 +70,7 @@ export const Cmp = {
     // Source HTML has unclosed cmp-s3 — elements that should be top-level get parsed
     // inside it. Move our top-level pieces to document.body so they don't disappear
     // when cmp-s3 loses cmp-active.
-    const toRelocate=['view-learn','view-me','cmp-menu-drawer','lm-round-picker','lh-topic-sheet','cmp-ts-inplace-modal','cmp-admin-modal'].map(id=>document.getElementById(id))
+    const toRelocate=['view-learn','view-me','cmp-menu-drawer','lm-round-picker','lh-topic-sheet','cmp-ts-inplace-modal'].map(id=>document.getElementById(id))
       .concat([...document.querySelectorAll('.learn-modules')]);
     toRelocate.forEach(el=>{
       if(el && el.parentElement!==document.body) document.body.appendChild(el);

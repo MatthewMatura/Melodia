@@ -99,7 +99,7 @@ and the staff position cannot shift when toggling tabs. */
 /* ===== Play mode: the compose view stripped to playback-only until the Edit icon is tapped ===== */
 .cmp-play-edit{display:none;}
 #cmp-s3.playmode .cmp-play-edit{display:inline-flex;align-items:center;gap:5px;}
-#cmp-s3.playmode .cmp-submit-btn,#cmp-s3.playmode #cmp-admin-btn{display:none !important;}
+#cmp-s3.playmode .cmp-submit-btn{display:none !important;}
 #cmp-s3.playmode:not(.editing) .cmp-tabs{display:none !important;}
 #cmp-s3.playmode:not(.editing) .cmp-tools-row{display:none !important;}
 .cmp-play-toolbox{display:none;}
