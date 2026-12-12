@@ -30,7 +30,7 @@ Object.assign(Cmp,{
       const s3=document.getElementById('cmp-s3');
       if(s3){ s3.classList.remove('sightread','editing','tab-melody','tab-harmony','has-easy'); s3.classList.add('playmode','tab-rhythm','repsmode'); }
       const ttl=document.querySelector('#cmp-s3 .cmp-compose-title'); if(ttl)ttl.textContent='Reps';
-      ['view-play','view-learn','view-me'].forEach(vw=>document.getElementById(vw)?.classList.remove('active'));
+      ['view-learn','view-me'].forEach(vw=>document.getElementById(vw)?.classList.remove('active'));
       document.getElementById('view-compose')?.classList.add('active');
       this.closeMenu&&this.closeMenu();
       this._repsRender();

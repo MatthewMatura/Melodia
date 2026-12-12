@@ -1,4 +1,4 @@
-// Mojo Studios: admin panel (logs, stats, flags).
+// Mojo Studios: admin panel (logs, stats).
 // Methods of the main app object (Cmp); `this` is Cmp.
 import { Toast } from '../ui/toast.js';
 import { CmpSheet } from '../notation/sheet.js';
@@ -67,7 +67,7 @@ extend(Cmp, {
 
   _adminSetTab(tab){
     this._adminTab=tab;
-    const tabs=['errors','rhythm','sage','sightread','flags'];
+    const tabs=['errors','rhythm','sage','sightread'];
     tabs.forEach(t=>{
       const btn=document.getElementById(`cmp-admin-tab-${t}`);
       if(!btn)return;
@@ -328,7 +328,6 @@ extend(Cmp, {
   },
 
   _adminRender(){
-    if(this._adminTab==='flags'){this._adminRenderFlags();return;}
     if(this._adminTab==='rhythm'){this._adminRenderRhythm();return;}
     if(this._adminTab==='sage'){this._adminRenderSage();return;}
     if(this._adminTab==='sightread'){this._adminRenderSightRead();return;}

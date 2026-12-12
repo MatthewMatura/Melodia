@@ -1,5 +1,5 @@
 // Mojo Studios entry point. Imports run in this order, which matters:
-// Cmp is built up by each section, then the start-up hooks and play library extend it, then Transcribe wraps navigation.
+// Cmp is built up by each section, then the start-up hooks and song opener extend it, then Transcribe wraps navigation.
 
 import './boot/profile-cleanup.js';
 import './audio/ks-worklet.js';
@@ -36,7 +36,6 @@ import './app/start.js';
 import './app/mascot.js';
 import './app/home.js';
 import './app/hooks.js';
-import '../songs.js'; // song library (window.SONG_LIBRARY)
-import './sections/play/library.js';
+import './sections/play/open-song.js';
 import './sections/reps.js';
 import '../transcribe.js';

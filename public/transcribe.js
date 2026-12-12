@@ -406,7 +406,7 @@
 
   const loadSaved=()=>{try{const a=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}};
   const writeSaved=a=>{try{localStorage.setItem(STORE,JSON.stringify(a.slice(0,MAX_SAVED)));}catch(e){}};
-  // Saved transcriptions live in the Play library too (category "Mine").
+  // Saved transcriptions are added to window.SONG_LIBRARY (category "Mine") so openSong() can open them.
   function syncLibrary(){
     const lib=window.SONG_LIBRARY; if(!lib)return;
     for(let i=lib.length-1;i>=0;i--)if(lib[i].cat==='mine')lib.splice(i,1);

@@ -184,14 +184,13 @@ export const Cmp = {
       }
       dest='compose'; // both live in the compose view
     }
-    const map={home:'view-home',compose:'view-compose',learn:'view-learn',me:'view-me',play:'view-play'};
+    const map={home:'view-home',compose:'view-compose',learn:'view-learn',me:'view-me'};
     Object.values(map).forEach(id=>document.getElementById(id)?.classList.remove('active'));
     document.getElementById(map[dest]||map.home)?.classList.add('active');
     // Render only AFTER the view is visible so the staff measures real width (zero width → garbled staff).
     if(swapRender){ this.render(); requestAnimationFrame(()=>this.render()); }
     if(dest==='me')this.renderMe();
     if(dest==='home')this.renderHome&&this.renderHome();
-    if(dest==='play'){ if(this.playing)this.stop(true); this.renderPlayLibrary&&this.renderPlayLibrary(); }
     if(dest==='compose'){ if(!swapRender){ this.render(); requestAnimationFrame(()=>this.render()); } }
   },
   _captureState(){
