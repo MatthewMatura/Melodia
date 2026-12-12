@@ -12,7 +12,6 @@ public/
   css/              styles, linked from index.html in this order (later files win on ties)
   js/main.js        entry point: imports every module in a fixed order (see "Load order")
   js/...            the modules (map below)
-  songs.js          Play song library (window.SONG_LIBRARY). Add songs here.
   transcribe.js     Transcribe: audio to notes (window.Transcriber) plus its screen
 ```
 
@@ -51,15 +50,15 @@ The app is one object, `Cmp` (in `js/app/cmp.js`). Each section module adds its 
 | | `sections/compose/toggles.js` | Triplets, loop, metronome, drums, pitch labels, counting |
 | | `sections/compose/surprise.js`, `rhythm-validator.js` | Random rhythms and melodies, and their checker |
 | | `sections/compose/file.js` | Save, load, title, tap tempo, repeat |
-| Play | `sections/play/library.js` | Song library, search, favourites, flags, Easy mode, `openSong()` |
-| | `sections/play/toolbox.js` | Change a song's clef, key, octave |
+| Play mode | `sections/play/open-song.js` | `openSong()`: opens a saved transcription, play-only until Edit; `window.SONG_LIBRARY` |
+| | `sections/play/toolbox.js` | Change an opened song's clef, key, octave |
 | Reps | `sections/reps.js` | Scales and arpeggios in any key, rhythms |
 | Sight-Read | `sections/sightread.js` | Levels, bars, random exercises |
 | Learn | `sections/learn/lessons.js` | Topics, rounds, quizzes, lessons, records, rewards |
 | | `sections/learn/diagrams.js` | Lesson diagrams |
 | Transcribe | `../transcribe.js` | Analysis core and the Transcribe screen |
 | Me | `sections/me.js` | Name, voice setting |
-| Admin | `admin/admin.js` | Admin panel (logs, stats, flags) |
+| Admin | `admin/admin.js` | Admin panel (logs, stats) |
 
 ## Load order
 
@@ -70,7 +69,7 @@ Keep new imports in the right place:
 1. Core (cleanup, data, storage, toast, notation, samples, `Cmp` core)
 2. Sections (each extends `Cmp`), then `app/start.js`
 3. `app/mascot.js`, `app/home.js`, `app/hooks.js`
-4. `songs.js`, Play library, Reps
+4. `sections/play/open-song.js`, Reps
 5. `transcribe.js` (last)
 
 All modules run before the page's `DOMContentLoaded` event. Start-up code that must wait for
@@ -87,16 +86,16 @@ import what they use. Data published only on `window`: `SONG_LIBRARY`, `Transcri
 
 Never rename these keys: existing users' data lives under them.
 
-- `melodia:*` — saves, name, voice, reps, favs, recents, songplays, flags, approved, srStats,
+- `melodia:*` — saves, name, voice, reps, srStats,
   rhythmUsage, errors, missedbank, transcriptions, avatar
 - `pb_user` — via `S` in `core/storage.js`
 - No longer used (Bux, Shop, stickers, closet and composing challenges were removed; old data is
   left in place, unread): `melodia:bux`, `buxlog`, `bank*`, `stickers`, `stickerboard`, `stickerpos`,
   `saveReward`, `retrybonus`, `asgnActive`, `asgnClaim`, `mojo:owned`, `mojo:equip`, `mojo:wearcount`,
-  `pb_user-songs`
+  `pb_user-songs`, and from the removed Play library: `favs`, `recents`, `songplays`, `flags`, `flagreasons`, `approved`
 
 ## CSS
 
 `css/base.css` holds the reset and base tokens. Then one file per area (compose, toast, compose
-tabs, menu, home, learn, transcribe, Me, Play library). Last is
+tabs, menu, home, learn, transcribe, Me). Last is
 `css/modern-skin.css`, which overrides earlier rules on purpose.
