@@ -17,7 +17,7 @@
 
 Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 
-## Status (2026-12-12)
+## Status (2026-12-13)
 
 - Phase 1 (modules) is done and live.
 - Removed on Matt's request: Bux, savings bank, Shop, stickers, closet, composing challenges, Compose's Submit
@@ -28,8 +28,21 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 
 ## Next
 
-- **Phase 2 (visual redesign).** Waiting for Matt's go. See the plan in CLAUDE.md.
-  - Avatar and admin panel are gone. Matt may rebuild an admin panel after the redesign.
+- **Phase 2 (visual redesign): the direction is approved.** Matt rejected 2 earlier tries (warm gold, then a sleek gold version).
+  - Approved: **"Chroma"**, live at `/design` (`public/design.html`, not linked from the app). Tokens are in `public/css/tokens.css`,
+    which the app doesn't load yet.
+  - The idea: an ink-and-paper base (black and white) with no brand colour. The only colour is pitch: 12 hues (`--p0` = C ... `--p11` = B),
+    set around the wheel in circle-of-fifths order. Correct = E (green), mistake = C (red).
+  - Fonts: Geist for the interface, Instrument Serif for display moments. Thin line icons (an SVG sprite in design.html).
+  - Layout: a slim side rail on desktop and iPad, a floating glass dock on phone, and a bento home with live tiles
+    (Sight-Read playhead, circle of fifths, a small score, a scale ladder, sound bars). Each section owns a note: Sight-Read C,
+    Reps D, Compose E, Learn G, Transcribe A.
+  - Theme: Auto, Light or Dark lives in a **Settings menu (gear) in the side rail and the dock**, not in the header (Matt's request).
+  - Mojo and Sage stay as characters. Keep their current look.
+  - Next steps, one push each, with Matt checking each: (1) load tokens.css plus the fonts in the app, and add the rail, the dock
+    and Settings with the theme switch; (2) the Home bento; (3) restyle each section; (4) motion; (5) layout fixes, including
+    Mojo overlapping the note buttons on phone. Afterwards, decide whether to remove design.html.
+- Avatar and admin panel are gone. Matt may rebuild an admin panel after the redesign.
 
 ## Known issues (not fixed)
 
@@ -39,6 +52,8 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 - Sight-read stats, rhythm-error logs and avatar data are no longer written. Old saved data from the removed features is still in localStorage, unused.
 
 ## Token lessons
+
+- Design: ask for one reference app or site Matt likes before the first sample. Two rejected rounds cost a lot.
 
 - Several tasks in one message: do them as one batch, with one test and one push.
 - Mid-task messages that change scope cost a re-plan. Where possible, send the full list at once.

@@ -82,6 +82,11 @@ h2{font:400 var(--fs-xl)/1.1 var(--font-display);margin:72px 0 6px;letter-spacin
 .typ .d em{font-style:italic}
 .typ .u{font-size:22px;font-weight:600;letter-spacing:-.025em;margin:12px 0 4px}
 .dock{display:none}
+.menu{position:fixed;left:88px;bottom:64px;width:320px;padding:14px;border-radius:var(--r-md);background:var(--surf);border:1px solid var(--line-2);box-shadow:0 24px 48px -12px rgba(0,0,0,.5);z-index:7;transform-origin:left bottom;animation:menu-in var(--t-med) var(--ease)}
+.menu[hidden]{display:none}
+@keyframes menu-in{from{opacity:0;transform:scale(.96) translateY(6px)}}
+.menu-h{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);font-weight:500;margin:2px 4px 10px}
+.menu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px;font-size:var(--fs-sm)}
 @media (max-width:900px){
   .bento{grid-template-columns:repeat(2,1fr)}
   .s-sight{grid-column:span 2}.s-learn,.s-comp,.s-reps,.s-trans{grid-column:span 1}
@@ -96,7 +101,8 @@ h2{font:400 var(--fs-xl)/1.1 var(--font-display);margin:72px 0 6px;letter-spacin
   .chips{grid-template-columns:repeat(6,1fr)}
   .dock{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);gap:2px;padding:6px;border-radius:22px;
     background:color-mix(in oklch,var(--surf) 78%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-2);box-shadow:0 20px 40px -10px rgba(0,0,0,.45);z-index:6}
-  .dock .nav{width:48px;height:48px}
+  .dock .nav{width:46px;height:46px}
+  .menu{left:12px;right:12px;bottom:92px;width:auto;transform-origin:center bottom}
   .dock .nav span,.dock .nav.on::before{display:none}
   .dock .nav.on{background:var(--ink);color:var(--inv)}
 }
@@ -141,6 +147,7 @@ h2{font:400 var(--fs-xl)/1.1 var(--font-display);margin:72px 0 6px;letter-spacin
   <div class="nav"><svg class="ic"><use href="#i-transcribe"/></svg><span>Transcribe</span></div>
   <div class="nav"><svg class="ic"><use href="#i-learn"/></svg><span>Learn</span></div>
   <div class="grow"></div>
+  <div class="nav" data-settings><svg class="ic"><use href="#i-gear"/></svg><span>Settings</span></div>
   <div class="nav"><svg class="ic"><use href="#i-me"/></svg><span>Me</span></div>
 </aside>
 
@@ -149,11 +156,7 @@ h2{font:400 var(--fs-xl)/1.1 var(--font-display);margin:72px 0 6px;letter-spacin
   <svg id="wave" preserveAspectRatio="none"></svg>
   <div class="top">
     <span class="eyebrow">Mojo Studios</span>
-    <div class="seg" id="theme">
-      <button data-t="auto"><svg class="ic"><use href="#i-auto"/></svg>Auto</button>
-      <button data-t="light"><svg class="ic"><use href="#i-sun"/></svg>Light</button>
-      <button data-t="dark"><svg class="ic"><use href="#i-moon"/></svg>Dark</button>
-    </div>
+
   </div>
   <h1>What are we <em>playing</em> today?</h1>
   <div class="cta">
@@ -213,7 +216,16 @@ h2{font:400 var(--fs-xl)/1.1 var(--font-display);margin:72px 0 6px;letter-spacin
   <div class="nav"><svg class="ic"><use href="#i-compose"/></svg></div>
   <div class="nav"><svg class="ic"><use href="#i-learn"/></svg></div>
   <div class="nav"><svg class="ic"><use href="#i-me"/></svg></div>
+  <div class="nav" data-settings><svg class="ic"><use href="#i-gear"/></svg></div>
 </nav>
+<div class="menu" id="settings" role="dialog" aria-label="Settings" hidden>
+  <div class="menu-h">Settings</div>
+  <div class="menu-row"><span>Appearance</span><div class="seg" id="theme">
+      <button data-t="auto"><svg class="ic"><use href="#i-auto"/></svg>Auto</button>
+      <button data-t="light"><svg class="ic"><use href="#i-sun"/></svg>Light</button>
+      <button data-t="dark"><svg class="ic"><use href="#i-moon"/></svg>Dark</button>
+    </div></div>
+</div>
 
 <script>
 const R=document.documentElement,NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -223,6 +235,10 @@ const P=i=>`var(--p${((i%12)+12)%12})`;
 const tb=document.getElementById('theme');
 function setT(t){t==='auto'?R.removeAttribute('data-theme'):R.setAttribute('data-theme',t);tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));}
 tb.onclick=e=>{const b=e.target.closest('button');b&&setT(b.dataset.t);};setT('auto');
+const menu=document.getElementById('settings');
+document.querySelectorAll('[data-settings]').forEach(n=>n.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;});
+document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))menu.hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.hidden=true;});
 // hero: a living five-line staff in the pitch spectrum
 const W=document.getElementById('wave');W.setAttribute('viewBox','0 0 1000 140');
 const defs=el('defs',{},W),g=el('linearGradient',{id:'spec',x1:0,x2:1},defs);
