@@ -198,8 +198,8 @@ Object.assign(Cmp,{
         +`</div>`
         +`<div class="reps-optgroup reps-optgroup-r">`
           +`<button class="reps-opt reps-oct" onclick="Cmp.repsCycleOct()" title="How many octaves">Octaves ×${Math.min(3,Math.max(1,st.oct||1))}</button>`
-          +`<button class="reps-opt" onclick="Cmp.repsShift(1)"${(st.shift||0)>=2?' disabled':''} title="Start an octave higher">8va ⬆️</button>`
-          +`<button class="reps-opt" onclick="Cmp.repsShift(-1)"${(st.shift||0)<=-2?' disabled':''} title="Start an octave lower">8va ⬇️</button>`
+          +`<button class="reps-opt" onclick="Cmp.repsShift(1)"${(st.shift||0)>=2?' disabled':''} title="Start an octave higher"><svg class="ic l" aria-hidden="true"><use href="#i-up"/></svg>8va</button>`
+          +`<button class="reps-opt" onclick="Cmp.repsShift(-1)"${(st.shift||0)<=-2?' disabled':''} title="Start an octave lower"><svg class="ic l" aria-hidden="true"><use href="#i-down"/></svg>8va</button>`
           +`<button class="reps-surprise" onclick="Cmp.repsSurprise()"><svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Surprise</button>`
         +`</div>`
         +`</div>`;

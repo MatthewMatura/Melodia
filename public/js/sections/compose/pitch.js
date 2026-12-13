@@ -2,6 +2,7 @@
 // Methods of the main app object (Cmp); `this` is Cmp.
 import { Toast } from '../../ui/toast.js';
 import { CmpSheet } from '../../notation/sheet.js';
+import { instOf, writtenLabel } from '../../notation/instruments.js';
 import { Cmp, extend } from '../../app/cmp.js';
 
 extend(Cmp, {
@@ -174,7 +175,8 @@ extend(Cmp, {
         buttons.push({sp,acc:accVal,label:letter+labelAccSym,deg:i+1});
       });
     }
-    // Render buttons
+    // Transposed view of a transposing part: label the buttons with the written note (the data stays concert)
+    {const _in=instOf(this.parts&&this.parts[this._activePart]); if(this._viewTransposed&&_in&&_in.x.s&&this._clef&&this._keysig)buttons.forEach(b=>{b.label=writtenLabel(b.sp,b.acc,this._clef,this._keysig,_in);});}
     row.innerHTML=buttons.map((b,i)=>{
       const degHtml=b.deg?`<span class="cmp-nbtn-lbl pb-deg">${b.deg}</span>`:'';
       return `<button class="cmp-nbtn cmp-pitch-btn" data-sp="${b.sp}" data-acc="${b.acc===null?'null':b.acc}" onclick="Cmp.setPitch(${b.sp},${b.acc===null?'null':b.acc})"><span class="cmp-nbtn-lbl pb-letter">${b.label}</span>${degHtml}</button>`;

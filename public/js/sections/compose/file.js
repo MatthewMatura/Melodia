@@ -54,7 +54,7 @@ extend(Cmp, {
     try{saves=JSON.parse(localStorage.getItem('melodia:saves')||'{}');}catch(e){saves={};}
     const id=this._currentSaveId||Date.now().toString(36);
     this._currentSaveId=id;
-    saves[id]={title,ts:this.ts,totalMeasures:this.totalMeasures,tempo:this.tempo,tone:this.tone,_clef:this._legacyClef,_keysig:this._legacyKeysig,_tab:this._tab,_melodyFlow:this._melodyFlow,parts:this.parts.map(p=>({notes:p.notes.map(n=>({...n,current:false})),mute:!!p.mute,solo:!!p.solo,tone:p.tone||"piano",clef:p.clef||null,keysig:p.keysig||null})),_activePart:this._activePart,savedAt:Date.now()};
+    saves[id]={title,ts:this.ts,totalMeasures:this.totalMeasures,tempo:this.tempo,tone:this.tone,_clef:this._legacyClef,_keysig:this._legacyKeysig,_tab:this._tab,_melodyFlow:this._melodyFlow,parts:this.parts.map(p=>({notes:p.notes.map(n=>({...n,current:false})),mute:!!p.mute,solo:!!p.solo,tone:p.tone||"piano",inst:p.inst||null,clef:p.clef||null,keysig:p.keysig||null})),_activePart:this._activePart,savedAt:Date.now()};
     try{localStorage.setItem('melodia:saves',JSON.stringify(saves));}
     catch(e){Toast.show({ic:'⚠',title:'Save failed',sub:'Browser storage may be full.',type:'e'});return;}
     Toast.show({ic:'💾',title:'Saved',sub:`"${title}" stored on this device.`});
@@ -99,7 +99,7 @@ extend(Cmp, {
     if(s.tone){this.tone=s.tone;const sel=document.getElementById('cmp-tone');if(sel)sel.value=s.tone;}
     // Phase 9A: parts schema, with legacy fallback (old saves had top-level notes only)
     if(Array.isArray(s.parts)&&s.parts.length){
-      this.parts=s.parts.map(p=>({notes:(p.notes||[]).map(n=>({...n,current:false})),mute:!!p.mute,solo:!!p.solo,tone:p.tone||"piano",clef:p.clef||s._clef||null,keysig:p.keysig||s._keysig||null}));
+      this.parts=s.parts.map(p=>({notes:(p.notes||[]).map(n=>({...n,current:false})),mute:!!p.mute,solo:!!p.solo,tone:p.tone||"piano",inst:p.inst||null,clef:p.clef||s._clef||null,keysig:p.keysig||s._keysig||null}));
       this._activePart=Math.min(s._activePart||0,this.parts.length-1);
     } else {
       this.parts=[{notes:(s.notes||[]).map(n=>({...n,current:false})),clef:s._clef||null,keysig:s._keysig||null}];

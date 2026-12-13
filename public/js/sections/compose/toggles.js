@@ -2,8 +2,19 @@
 // Methods of the main app object (Cmp); `this` is Cmp.
 import { Toast } from '../../ui/toast.js';
 import { Cmp, extend } from '../../app/cmp.js';
+import { S } from '../../core/storage.js';
+
+// Score view: Transposed (written pitch, the default) or Concert. Saved under pb_scoreView.
+Cmp._viewTransposed = S.get('scoreView','transposed')!=='concert';
 
 extend(Cmp, {
+  toggleScoreView(){
+    this._viewTransposed=!this._viewTransposed;
+    S.set('scoreView',this._viewTransposed?'transposed':'concert');
+    if(this._tab==='melody'&&this._buildPitchButtons)this._buildPitchButtons();
+    this.render();
+    Toast.show({ic:'🎼',title:this._viewTransposed?'Transposed score':'Concert pitch',sub:this._viewTransposed?'Each part shows the notes its player reads.':'Every part shows the notes that sound.',farLeft:true});
+  },
   toggleTriplet(){
     this.tripletMode=!this.tripletMode;
     if(!this.tripletMode) this._tg={base:0,count:0,accum:0};

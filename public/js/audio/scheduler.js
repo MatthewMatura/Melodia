@@ -3,6 +3,7 @@
 import { CmpSheet } from '../notation/sheet.js';
 import { SampleBank } from './sample-bank.js';
 import { Cmp, extend } from '../app/cmp.js';
+import { INSTRUMENTS } from '../notation/instruments.js';
 
 extend(Cmp, {
   _laNudge(){
@@ -305,7 +306,9 @@ extend(Cmp, {
   setTone(v){this.tone=v;SampleBank.ensure(v,this._wac);},
   setPartTone(i,v){
     if(i<0||i>=this.parts.length)return;
-    this.parts[i].tone=v;
-    SampleBank.ensure(v,this._wac);
+    // An instrument (transposition, range) or a plain sound (electronic / funny)
+    const inst=INSTRUMENTS[v]; this.parts[i].inst=inst?v:null; this.parts[i].tone=inst?inst.tone:v;
+    SampleBank.ensure(this.parts[i].tone,this._wac);
+    if(this._tab==='melody'&&this._buildPitchButtons)this._buildPitchButtons(); this.render();
   },
 });

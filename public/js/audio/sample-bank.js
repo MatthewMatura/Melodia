@@ -2,7 +2,7 @@
 
 export const SampleBank={
   BASE:'https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/',
-  GM:{piano:'acoustic_grand_piano',violin:'violin',viola:'viola',cello:'cello',dbass:'contrabass',dbass_pizz:'pizzicato_strings',flute:'flute',trumpet:'trumpet'},
+  GM:{piano:'acoustic_grand_piano',violin:'violin',viola:'viola',cello:'cello',dbass:'contrabass',dbass_pizz:'pizzicato_strings',flute:'flute',trumpet:'trumpet',guitar:'acoustic_guitar_nylon',piccolo:'piccolo',oboe:'oboe',english_horn:'english_horn',clarinet:'clarinet',bassoon:'bassoon',soprano_sax:'soprano_sax',alto_sax:'alto_sax',tenor_sax:'tenor_sax',bari_sax:'baritone_sax',horn:'french_horn',trombone:'trombone',tuba:'tuba',voice:'choir_aahs',marimba:'marimba',xylophone:'xylophone',glock:'glockenspiel'},
   GAIN:{piano:0.95,violin:0.85,viola:0.85,cello:0.9,dbass:0.95,dbass_pizz:1.0,flute:0.8,trumpet:0.75},
   REL:{piano:0.35,violin:0.22,viola:0.22,cello:0.25,dbass:0.25,dbass_pizz:0.12,flute:0.12,trumpet:0.1},
   NOTE_NAMES:['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],

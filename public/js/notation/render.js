@@ -2,6 +2,7 @@
 // Methods of the main app object (Cmp); `this` is Cmp.
 import { Toast } from '../ui/toast.js';
 import { CmpSheet } from './sheet.js';
+import { instOptionsHtml, instOf, partView } from './instruments.js';
 import { Cmp, extend } from '../app/cmp.js';
 
 extend(Cmp, {
@@ -22,16 +23,7 @@ extend(Cmp, {
     if(svgLegacy&&svgLegacy.style.display==='block')svgLegacy.style.display='none';
     const harmonyMode=this._tab==='harmony';
     const instOpts = `
-<optgroup label="Instruments">
-<option value="piano">Piano</option>
-<option value="violin">Violin</option>
-<option value="viola">Viola</option>
-<option value="cello">Cello</option>
-<option value="dbass">Double Bass</option>
-<option value="dbass_pizz">Double Bass (pizzicato)</option>
-<option value="flute">Flute</option>
-<option value="trumpet">Trumpet</option>
-</optgroup>
+${instOptionsHtml()}
 <optgroup label="Electronic">
 <option value="clap">Clap</option>
 <option value="kick808">808 Kick</option>
@@ -53,7 +45,7 @@ extend(Cmp, {
         const active=i===this._activePart?' active':'';
         const mute=p.mute?' on':'';
         const solo=p.solo?' on':'';
-        return `<div class="cmp-part-block"><div class="cmp-part-label-row"><span class="cmp-part-label${active}" onclick="Cmp.setActivePart(${i})">PART ${i+1}</span><button class="cmp-part-mute${mute}" onclick="event.stopPropagation();Cmp.togglePartMute(${i})">Mute</button><button class="cmp-part-solo${solo}" onclick="event.stopPropagation();Cmp.togglePartSolo(${i})">Solo</button><select class="cmp-part-inst" onclick="event.stopPropagation()" onchange="Cmp.setPartTone(${i},this.value)">${instOpts}</select><button onclick="event.stopPropagation();Cmp.deletePart(${i})" title="Delete part" style="background:none;border:none;cursor:pointer;font-size:12px;padding:2px 4px;color:rgba(232,20,42,.7);line-height:1;flex-shrink:0" aria-label="Delete part"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div><svg class="cmp-part-svg" data-part-idx="${i}" preserveAspectRatio="none"></svg></div>`;
+        return `<div class="cmp-part-block"><div class="cmp-part-label-row"><span class="cmp-part-label${active}" onclick="Cmp.setActivePart(${i})">PART ${i+1}</span><button class="cmp-part-mute${mute}" onclick="event.stopPropagation();Cmp.togglePartMute(${i})">Mute</button><button class="cmp-part-solo${solo}" onclick="event.stopPropagation();Cmp.togglePartSolo(${i})">Solo</button><select class="cmp-part-inst" onclick="event.stopPropagation()" onchange="Cmp.setPartTone(${i},this.value)">${instOpts}</select><button class="cmp-part-view" onclick="event.stopPropagation();Cmp.toggleScoreView()" title="Switch between transposed (written) and concert pitch"></button><button onclick="event.stopPropagation();Cmp.deletePart(${i})" title="Delete part" style="background:none;border:none;cursor:pointer;font-size:12px;padding:2px 4px;color:rgba(232,20,42,.7);line-height:1;flex-shrink:0" aria-label="Delete part"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div><svg class="cmp-part-svg" data-part-idx="${i}" preserveAspectRatio="none"></svg></div>`;
       }).join('');
     }
     // Update per-part header state (active/mute/solo/instrument) in place — no teardown.
@@ -63,7 +55,8 @@ extend(Cmp, {
       const lbl=block.querySelector('.cmp-part-label'); if(lbl)lbl.classList.toggle('active',i===this._activePart);
       const mb=block.querySelector('.cmp-part-mute'); if(mb)mb.classList.toggle('on',!!p.mute);
       const sb=block.querySelector('.cmp-part-solo'); if(sb)sb.classList.toggle('on',!!p.solo);
-      const sel=block.querySelector('.cmp-part-inst'); if(sel&&sel.value!==(p.tone||'piano'))sel.value=p.tone||'piano';
+      const sel=block.querySelector('.cmp-part-inst'); const _iv=p.inst||p.tone||'piano'; if(sel&&sel.value!==_iv)sel.value=_iv;
+      const vb=block.querySelector('.cmp-part-view'); if(vb){const _in=instOf(p); vb.hidden=!(_in&&_in.x.s); vb.textContent=this._viewTransposed?'Transposed':'Concert'; vb.classList.toggle('on',!this._viewTransposed);}
     });
     // Shared measure grid: identical mLeft + mW for every part so measure N stacks
     // vertically across parts regardless of each part's rhythm density or key signature.
@@ -82,7 +75,8 @@ extend(Cmp, {
       const psvg=container.querySelector(`svg[data-part-idx="${i}"]`);
       if(!psvg)return;
       const isActive=i===this._activePart;
-      CmpSheet.render(psvg,{notes:p.notes,ts:this.ts,totalMeasures:this.totalMeasures,selMeasures:this._selMeasuresFor(i),surpriseMeasures:isActive?this._surpriseMeasures:[],clef:p.clef||this._legacyClef,keysig:p.keysig||this._legacyKeysig,harmonies:(harmonyMode&&isActive)?this._harmonies:null,harmonyTab:harmonyMode&&isActive,pickup:this._pickup8||0,forceMW:_gMW,forceMLeft:_gMLeft});
+      const _pv=partView(p,p.clef||this._legacyClef,p.keysig||this._legacyKeysig,this._viewTransposed);
+      CmpSheet.render(psvg,{notes:_pv.notes,ts:this.ts,totalMeasures:this.totalMeasures,selMeasures:this._selMeasuresFor(i),surpriseMeasures:isActive?this._surpriseMeasures:[],clef:_pv.clef,keysig:_pv.keysig,harmonies:(harmonyMode&&isActive)?this._harmonies:null,harmonyTab:harmonyMode&&isActive,pickup:this._pickup8||0,forceMW:_gMW,forceMLeft:_gMLeft});
       // Phase 9F: apply zoom to per-part svg height
       const z=this._zoom||1;
       psvg.style.height=(108*z)+'px';

@@ -553,7 +553,8 @@ export const CmpSheet = {
     // Chroma: the note being played lights up in its pitch-class colour (--p0 = C ... --p11 = B).
     const _pcL={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[String(n.p||'')[0]];
     const curCol=_pcL==null?'var(--cur)':`var(--p${(_pcL+(/#/.test(n.p)?1:/^.b/.test(n.p)?-1:0)+12)%12})`;
-    const fill=isCur?curCol:'color-mix(in oklch,var(--ink) 75%,transparent)';
+    // Range flags (instrument range): out of range = red, hard = light red
+    const fill=isCur?curCol:n._rng==='out'?'var(--err)':n._rng==='hard'?'color-mix(in oklch,var(--err) 50%,var(--ink) 25%)':'color-mix(in oklch,var(--ink) 75%,transparent)';
     const open=n.d<=2;
     const stemUp=!!n._stemUp;
     let s='';
