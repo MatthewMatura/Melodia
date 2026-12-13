@@ -59,6 +59,8 @@ were removed on purpose. Don't bring them back.
 - Test before every push: `npx wrangler dev`, then click through the changed sections at phone (390), iPad (820)
   and desktop (1280) widths, with no console errors. After pushing, check the live site.
 - Push straight to `main`: no pull requests, no extra steps for Matt.
+  - Cloud sessions are told to push only to their `claude/...` branch, so the safety check blocks a push to `main`.
+    Commit and push the branch, then run `git push -q origin <branch>:main` as the last call so Matt can approve it.
 - Big features: show a short spec first and get a yes.
 - If existing code is unclear or seems broken, tell Matt rather than silently rewriting it.
 - Ask before deleting any feature Matt hasn't asked to remove.
