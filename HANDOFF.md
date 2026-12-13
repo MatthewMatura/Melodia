@@ -41,7 +41,7 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
   - Mojo and Sage stay as characters. Keep their current look.
   - Next steps, one push each, with Matt checking each: (1) load tokens.css plus the fonts in the app, and add the rail, the dock
     and Settings with the theme switch ✅ done 2026-12-13 (`css/shell.css`, `js/ui/shell-nav.js`; the theme only changes the shell
-    until step 3, because base.css still sets the old dark colours; on phone the old menu button stays, for Transcribe); (2) the Home bento; (3) restyle each section; (4) motion; (5) layout fixes, including
+    until step 3, because base.css still sets the old dark colours; on phone the old menu button stays, for Transcribe); (2) the Home bento ✅ done 2026-12-13 (follows the theme; Mojo sits in the hero; `js/app/home.js`, `css/home.css`); (3) restyle each section; (4) motion; (5) layout fixes, including
     Mojo overlapping the note buttons on phone. Afterwards, decide whether to remove design.html.
 - Avatar and admin panel are gone. Matt may rebuild an admin panel after the redesign.
 

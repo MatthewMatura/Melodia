@@ -9,5 +9,5 @@
 .cmp-menu-hdr{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#f5c518;padding:4px 8px 12px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:6px;}
 .cmp-menu-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;color:#f4f4f6;font-family:inherit;font-size:17px;font-weight:600;padding:14px 12px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .cmp-menu-item:active{background:rgba(245,197,24,.14);}
-#view-home{background:#0c0c0e;}
+#view-home{background:var(--bg);color:var(--ink);transition:background var(--t-med),color var(--t-med);}
 #view-home.active{display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;}

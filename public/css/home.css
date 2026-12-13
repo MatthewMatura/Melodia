@@ -1,31 +1,50 @@
-/* Mojo Studios: Home screen. */
-/* ===== Home (refined) ===== */
-.home-wrap{--hk-bg:#0c0c0e;--hk-card:#15151b;--hk-card2:#1c1c24;--hk-line:rgba(255,255,255,.07);--hk-text:#f4f4f6;--hk-sub:#9a9aa6;--hk-gold:#f5c518;
-  width:100%;max-width:880px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px 32px;box-sizing:border-box;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--hk-text);letter-spacing:-.01em;}
-.home-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
-.home-brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.02em;}
-.home-brand-mark{width:30px;height:30px;border-radius:9px;background:var(--hk-gold);color:#111;display:grid;place-items:center;}
-.home-brand-mark svg{width:17px;height:17px;}
-.home-mascot{display:flex;justify-content:center;margin:4px 0 22px;}
-.home-mascot .cmp-beaver{display:block;width:150px;height:auto;transform-origin:50% 100%;animation:homeFloat 2.8s ease-in-out infinite;}
-@keyframes homeFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
-.home-mascot .bvr-arm-l{transform-origin:80% 80%;animation:bvrFlex 1.6s ease-in-out infinite;}
-.home-mascot .bvr-arm-r{transform-origin:20% 80%;animation:bvrFlex 1.6s ease-in-out infinite;}
-@keyframes bvrFlex{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-1.6px) scale(1.06);}}
-.home-mascot .bvr-body{transform-origin:50% 100%;animation:bvrBreathe 1.6s ease-in-out infinite;}
-@keyframes bvrBreathe{0%,100%{transform:scale(1);}50%{transform:scale(1.025,1.015);}}
-.home-grid{display:grid;grid-template-columns:1fr;gap:10px;width:100%;margin-bottom:26px;}
-.home-btn{display:flex;align-items:center;gap:14px;text-align:left;background:var(--hk-card);border:1px solid var(--hk-line);border-radius:16px;padding:14px 16px;color:var(--hk-text);font:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent;}
-.home-btn:hover{background:var(--hk-card2);border-color:rgba(255,255,255,.13);}
-.home-btn:active{transform:scale(.985);}
-.home-btn-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);}
-.home-btn-ic svg{width:21px;height:21px;}
-.home-btn-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
-.home-btn-t{font-size:16px;font-weight:600;letter-spacing:-.01em;}
-.home-btn-d{font-size:13px;color:var(--hk-sub);line-height:1.35;}
-.home-btn-chev{flex:none;color:#55555f;width:18px;height:18px;}
-@media(min-width:640px){.home-grid{grid-template-columns:1fr 1fr;}.home-grid>.home-btn:last-child:nth-child(odd){grid-column:1/-1;}.home-mascot .cmp-beaver{width:190px;}}
-@media(prefers-reduced-motion:reduce){.home-mascot *{animation:none!important;}}
-.cmp-menu-item .cmi-ic{font-size:20px;line-height:1;}
-
+/* Mojo Studios: Home ("Chroma" bento). Follows the theme: shell.css gives #view-home the tokens' colours. */
+.hm{width:100%;max-width:1280px;box-sizing:border-box;padding:0 clamp(20px,4vw,56px) 48px;font:400 var(--fs-md)/1.55 var(--font);letter-spacing:-.01em;color:var(--ink)}
+.hm-hero{position:relative;padding:max(40px,env(safe-area-inset-top)) 0 40px}
+#hm-wave{position:absolute;left:0;right:0;top:20px;width:100%;height:140px;opacity:.9;pointer-events:none}
+.hm-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.hm-eyebrow{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--ink-2);font-weight:500}
+.hm-h1{position:relative;z-index:1;font:400 var(--fs-2xl)/.98 var(--font-display);letter-spacing:-.02em;margin:40px 0 0;max-width:12ch}
+.hm-h1 em{font-style:italic;background:linear-gradient(90deg,var(--p8),var(--p10),var(--p0),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.hm-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;position:relative;z-index:1}
+.hm-btn{font:inherit;font-weight:500;font-size:var(--fs-md);height:46px;padding:0 22px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:transform var(--t-fast) var(--ease),border-color var(--t-fast),opacity var(--t-fast)}
+.hm-btn:hover{border-color:var(--ink-2)}
+.hm-btn:active{transform:scale(.97)}
+.hm-btn.primary{background:var(--ink);color:var(--inv);border-color:transparent}
+.hm-btn.primary:hover{opacity:.9}
+.hm-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.hm-tile{--h:var(--ink);position:relative;overflow:hidden;background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;min-height:220px;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--t-med) var(--ease),border-color var(--t-med),background var(--t-med)}
+.hm-tile::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 100% 0,color-mix(in oklch,var(--h) 16%,transparent),transparent 70%);opacity:.55;transition:opacity var(--t-med)}
+.hm-tile:hover{transform:translateY(-3px);border-color:color-mix(in oklch,var(--h) 45%,transparent)}
+.hm-tile:hover::before{opacity:1}
+.hm-tile:active{transform:scale(.985)}
+.hm-tile:focus-visible{outline:2px solid var(--h);outline-offset:2px}
+.hm-tile>*{position:relative;width:100%}
+.hm-th{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hm-tile h3{margin:0;font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em}
+.hm-tile p{margin:3px 0 0;font-size:var(--fs-sm);color:var(--ink-2)}
+.hm-pc{flex:none;font:italic 400 26px/1 var(--font-display);color:var(--h);min-width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid color-mix(in oklch,var(--h) 40%,transparent)}
+.hm-viz{margin-top:auto;padding-top:18px}
+.s-learn .hm-viz{display:grid;place-items:center}
+.s-sight{grid-column:span 4;min-height:300px}.s-learn{grid-column:span 2;min-height:300px}
+.s-comp,.s-reps,.s-trans{grid-column:span 2}
+.hm-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:var(--fs-xs);color:var(--ink-3)}
+.hm-meta b{color:var(--ink);font-weight:500}
+.hm-bars{display:flex;align-items:center;gap:3px;height:64px}
+.hm-bars i{flex:1;border-radius:2px;opacity:.85;animation:hm-eq 1.2s var(--ease) infinite alternate}
+@keyframes hm-eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.hm-ladder{display:flex;align-items:flex-end;gap:5px;height:72px}
+.hm-ladder i{flex:1;border-radius:5px 5px 2px 2px;opacity:.9}
+/* Mojo: same character, sitting in the hero */
+.home-mascot{margin:-8px -6px 0 0}
+.home-mascot .cmp-beaver{display:block;width:120px;height:auto;transform-origin:50% 100%;animation:homeFloat 2.8s ease-in-out infinite}
+@keyframes homeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.home-mascot .bvr-arm-l{transform-origin:80% 80%;animation:bvrFlex 1.6s ease-in-out infinite}
+.home-mascot .bvr-arm-r{transform-origin:20% 80%;animation:bvrFlex 1.6s ease-in-out infinite}
+@keyframes bvrFlex{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.6px) scale(1.06)}}
+.home-mascot .bvr-body{transform-origin:50% 100%;animation:bvrBreathe 1.6s ease-in-out infinite}
+@keyframes bvrBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,1.015)}}
+@media (min-width:900px){.home-mascot .cmp-beaver{width:150px}}
+@media (max-width:900px){.hm-bento{grid-template-columns:repeat(2,1fr)}.s-sight{grid-column:span 2}.s-learn,.s-comp,.s-reps,.s-trans{grid-column:span 1}}
+@media (max-width:640px){.hm-hero{padding-top:max(20px,env(safe-area-inset-top))}.hm-h1{margin-top:12px}.hm-bento{grid-template-columns:1fr}.s-sight,.s-learn,.s-comp,.s-reps,.s-trans{grid-column:span 1}.home-mascot .cmp-beaver{width:96px}}
+@media (prefers-reduced-motion:reduce){.home-mascot *,.hm-bars i{animation:none!important}}
