@@ -175,17 +175,17 @@ extend(Cmp, {
     if(this._countState===1){
       this.countingOn=true;
       this.countingOutLoud=false;
-      if(btn){btn.textContent='🔢';btn.classList.add('on');}
+      if(btn){btn.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-count"/></svg>';btn.classList.add('on');}
       Toast.show({ic:'🔢',title:'Counting On',sub:'',cat:'counting'});
     } else if(this._countState===2){
       this.countingOn=true;
       this.countingOutLoud=true;
-      if(btn){btn.textContent='🗣️';btn.classList.add('on');}
+      if(btn){btn.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg>';btn.classList.add('on');}
       Toast.show({ic:'🗣️',title:'Count Out Loud On',sub:'',cat:'counting'});
     } else {
       this.countingOn=false;
       this.countingOutLoud=false;
-      if(btn){btn.textContent='🔢';btn.classList.remove('on');}
+      if(btn){btn.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-count"/></svg>';btn.classList.remove('on');}
       Toast.show({ic:'🔢',title:'Counting Off',sub:'',cat:'counting'});
     }
     this.render();

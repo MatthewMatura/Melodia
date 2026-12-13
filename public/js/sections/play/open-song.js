@@ -19,7 +19,7 @@ Object.assign(Cmp,{
         return{p:L+oc,d,dot,dur8,rest:false,triplet:false,tripletPos:null,tied:tok[2]==='~',current:false,staffPos:sp,acc,pitched:true};
       });
     },
-    _setPlayEditLabel(on){const b=document.querySelector('#cmp-s3 .cmp-play-edit'); if(b)b.innerHTML=on?'▶️ Play view':'✏️ Edit';},
+    _setPlayEditLabel(on){const b=document.querySelector('#cmp-s3 .cmp-play-edit'); if(b)b.innerHTML=on?'<svg class="ic l" aria-hidden="true"><use href="#i-play"/></svg>Play view':'<svg class="ic l" aria-hidden="true"><use href="#i-edit"/></svg>Edit';},
     togglePlayEdit(){
       const s3=document.getElementById('cmp-s3'); if(!s3)return;
       const on=!s3.classList.contains('editing');

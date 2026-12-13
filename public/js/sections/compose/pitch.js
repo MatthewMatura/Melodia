@@ -86,9 +86,9 @@ extend(Cmp, {
     const btn=document.getElementById('cmp-pitchmode-btn');
     const s=this._scaleId&&this.SCALES[this._scaleId];
     const srb=document.getElementById('cmp-sr-pitchmode-btn');
-    if(srb)srb.textContent=s?('🎵 '+s.name):'🎵 Pitch Class';
+    if(srb)srb.textContent=s?(s.name):'Pitch Class';
     if(!btn)return;
-    btn.textContent=s?('🎵 '+s.name):'🎵 Pitch Class';
+    btn.textContent=s?(s.name):'Pitch Class';
   },
 
   // Build pitch button row based on current scale + key signature

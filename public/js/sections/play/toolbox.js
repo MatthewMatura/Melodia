@@ -73,7 +73,7 @@ extend(Cmp, {
   _showNudgeToast(){
     const el=document.getElementById('cmp-nudge-toast'); if(!el||!this._keysig)return;
     const mode=this._keysig.major===false?'minor':'Major';
-    el.textContent='🎼 '+this._keysig.name+' '+mode;
+    el.textContent=''+this._keysig.name+' '+mode;
     el.classList.add('show');
     clearTimeout(this._nudgeToastT);
     this._nudgeToastT=setTimeout(()=>{el.classList.remove('show');},1300);
@@ -127,7 +127,7 @@ extend(Cmp, {
     const kb=document.getElementById('cmp-play-key-btn');
     const glyph={treble:'𝄞',bass:'𝄢',alto:'𝄡',tenor:'𝄡'};
     if(cb&&this._clef){const nm=this._clef[0].toUpperCase()+this._clef.slice(1);cb.innerHTML='<span class="cmp-clef-glyph-inline">'+(glyph[this._clef]||'𝄞')+'</span>'+nm+' Clef';}
-    if(kb&&this._keysig){const mode=this._keysig.major===false?'minor':'Major';kb.textContent='🎼 '+this._keysig.name+' '+mode;}
+    if(kb&&this._keysig){const mode=this._keysig.major===false?'minor':'Major';kb.textContent=''+this._keysig.name+' '+mode;}
     const sv=document.getElementById('cmp-play-semi-val');
     if(sv){const s=this._playSemi||0; sv.textContent=(s>0?'+':'')+s;}
     const ov=document.getElementById('cmp-play-oct-val');

@@ -29,6 +29,7 @@
   .view{left:76px!important}
   .cmp-menu-btn{display:none!important}
   .cmp-topbar{min-height:56px}
+  .learn-modules{left:76px;width:auto}
 }
 /* Phone: floating glass dock; screens stop above it. The old menu button stays for Transcribe. */
 @media (max-width:640px){
@@ -40,3 +41,10 @@
   .ms-dock .ms-nav.on{background:var(--ink);color:var(--inv)}
   .ms-set{left:12px;right:12px;bottom:92px;width:auto;max-width:none;transform-origin:center bottom}
 }
+/* Line icons from the sprite (replaces emoji on buttons) */
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block}
+.ic.l{margin-right:.4em}
+.cmp-play-btn .ic{width:22px;height:22px;vertical-align:middle}
+.cmb-ic .ic{width:36px;height:36px;stroke-width:1.4}
+.lh-card-emoji .ic{width:26px;height:26px}
+.lh-card-emoji{filter:none}

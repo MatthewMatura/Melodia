@@ -189,8 +189,8 @@ extend(Cmp, {
     if(kb){
       if(this._keysig){
         const mode=this._keysig.major?'Major':'minor';
-        kb.textContent='🎼 '+this._keysig.name+' '+mode;
-      } else kb.textContent='🎼 Tonic';
+        kb.textContent=''+this._keysig.name+' '+mode;
+      } else kb.textContent='Tonic';
     }
     this._updateScaleLabel();
   },

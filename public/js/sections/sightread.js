@@ -69,12 +69,12 @@ extend(Cmp, {
     const set=(id,html)=>{const b=document.getElementById(id);if(b)b.innerHTML=html;};
     const glyph={treble:'𝄞',bass:'𝄢',alto:'𝄡',tenor:'𝄡'};
     const cl=this._legacyClef||'treble';
-    set('cmp-sr-clef-btn',R.clef?'🎲 Random':`<span class="cmp-clef-glyph-inline">${glyph[cl]||'𝄞'}</span>${cl[0].toUpperCase()+cl.slice(1)}`);
-    set('cmp-sr-tonic-btn',R.key?'🎲 Random':('🎼 '+(((this._keysig&&this._keysig.name)||'C'))+' '+((this._keysig&&this._keysig.major===false)?'minor':'Major')));
-    set('cmp-sr-ts-btn',R.ts?'🎲 Random':('🕐 '+(((this.ts&&this.ts.b)||4))+'/'+(((this.ts&&this.ts.v)||4))));
-    set('cmp-sr-pitchmode-btn',R.scale?'🎲 Random':((this._scaleId&&this.SCALES[this._scaleId])?('🎵 '+this.SCALES[this._scaleId].name):'🎵 Pitch Class'));
-    set('cmp-sr-bars-btn',R.bars?'📏 Random':('📏 '+(this._sightBars||4)+' Bars'));
-    set('cmp-sr-level-btn',R.level?'🎚️ Random':('🎚️ '+this._levelName(this._sightLevel||2)));
+    set('cmp-sr-clef-btn',R.clef?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':`<span class="cmp-clef-glyph-inline">${glyph[cl]||'𝄞'}</span>${cl[0].toUpperCase()+cl.slice(1)}`);
+    set('cmp-sr-tonic-btn',R.key?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':(''+(((this._keysig&&this._keysig.name)||'C'))+' '+((this._keysig&&this._keysig.major===false)?'minor':'Major')));
+    set('cmp-sr-ts-btn',R.ts?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':('<svg class="ic l" aria-hidden="true"><use href="#i-clock"/></svg>'+(((this.ts&&this.ts.b)||4))+'/'+(((this.ts&&this.ts.v)||4))));
+    set('cmp-sr-pitchmode-btn',R.scale?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':((this._scaleId&&this.SCALES[this._scaleId])?(''+this.SCALES[this._scaleId].name):'Pitch Class'));
+    set('cmp-sr-bars-btn',R.bars?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':(''+(this._sightBars||4)+' Bars'));
+    set('cmp-sr-level-btn',R.level?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':(''+this._levelName(this._sightLevel||2)));
   },
   surpriseSightRead(silent){
     if(this.playing)this.stop(true);

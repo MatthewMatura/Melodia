@@ -318,3 +318,10 @@ transform:scale(.96);
 .cmp-customts-ok{border-color:var(--accent) !important;color:var(--accent) !important;}
 .cmp-customts-ok:active{background:color-mix(in oklch,var(--accent) 18%,transparent);}
 
+/* Phone: Mojo sits above the note rows (small, right) so he never covers the buttons */
+@media (max-width:640px){
+  #cmp-s3 .cmp-rhythm-stack{flex-direction:column;gap:0;padding:0 4px}
+  #cmp-s3 .cmp-rhythm-stack .cmp-mascot-slot,#cmp-s3 .rhythm-only.cmp-rhythm-stack .cmp-mascot-slot{order:-1;padding:0 4px;justify-content:flex-end;margin-bottom:-22px}
+  #cmp-s3 .cmp-rhythm-stack .cmp-mascot-slot svg,#cmp-s3 .rhythm-only.cmp-rhythm-stack .cmp-mascot-slot svg{height:64px}
+  .cmp-rhythm-mainrow,.cmp-rhythm-mainrow>*{min-width:0;max-width:100%}
+}

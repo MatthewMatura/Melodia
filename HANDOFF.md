@@ -19,7 +19,7 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 
 ## Status (2026-12-13)
 
-- Phase 2 steps 1-3 are live (rail/dock/Settings, Home bento, every section on the Chroma tokens with Light/Dark). Step 4 (motion) ✅ too (`css/motion.css`; the playing note lights up in its pitch colour, in `notation/sheet.js`). Next: step 5 (layout fixes: Mojo overlapping buttons on phone, Learn lesson covering the rail) and swapping emoji button icons for the SVG set.
+- Phase 2 steps 1-3 are live (rail/dock/Settings, Home bento, every section on the Chroma tokens with Light/Dark). Step 4 (motion) ✅ too (`css/motion.css`; the playing note lights up in its pitch colour, in `notation/sheet.js`). Step 5 ✅ 2026-12-13: on phone Mojo sits above the Compose note rows; the Learn lesson panel starts right of the rail; emoji on buttons swapped for line icons (sprite in index.html, `.ic` / `.ic.l` in shell.css). Still emoji (left on purpose): toast icons, Learn lesson/module artwork in `learn/lessons.js`. Next: decide whether to remove design.html, then Phase 3 (parts in different keys) after Matt's OK.
 
 - Phase 1 (modules) is done and live.
 - Removed on Matt's request: Bux, savings bank, Shop, stickers, closet, composing challenges, Compose's Submit
@@ -49,7 +49,6 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 
 ## Known issues (not fixed)
 
-- Compose on phone: Mojo overlaps the note buttons.
 - Sounds load from gleitz.github.io, and the Bravura font from cdn.jsdelivr.net. If either site is down, the app
   loses samples or note symbols. Consider hosting both locally.
 - Sight-read stats, rhythm-error logs and avatar data are no longer written. Old saved data from the removed features is still in localStorage, unused.
@@ -62,4 +61,5 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 - Design: ask for one reference app or site Matt likes before the first sample. Two rejected rounds cost a lot.
 
 - Several tasks in one message: do them as one batch, with one test and one push.
+- Playwright: drive nav with `el.click()` in page.evaluate (the rail and dock both match `[data-nav]`, so page.click waits on the hidden one).
 - Mid-task messages that change scope cost a re-plan. Where possible, send the full list at once.

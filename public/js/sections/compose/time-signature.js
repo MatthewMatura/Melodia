@@ -41,7 +41,7 @@ extend(Cmp, {
     const {top,bot}=this._customTs;
     const tEl=document.getElementById('cmp-cts-top'); if(tEl)tEl.textContent=top;
     const bEl=document.getElementById('cmp-cts-bot'); if(bEl)bEl.textContent=bot;
-    const ok=document.getElementById('cmp-cts-ok'); if(ok)ok.textContent=`✓ Use ${top}/${bot}`;
+    const ok=document.getElementById('cmp-cts-ok'); if(ok)ok.innerHTML=`<svg class="ic l" aria-hidden="true"><use href="#i-check"/></svg>Use ${top}/${bot}`;
     const tu=document.getElementById('cmp-cts-top-up'); if(tu)tu.disabled=top>=32;
     const td=document.getElementById('cmp-cts-top-dn'); if(td)td.disabled=top<=1;
     const arr=this._CTS_BOTS, bIdx=arr.indexOf(bot);

@@ -180,7 +180,7 @@ Object.assign(Cmp,{
     _repsRenderBar(){
       const bar=document.getElementById('cmp-reps-bar'); if(!bar)return;
       const st=this._repsState, RK=this.REPS_KEYS, k=RK[st.key%RK.length];
-      const types=[['scale','🎵 Scale'],['arp','🎶 Arpeggio'],['both','😱 Scale & Arpeggio']];
+      const types=[['scale','Scale'],['arp','Arpeggio'],['both','Scale & Arpeggio']];
       const clefLbl=({treble:'𝄞 Treble',bass:'𝄢 Bass',alto:'𝄡 Alto',tenor:'𝄡 Tenor'})[st.clef||'treble'];
       const qLbl=(st.type==='arp')?((st.quality||'major')==='major'?'Major':'Minor'):({major:'Major',natural:'Nat. minor',harmonic:'Harm. minor',melodic:'Mel. minor'})[st.quality||'major'];
       const menuBtn=(onclick,txt,lbl,cls)=>`<div class="reps-menu-wrap"><button class="reps-menu ${cls||''}" onclick="${onclick}">${txt}</button><div class="reps-menu-lbl">${lbl}</div></div>`;
@@ -194,13 +194,13 @@ Object.assign(Cmp,{
           +menu('ts',(st.ts||'4/4'),'Meter')
           +menu('key',k.name,'Key')
           +menu('rhythm',this._repsRhythmLabel(),'Rhythm')
-          +menuBtn('Cmp.repsNewRhythm()','🎲 New','Conquer','reps-reroll')
+          +menuBtn('Cmp.repsNewRhythm()','<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>New','Conquer','reps-reroll')
         +`</div>`
         +`<div class="reps-optgroup reps-optgroup-r">`
-          +`<button class="reps-opt reps-oct" onclick="Cmp.repsCycleOct()" title="How many octaves">🎼 Octaves ×${Math.min(3,Math.max(1,st.oct||1))}</button>`
+          +`<button class="reps-opt reps-oct" onclick="Cmp.repsCycleOct()" title="How many octaves">Octaves ×${Math.min(3,Math.max(1,st.oct||1))}</button>`
           +`<button class="reps-opt" onclick="Cmp.repsShift(1)"${(st.shift||0)>=2?' disabled':''} title="Start an octave higher">8va ⬆️</button>`
           +`<button class="reps-opt" onclick="Cmp.repsShift(-1)"${(st.shift||0)<=-2?' disabled':''} title="Start an octave lower">8va ⬇️</button>`
-          +`<button class="reps-surprise" onclick="Cmp.repsSurprise()">🎲 Surprise</button>`
+          +`<button class="reps-surprise" onclick="Cmp.repsSurprise()"><svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Surprise</button>`
         +`</div>`
         +`</div>`;
       bar.innerHTML=h;
@@ -218,7 +218,7 @@ Object.assign(Cmp,{
       else if(kind==='key'){ title='Key'; body=`<div class="reps-modal-grid">`+RK.map((k,i)=>opt(k.name,st.key===i,`Cmp.repsSetKey(${i})`)).join('')+`</div>`; }
       else if(kind==='rhythm'){ title='Rhythm'; body=this._repsRhythmModalBody(); }
       const ov=document.createElement('div'); ov.className='reps-modal-ov'; ov.id='reps-modal';
-      ov.innerHTML=`<div class="reps-modal" onclick="event.stopPropagation()"><div class="reps-modal-hd">${title}<button class="reps-modal-x" onclick="Cmp._closeRepsModal()">✕</button></div><div class="reps-modal-body">${body}</div></div>`;
+      ov.innerHTML=`<div class="reps-modal" onclick="event.stopPropagation()"><div class="reps-modal-hd">${title}<button class="reps-modal-x" onclick="Cmp._closeRepsModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="reps-modal-body">${body}</div></div>`;
       ov.addEventListener('click',()=>this._closeRepsModal());
       document.body.appendChild(ov);
     },
@@ -232,7 +232,7 @@ Object.assign(Cmp,{
         +sVals.map(v=>`<button class="reps-modal-opt${mode==='straight'&&(st.straightVal||2)===v[0]?' on':''}" onclick="Cmp.repsSetRhythm('straight',${v[0]})">${v[1]}</button>`).join('')+`</div>`;
       if(pats.length){ h+=`<div class="reps-modal-sec">Patterns — mix it up</div><div class="reps-modal-grid">`
         +pats.map(p=>`<button class="reps-modal-opt${mode==='pattern'&&st.pattern===p.id?' on':''}" onclick="Cmp.repsSetRhythm('pattern','${p.id}')">${p.name}</button>`).join('')+`</div>`; }
-      h+=`<div class="reps-modal-sec">Challenge</div><div class="reps-modal-grid"><button class="reps-modal-opt${mode==='random'?' on':''}" onclick="Cmp.repsSetRhythm('random')">🎲 Random</button></div>`;
+      h+=`<div class="reps-modal-sec">Challenge</div><div class="reps-modal-grid"><button class="reps-modal-opt${mode==='random'?' on':''}" onclick="Cmp.repsSetRhythm('random')"><svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random</button></div>`;
       return h;
     },
     _repsCap(){ return ((this.TIME_SIGS||[]).find(t=>t.label===(this._repsState.ts||'4/4'))||{cap:8}).cap; },
