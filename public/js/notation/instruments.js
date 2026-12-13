@@ -80,17 +80,20 @@ function toWritten(n, cClef, cKey, inst, wClef, wKey) {
   return { staffPos: st - center(wClef), acc: eff === CmpSheet._keyAccForLetter(L, wKey) ? null : eff, L, eff, oct: Math.floor(st / 7) };
 }
 
-// What to draw for a part: notes (copies, with range flags), clef and key.
-export function partView(p, clef, keysig, transposed) {
+// What to draw for a part. written = Transposed view or Part view. Clef: the part's own choice
+// (p.wclef), else the instrument's clef in written views, else the clef the notes are stored in.
+const X0 = { x: { d: 0, s: 0 } };
+export function partView(p, clef, keysig, written) {
   const inst = instOf(p);
-  if (!inst || !clef || !keysig) return { notes: p.notes, clef, keysig };
-  const xp = transposed && (inst.x.s !== 0);
-  const wClef = xp ? inst.clef : clef, wKey = xp ? transposeKey(keysig, inst.x.s) : keysig;
+  if (!clef || !keysig || (!inst && !p.wclef)) return { notes: p.notes, clef, keysig };
+  const xp = !!(written && inst && inst.x.s !== 0);
+  const wClef = p.wclef || (written && inst ? inst.clef : clef), wKey = xp ? transposeKey(keysig, inst.x.s) : keysig;
+  const move = xp || wClef !== clef;
   const notes = p.notes.map(n => {
     if (n.rest || typeof n.staffPos !== 'number') return n;
-    const m = abs(n, clef, keysig).midi, c = { ...n };
-    c._rng = (m < inst.r[0] || m > inst.r[1]) ? 'out' : (m < inst.e[0] || m > inst.e[1]) ? 'hard' : null;
-    if (xp) { const w = toWritten(n, clef, keysig, inst, wClef, wKey); c.staffPos = w.staffPos; c.acc = w.acc; }
+    const c = { ...n };
+    if (inst) { const m = abs(n, clef, keysig).midi; c._rng = (m < inst.r[0] || m > inst.r[1]) ? 'out' : (m < inst.e[0] || m > inst.e[1]) ? 'hard' : null; }
+    if (move) { const w = toWritten(n, clef, keysig, xp ? inst : X0, wClef, wKey); c.staffPos = w.staffPos; c.acc = w.acc; }
     return c;
   });
   return { notes, clef: wClef, keysig: wKey, transposed: xp };

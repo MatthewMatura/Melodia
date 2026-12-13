@@ -8,6 +8,17 @@ import { S } from '../../core/storage.js';
 Cmp._viewTransposed = S.get('scoreView','transposed')!=='concert';
 
 extend(Cmp, {
+  // Part view: only this part, in written pitch (what its player reads)
+  togglePartView(i){
+    this._partView=this._partView===i?null:i;
+    if(this._partView!=null&&this.setActivePart)this.setActivePart(i);
+    if(this._tab==='melody'&&this._buildPitchButtons)this._buildPitchButtons();
+    this.render();
+  },
+  setPartClef(i,v){
+    const p=this.parts&&this.parts[i]; if(!p)return;
+    p.wclef=v||null; this.render();
+  },
   toggleScoreView(){
     this._viewTransposed=!this._viewTransposed;
     S.set('scoreView',this._viewTransposed?'transposed':'concert');
