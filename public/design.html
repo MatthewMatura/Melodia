@@ -5,64 +5,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mojo Studios: design sample</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-reg) var(--fs-md)/1.5 var(--font);transition:background var(--t-med),color var(--t-med)}
-.wrap{max-width:1040px;margin:0 auto;padding:var(--sp-5) var(--sp-4) var(--sp-7)}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-6)}
-h1{font-size:var(--fs-2xl);font-weight:var(--fw-black);margin:0;letter-spacing:-.01em}
-h1 b{color:var(--accent-text)}
-h2{font-size:var(--fs-lg);font-weight:var(--fw-black);margin:var(--sp-7) 0 var(--sp-3)}
-.sub{color:var(--ink-2);margin:var(--sp-1) 0 0}
-.note{color:var(--ink-3);font-size:var(--fs-sm)}
-.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--shadow-1)}
-.grid{display:grid;gap:var(--sp-4)}
-.g-sw{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+body{margin:0;background:var(--glow),var(--bg);background-repeat:no-repeat;color:var(--ink);font:var(--fw-reg) var(--fs-md)/1.55 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.006em;transition:background-color var(--t-med),color var(--t-med)}
+.wrap{max-width:1040px;margin:0 auto;padding:var(--sp-6) var(--sp-5) var(--sp-7)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-6)}
+h1{font-size:var(--fs-2xl);font-weight:var(--fw-black);margin:0;letter-spacing:-.035em;line-height:1.05}
+h1 b{background:linear-gradient(120deg,var(--gold),var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:var(--fs-xs);font-weight:var(--fw-bold);margin:var(--sp-7) 0 var(--sp-3);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.sub{color:var(--ink-2);margin:var(--sp-2) 0 0}
+.note{color:var(--ink-3);font-size:var(--fs-sm);margin:var(--sp-3) 0 0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--shadow-1);backdrop-filter:blur(12px)}
+.grid{display:grid;gap:var(--sp-3)}
+.g-sw{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 .sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surf)}
-.sw i{display:block;height:64px}
-.sw span{display:block;padding:var(--sp-2) var(--sp-3);font-size:var(--fs-xs);color:var(--ink-2)}
-.sw b{display:block;color:var(--ink);font-size:var(--fs-sm)}
-.btn{font:inherit;font-weight:var(--fw-black);font-size:var(--fs-md);border:0;border-radius:var(--r-md);padding:12px 20px;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer;
-  transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),background var(--t-med)}
-.btn:active{transform:translateY(3px);box-shadow:none}
-.btn-primary{background:var(--gold);color:var(--gold-ink);box-shadow:0 3px 0 #b38d00}
-.btn-secondary{background:var(--surf-2);color:var(--ink);box-shadow:var(--shadow-press)}
-.btn-ghost{background:transparent;color:var(--accent-text)}
-.btn-ghost:hover{background:var(--accent-soft)}
-.btn-danger{background:var(--err-soft);color:var(--err)}
-.btn-icon{padding:10px;border-radius:var(--r-pill)}
-.row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
-.toggle{display:inline-flex;background:var(--surf-2);border-radius:var(--r-pill);padding:4px;gap:2px}
-.toggle button{font:inherit;font-weight:var(--fw-bold);font-size:var(--fs-sm);border:0;background:transparent;color:var(--ink-2);padding:6px 12px;border-radius:var(--r-pill);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
-.toggle button.on{background:var(--surf);color:var(--ink);box-shadow:var(--shadow-1)}
-.toggle .ic{width:18px;height:18px}
-.g-tiles{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.tile{display:flex;gap:var(--sp-3);align-items:flex-start;cursor:pointer;transition:transform var(--t-med) var(--ease-bounce),box-shadow var(--t-med)}
-.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
-.tile .badge{width:48px;height:48px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text)}
-.tile h3{margin:0;font-size:var(--fs-lg);font-weight:var(--fw-black)}
+.sw i{display:block;height:56px}
+.sw span{display:block;padding:var(--sp-2) var(--sp-3);font-size:var(--fs-xs);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sw b{display:block;color:var(--ink);font-weight:var(--fw-med)}
+.btn{font:inherit;font-weight:var(--fw-med);font-size:var(--fs-md);border:1px solid transparent;border-radius:var(--r-pill);height:40px;padding:0 18px;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer;
+  transition:transform var(--t-fast) var(--ease),background var(--t-med),border-color var(--t-med)}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--gold);color:var(--gold-ink);box-shadow:0 0 0 1px rgba(245,197,24,.3),0 8px 24px -8px rgba(245,197,24,.55)}
+.btn-primary:hover{background:var(--gold-2)}
+.btn-secondary{background:var(--surf-2);color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{color:var(--ink);background:var(--surf-2)}
+.btn-danger{background:transparent;color:var(--err);border-color:var(--err-soft)}
+.btn-icon{width:40px;padding:0;justify-content:center}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.toggle{display:inline-flex;background:var(--surf-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px;gap:2px}
+.toggle button{font:inherit;font-weight:var(--fw-med);font-size:var(--fs-sm);border:0;background:transparent;color:var(--ink-2);padding:5px 12px;border-radius:var(--r-pill);display:inline-flex;gap:6px;align-items:center;cursor:pointer;transition:background var(--t-med),color var(--t-med)}
+.toggle button.on{background:var(--surf-solid);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle .ic{width:15px;height:15px}
+.g-tiles{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:var(--sp-5);cursor:pointer;transition:transform var(--t-med) var(--ease),border-color var(--t-med),box-shadow var(--t-med)}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(300px 120px at 0 0,var(--accent-soft),transparent 70%);opacity:0;transition:opacity var(--t-med)}
+.tile:hover{transform:translateY(-2px);border-color:rgba(245,197,24,.35);box-shadow:var(--shadow-2)}
+.tile:hover::after{opacity:1}
+.tile .badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surf-2);border:1px solid var(--line);color:var(--accent-text)}
+.tile h3{margin:0;font-size:var(--fs-lg);font-weight:var(--fw-bold);letter-spacing:-.02em}
 .tile p{margin:2px 0 0;color:var(--ink-2);font-size:var(--fs-sm)}
-.g-ic{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
-.icbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--sp-3);border-radius:var(--r-md);background:var(--surf);border:1px solid var(--line);font-size:var(--fs-xs);color:var(--ink-2)}
-.icbox .ic{color:var(--ink)}
+.g-ic{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.icbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--sp-4) var(--sp-2);border-radius:var(--r-md);background:var(--surf);border:1px solid var(--line);font-size:11px;color:var(--ink-3)}
+.icbox .ic{color:var(--ink);width:22px;height:22px}
 .type div{margin-bottom:var(--sp-2)}
-.toast{display:flex;gap:var(--sp-3);align-items:center;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow-2);max-width:420px}
-.toast .who{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:22px}
-.toast b{display:block}.toast span{color:var(--ink-2);font-size:var(--fs-sm)}
-.toast.err{border-left-color:var(--err)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:var(--fw-black)}
+.toast{display:flex;gap:var(--sp-3);align-items:center;background:var(--surf-solid);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow-2);max-width:440px}
+.toast .who{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 2px var(--ok-soft)}
+.toast.err .who{box-shadow:0 0 0 2px var(--err-soft)}
+.toast b{display:block;font-weight:var(--fw-bold);font-size:var(--fs-sm)}.toast span{color:var(--ink-2);font-size:var(--fs-sm)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:var(--fw-med)}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.err{background:var(--err-soft);color:var(--err)}.pill.gold{background:var(--accent-soft);color:var(--accent-text)}
-.staff{position:relative;height:72px;margin:var(--sp-4) 0;background:repeating-linear-gradient(to bottom,transparent 0 15px,var(--ink-3) 15px 16px);background-size:100% 16px;background-repeat:repeat-y;height:65px;opacity:.9}
-.note-h{position:absolute;width:20px;height:14px;border-radius:50%;background:var(--ink);transform:rotate(-20deg)}
-.note-h.ok{background:var(--ok)}.note-h.err{background:var(--err)}
+.staff{position:relative;margin:var(--sp-5) 0;background:repeating-linear-gradient(to bottom,transparent 0 15px,var(--line) 15px 16px);height:65px;border-top:0}
+.staff::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 15px,var(--ink-3) 15px 16px);opacity:.6}
+.note-h{position:absolute;width:18px;height:13px;border-radius:50%;background:var(--ink);transform:rotate(-20deg);transition:background var(--t-med)}
+.note-h.ok{background:var(--ok);box-shadow:0 0 12px var(--ok)}.note-h.err{background:var(--err);box-shadow:0 0 12px var(--err)}
 .pop{animation:pop var(--t-slow) var(--ease-bounce)}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-.confetti{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:fall 900ms var(--ease) forwards}
+@keyframes pop{0%{transform:rotate(-20deg) scale(1)}40%{transform:rotate(-20deg) scale(1.3)}100%{transform:rotate(-20deg) scale(1)}}
+.confetti{position:fixed;width:6px;height:10px;border-radius:2px;pointer-events:none;animation:fall 900ms var(--ease) forwards}
 @keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
-.two{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.two{display:grid;gap:var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 </style>
 </head>
 <body>
@@ -124,7 +129,7 @@ h2{font-size:var(--fs-lg);font-weight:var(--fw-black);margin:var(--sp-7) 0 var(-
   <button class="btn btn-danger"><svg class="ic"><use href="#i-trash"/></svg>Delete</button>
   <button class="btn btn-secondary btn-icon" aria-label="Undo"><svg class="ic"><use href="#i-undo"/></svg></button>
   <button class="btn btn-secondary btn-icon" aria-label="Metronome"><svg class="ic"><use href="#i-metro"/></svg></button>
-</div><p class="note">Press a button: it sinks down like a real key.</p></div>
+</div><p class="note">Buttons give a quick, soft press when tapped.</p></div>
 
 <h2>Feedback and characters</h2>
 <div class="two">
@@ -150,11 +155,11 @@ h2{font-size:var(--fs-lg);font-weight:var(--fw-black);margin:var(--sp-7) 0 var(-
 <h2>Colours</h2>
 <div class="grid g-sw" id="sw"></div>
 
-<h2>Type: Nunito</h2>
+<h2>Type: Inter</h2>
 <div class="card type">
-  <div style="font-size:var(--fs-2xl);font-weight:800">Heading: Sight-Read</div>
-  <div style="font-size:var(--fs-xl);font-weight:800">Section title</div>
-  <div style="font-size:var(--fs-lg);font-weight:700">Card title</div>
+  <div style="font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.035em">Heading: Sight-Read</div>
+  <div style="font-size:var(--fs-xl);font-weight:700;letter-spacing:-.02em">Section title</div>
+  <div style="font-size:var(--fs-lg);font-weight:600">Card title</div>
   <div>Body text: pick a key and a level, then read the music before you play.</div>
   <div class="note">Small note: saved on this device.</div>
 </div>
