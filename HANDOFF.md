@@ -19,7 +19,7 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 
 ## Status (2026-12-13)
 
-- Phase 2 steps 1-3 are live (rail/dock/Settings, Home bento, every section on the Chroma tokens with Light/Dark). Step 4 (motion) ✅ too (`css/motion.css`; the playing note lights up in its pitch colour, in `notation/sheet.js`). Step 5 ✅ 2026-12-13: on phone Mojo sits above the Compose note rows; the Learn lesson panel starts right of the rail; emoji on buttons swapped for line icons (sprite in index.html, `.ic` / `.ic.l` in shell.css). Still emoji (left on purpose): toast icons, Learn lesson/module artwork in `learn/lessons.js`. Next: decide whether to remove design.html, then Phase 3 (parts in different keys) after Matt's OK.
+- Phase 2 steps 1-3 are live (rail/dock/Settings, Home bento, every section on the Chroma tokens with Light/Dark). Step 4 (motion) ✅ too (`css/motion.css`; the playing note lights up in its pitch colour, in `notation/sheet.js`). Step 5 ✅ 2026-12-13: on phone Mojo sits above the Compose note rows; the Learn lesson panel starts right of the rail; emoji on buttons swapped for line icons (sprite in index.html, `.ic` / `.ic.l` in shell.css). Toast emoji also mapped to icons (`TOAST_IC` in `ui/toast.js`; badge art and Learn lesson artwork stay emoji). design.html removed 2026-12-13 (the sprite now lives in index.html). Next: Phase 3 (parts in different keys) after Matt's OK.
 
 - Phase 1 (modules) is done and live.
 - Removed on Matt's request: Bux, savings bank, Shop, stickers, closet, composing challenges, Compose's Submit
@@ -31,11 +31,11 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 ## Next
 
 - **Phase 2 (visual redesign): the direction is approved.** Matt rejected 2 earlier tries (warm gold, then a sleek gold version).
-  - Approved: **"Chroma"**, live at `/design` (`public/design.html`, not linked from the app). Tokens are in `public/css/tokens.css`,
+  - Approved: **"Chroma"** (the `/design` sample page is now removed). Tokens are in `public/css/tokens.css`,
     which the app doesn't load yet.
   - The idea: an ink-and-paper base (black and white) with no brand colour. The only colour is pitch: 12 hues (`--p0` = C ... `--p11` = B),
     set around the wheel in circle-of-fifths order. Correct = E (green), mistake = C (red).
-  - Fonts: Geist for the interface, Instrument Serif for display moments. Thin line icons (an SVG sprite in design.html).
+  - Fonts: Geist for the interface, Instrument Serif for display moments. Thin line icons (the SVG sprite at the top of index.html).
   - Layout: a slim side rail on desktop and iPad, a floating glass dock on phone, and a bento home with live tiles
     (Sight-Read playhead, circle of fifths, a small score, a scale ladder, sound bars). Each section owns a note: Sight-Read C,
     Reps D, Compose E, Learn G, Transcribe A.

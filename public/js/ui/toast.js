@@ -4,6 +4,12 @@
 // TOAST
 // ─────────────────────────────────────────
 
+// Emoji passed by callers -> line icon from the sprite in index.html (anything else shows as text)
+const TOAST_IC={'⚠':'warn','⚠️':'warn','🚫':'x','🎲':'dice','🗑':'trash','💣':'trash','🎼':'staff','📋':'clip','⧉':'clip','🎵':'note','⏱':'metro','🥁':'drum',
+  '😏':'star','🎉':'star','🥋':'star','🎯':'star','🕐':'clock','🔢':'count','🔁':'loop','👆':'edit','✏️':'edit','🗣️':'voice','🔠':'abc','🔊':'sound',
+  '📏':'staff','🎚️':'staff','📂':'folder','💾':'save','✓':'check','↩':'undo','⬆️':'up','⬇️':'down'};
+const toastIc=ic=>TOAST_IC[ic]?`<svg class="ic" aria-hidden="true"><use href="#i-${TOAST_IC[ic]}"/></svg>`:ic;
+
 export const Toast = {
   _anchor: null,
   _active: [],
@@ -26,7 +32,7 @@ export const Toast = {
     });
     const el=document.createElement('div');
     el.className=`toast bubble${type==='e'?' e':type==='s'?' s':''}`;
-    el.innerHTML=`<span class="t-ic">${ic}</span><div class="t-body"><div class="t-title" style="white-space:nowrap">${title}</div><div class="t-sub">${sub}</div></div>`;
+    el.innerHTML=`<span class="t-ic">${toastIc(ic)}</span><div class="t-body"><div class="t-title" style="white-space:nowrap">${title}</div><div class="t-sub">${sub}</div></div>`;
     el.style.position='fixed';
     el.style.width='auto';
     el.style.maxWidth='min(400px,92vw)';

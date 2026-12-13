@@ -38,3 +38,4 @@ transform-origin:center bottom;font-family:inherit;
 /* score floats */
 .sf{position:fixed;font-size:22px;font-weight:700;color:var(--jade);pointer-events:none;z-index:500;}
 .sf.w{color:var(--red);}
+.t-ic .ic{width:30px;height:30px;stroke-width:1.6;vertical-align:middle}.t-ic:has(.ic){filter:none}
