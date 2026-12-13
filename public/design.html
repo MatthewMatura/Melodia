@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mojo Studios: design sample</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-reg) var(--fs-md)/1.5 var(--font);transition:background var(--t-med),color var(--t-med)}
+.wrap{max-width:1040px;margin:0 auto;padding:var(--sp-5) var(--sp-4) var(--sp-7)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-6)}
+h1{font-size:var(--fs-2xl);font-weight:var(--fw-black);margin:0;letter-spacing:-.01em}
+h1 b{color:var(--accent-text)}
+h2{font-size:var(--fs-lg);font-weight:var(--fw-black);margin:var(--sp-7) 0 var(--sp-3)}
+.sub{color:var(--ink-2);margin:var(--sp-1) 0 0}
+.note{color:var(--ink-3);font-size:var(--fs-sm)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--shadow-1)}
+.grid{display:grid;gap:var(--sp-4)}
+.g-sw{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surf)}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:var(--sp-2) var(--sp-3);font-size:var(--fs-xs);color:var(--ink-2)}
+.sw b{display:block;color:var(--ink);font-size:var(--fs-sm)}
+.btn{font:inherit;font-weight:var(--fw-black);font-size:var(--fs-md);border:0;border-radius:var(--r-md);padding:12px 20px;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer;
+  transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),background var(--t-med)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn-primary{background:var(--gold);color:var(--gold-ink);box-shadow:0 3px 0 #b38d00}
+.btn-secondary{background:var(--surf-2);color:var(--ink);box-shadow:var(--shadow-press)}
+.btn-ghost{background:transparent;color:var(--accent-text)}
+.btn-ghost:hover{background:var(--accent-soft)}
+.btn-danger{background:var(--err-soft);color:var(--err)}
+.btn-icon{padding:10px;border-radius:var(--r-pill)}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
+.toggle{display:inline-flex;background:var(--surf-2);border-radius:var(--r-pill);padding:4px;gap:2px}
+.toggle button{font:inherit;font-weight:var(--fw-bold);font-size:var(--fs-sm);border:0;background:transparent;color:var(--ink-2);padding:6px 12px;border-radius:var(--r-pill);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.toggle button.on{background:var(--surf);color:var(--ink);box-shadow:var(--shadow-1)}
+.toggle .ic{width:18px;height:18px}
+.g-tiles{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tile{display:flex;gap:var(--sp-3);align-items:flex-start;cursor:pointer;transition:transform var(--t-med) var(--ease-bounce),box-shadow var(--t-med)}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.tile .badge{width:48px;height:48px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text)}
+.tile h3{margin:0;font-size:var(--fs-lg);font-weight:var(--fw-black)}
+.tile p{margin:2px 0 0;color:var(--ink-2);font-size:var(--fs-sm)}
+.g-ic{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.icbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--sp-3);border-radius:var(--r-md);background:var(--surf);border:1px solid var(--line);font-size:var(--fs-xs);color:var(--ink-2)}
+.icbox .ic{color:var(--ink)}
+.type div{margin-bottom:var(--sp-2)}
+.toast{display:flex;gap:var(--sp-3);align-items:center;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow-2);max-width:420px}
+.toast .who{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:22px}
+.toast b{display:block}.toast span{color:var(--ink-2);font-size:var(--fs-sm)}
+.toast.err{border-left-color:var(--err)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:var(--fw-black)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.err{background:var(--err-soft);color:var(--err)}.pill.gold{background:var(--accent-soft);color:var(--accent-text)}
+.staff{position:relative;height:72px;margin:var(--sp-4) 0;background:repeating-linear-gradient(to bottom,transparent 0 15px,var(--ink-3) 15px 16px);background-size:100% 16px;background-repeat:repeat-y;height:65px;opacity:.9}
+.note-h{position:absolute;width:20px;height:14px;border-radius:50%;background:var(--ink);transform:rotate(-20deg)}
+.note-h.ok{background:var(--ok)}.note-h.err{background:var(--err)}
+.pop{animation:pop var(--t-slow) var(--ease-bounce)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.confetti{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:fall 900ms var(--ease) forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.two{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+ <symbol id="i-sight" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="i-reps" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+ <symbol id="i-compose" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="i-transcribe" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></symbol>
+ <symbol id="i-learn" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></symbol>
+ <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+ <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="M12 15l5-9"/><path d="M7 15h10"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+ <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></symbol>
+ <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+ <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <div><h1>Mojo <b>Studios</b></h1><p class="sub">Design sample for Phase 2. Nothing in the app has changed yet.</p></div>
+  <div class="toggle" id="theme">
+    <button data-t="auto"><svg class="ic"><use href="#i-auto"/></svg>Auto</button>
+    <button data-t="light"><svg class="ic"><use href="#i-sun"/></svg>Light</button>
+    <button data-t="dark"><svg class="ic"><use href="#i-moon"/></svg>Dark</button>
+  </div>
+</header>
+
+<h2>Home tiles</h2>
+<div class="grid g-tiles">
+  <div class="card tile"><div class="badge"><svg class="ic"><use href="#i-sight"/></svg></div><div><h3>Sight-Read</h3><p>Fresh music every time.</p></div></div>
+  <div class="card tile"><div class="badge"><svg class="ic"><use href="#i-reps"/></svg></div><div><h3>Reps</h3><p>Scales and arpeggios.</p></div></div>
+  <div class="card tile"><div class="badge"><svg class="ic"><use href="#i-compose"/></svg></div><div><h3>Compose</h3><p>Write, arrange, make parts.</p></div></div>
+  <div class="card tile"><div class="badge"><svg class="ic"><use href="#i-transcribe"/></svg></div><div><h3>Transcribe</h3><p>Turn audio into notes.</p></div></div>
+  <div class="card tile"><div class="badge"><svg class="ic"><use href="#i-learn"/></svg></div><div><h3>Learn</h3><p>Theory, one step at a time.</p></div></div>
+  <div class="card tile"><div class="badge"><svg class="ic"><use href="#i-me"/></svg></div><div><h3>Me</h3><p>Name and settings.</p></div></div>
+</div>
+
+<h2>Buttons</h2>
+<div class="card"><div class="row">
+  <button class="btn btn-primary"><svg class="ic"><use href="#i-play"/></svg>Play</button>
+  <button class="btn btn-secondary"><svg class="ic"><use href="#i-dice"/></svg>New music</button>
+  <button class="btn btn-ghost"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
+  <button class="btn btn-danger"><svg class="ic"><use href="#i-trash"/></svg>Delete</button>
+  <button class="btn btn-secondary btn-icon" aria-label="Undo"><svg class="ic"><use href="#i-undo"/></svg></button>
+  <button class="btn btn-secondary btn-icon" aria-label="Metronome"><svg class="ic"><use href="#i-metro"/></svg></button>
+</div><p class="note">Press a button: it sinks down like a real key.</p></div>
+
+<h2>Feedback and characters</h2>
+<div class="two">
+  <div class="card">
+    <div class="row"><span class="pill ok"><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg>Correct</span><span class="pill err"><svg class="ic" style="width:14px;height:14px"><use href="#i-x"/></svg>Try again</span><span class="pill gold"><svg class="ic" style="width:14px;height:14px"><use href="#i-star"/></svg>Level 3</span></div>
+    <div class="staff" id="staff">
+      <i class="note-h" style="left:12%;top:41px"></i><i class="note-h" style="left:30%;top:33px"></i>
+      <i class="note-h" style="left:48%;top:25px"></i><i class="note-h" style="left:66%;top:17px"></i>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="right"><svg class="ic"><use href="#i-check"/></svg>Try "got it right"</button>
+    <button class="btn btn-secondary" id="wrong">Try "wrong note"</button></div>
+  </div>
+  <div class="grid">
+    <div class="toast"><div class="who">🐵</div><div><b>Mojo</b><span>Nice reading! That was 4 bars clean.</span></div></div>
+    <div class="toast err"><div class="who">🧙</div><div><b>Sage</b><span>Even masters miss notes. Breathe, then play it again.</span></div></div>
+    <p class="note">Mojo and Sage stay as characters. These faces are placeholders: their current look carries over.</p>
+  </div>
+</div>
+
+<h2>Icons (one set, same line weight)</h2>
+<div class="grid g-ic" id="icons"></div>
+
+<h2>Colours</h2>
+<div class="grid g-sw" id="sw"></div>
+
+<h2>Type: Nunito</h2>
+<div class="card type">
+  <div style="font-size:var(--fs-2xl);font-weight:800">Heading: Sight-Read</div>
+  <div style="font-size:var(--fs-xl);font-weight:800">Section title</div>
+  <div style="font-size:var(--fs-lg);font-weight:700">Card title</div>
+  <div>Body text: pick a key and a level, then read the music before you play.</div>
+  <div class="note">Small note: saved on this device.</div>
+</div>
+</div>
+
+<script>
+const root=document.documentElement, tb=document.getElementById('theme');
+function setT(t){ if(t==='auto')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+  tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); paintSw(); }
+tb.onclick=e=>{const b=e.target.closest('button'); if(b)setT(b.dataset.t);};
+const icons=['home','sight','reps','compose','transcribe','learn','me','play','pause','stop','metro','mic','dice','edit','plus','undo','trash','save','export','sound','gear','check','x','star'];
+document.getElementById('icons').innerHTML=icons.map(n=>`<div class="icbox"><svg class="ic"><use href="#i-${n}"/></svg>${n}</div>`).join('');
+const sws=[['Gold','--gold'],['Background','--bg'],['Surface','--surf'],['Surface 2','--surf-2'],['Text','--ink'],['Text soft','--ink-2'],['Correct','--ok'],['Mistake','--err'],['Info','--info']];
+function paintSw(){const cs=getComputedStyle(root);document.getElementById('sw').innerHTML=sws.map(([n,v])=>`<div class="sw"><i style="background:var(${v})"></i><span><b>${n}</b>${cs.getPropertyValue(v).trim()}</span></div>`).join('');}
+setT('auto');
+const notes=[...document.querySelectorAll('.note-h')];
+document.getElementById('right').onclick=e=>{notes.forEach((n,i)=>setTimeout(()=>{n.className='note-h ok pop';},i*90));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const r=e.currentTarget.getBoundingClientRect(),cols=['#f5c518','#3ccf7f','#ff6b5a','#5aa9ff'];
+  for(let i=0;i<28;i++){const c=document.createElement('i');c.className='confetti';c.style.left=(r.left+r.width/2)+'px';c.style.top=r.top+'px';
+    c.style.background=cols[i%4];c.style.setProperty('--dx',(Math.random()*240-120)+'px');c.style.setProperty('--dy',(Math.random()*-160-40)+'px');
+    document.body.appendChild(c);setTimeout(()=>c.remove(),950);}};
+document.getElementById('wrong').onclick=()=>{notes.forEach(n=>n.className='note-h');notes[2].className='note-h err pop';};
+</script>
+</body>
+</html>

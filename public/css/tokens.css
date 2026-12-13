@@ -1,0 +1,34 @@
+/* Mojo Studios: design tokens (Phase 2). One place for colours, type, spacing, radii, shadows, motion.
+   Dark is the default; light follows the device, or data-theme="light|dark" on <html> overrides it. */
+:root{
+  --font:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:20px;--fs-xl:26px;--fs-2xl:34px;
+  --fw-reg:500;--fw-bold:700;--fw-black:800;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--r-pill:999px;
+  --ease:cubic-bezier(.2,.8,.2,1);--ease-bounce:cubic-bezier(.34,1.56,.64,1);
+  --t-fast:120ms;--t-med:220ms;--t-slow:400ms;
+  --gold:#f5c518;--gold-ink:#1d1606;
+  /* dark theme (default) */
+  --bg:#141116;--surf:#1d191f;--surf-2:#26212a;--line:rgba(255,240,220,.09);
+  --ink:#f6f1ea;--ink-2:#b9aea3;--ink-3:#7d7369;
+  --accent:var(--gold);--accent-text:#f5c518;--accent-soft:rgba(245,197,24,.14);
+  --ok:#3ccf7f;--ok-soft:rgba(60,207,127,.15);--err:#ff6b5a;--err-soft:rgba(255,107,90,.15);--info:#5aa9ff;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);--shadow-2:0 6px 20px rgba(0,0,0,.35);--shadow-press:0 3px 0 rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#fbf6ec;--surf:#ffffff;--surf-2:#f4ecdd;--line:rgba(60,40,10,.10);
+  --ink:#2a2118;--ink-2:#6b5d4d;--ink-3:#9c8f80;
+  --accent-text:#9a7300;--accent-soft:rgba(245,197,24,.22);
+  --ok:#1f9d5a;--ok-soft:rgba(31,157,90,.12);--err:#d9472f;--err-soft:rgba(217,71,47,.10);--info:#2f7ad9;
+  --shadow-1:0 1px 2px rgba(60,40,10,.08);--shadow-2:0 8px 24px rgba(60,40,10,.10);--shadow-press:0 3px 0 rgba(60,40,10,.18);
+  color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#fbf6ec;--surf:#ffffff;--surf-2:#f4ecdd;--line:rgba(60,40,10,.10);
+  --ink:#2a2118;--ink-2:#6b5d4d;--ink-3:#9c8f80;
+  --accent-text:#9a7300;--accent-soft:rgba(245,197,24,.22);
+  --ok:#1f9d5a;--ok-soft:rgba(31,157,90,.12);--err:#d9472f;--err-soft:rgba(217,71,47,.10);--info:#2f7ad9;
+  --shadow-1:0 1px 2px rgba(60,40,10,.08);--shadow-2:0 8px 24px rgba(60,40,10,.10);--shadow-press:0 3px 0 rgba(60,40,10,.18);
+  color-scheme:light;}
+@media (prefers-reduced-motion:reduce){:root{--t-fast:0ms;--t-med:0ms;--t-slow:0ms;}}
