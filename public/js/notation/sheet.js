@@ -89,20 +89,20 @@ export const CmpSheet = {
     let body='';
     if(rest){
       // Rests — proper glyphs, not note-shapes
-      if(d===1)      body=`<rect x="10" y="20" width="16" height="5" fill="#000"/>`;
-      else if(d===2) body=`<rect x="10" y="25" width="16" height="5" fill="#000"/>`;
-      else if(d===4) body=`<path d="M14 12 Q22 18 16 24 Q22 28 15 34 L13 38 Q18 32 13 30 Q10 26 17 22 Q11 18 15 14" fill="#000" stroke="#000" stroke-width="1"/>`;
-      else if(d===8) body=`<path d="M11 34 L21 12" stroke="#000" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="13" cy="16" r="3" fill="#000"/><path d="M13 16 Q20 14 21 12" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-      else           body=`<path d="M10 38 L22 10" stroke="#000" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="14" cy="14" r="3" fill="#000"/><path d="M14 14 Q21 12 22 10" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="24" r="3" fill="#000"/><path d="M12 24 Q18 22 19 20" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      if(d===1)      body=`<rect x="10" y="20" width="16" height="5" fill="var(--ink)"/>`;
+      else if(d===2) body=`<rect x="10" y="25" width="16" height="5" fill="var(--ink)"/>`;
+      else if(d===4) body=`<path d="M14 12 Q22 18 16 24 Q22 28 15 34 L13 38 Q18 32 13 30 Q10 26 17 22 Q11 18 15 14" fill="var(--ink)" stroke="var(--ink)" stroke-width="1"/>`;
+      else if(d===8) body=`<path d="M11 34 L21 12" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="13" cy="16" r="3" fill="var(--ink)"/><path d="M13 16 Q20 14 21 12" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      else           body=`<path d="M10 38 L22 10" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="14" cy="14" r="3" fill="var(--ink)"/><path d="M14 14 Q21 12 22 10" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="24" r="3" fill="var(--ink)"/><path d="M12 24 Q18 22 19 20" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
     } else {
       const open=d<=2;
       const head=open
-        ?`<ellipse cx="14" cy="30" rx="5.5" ry="4" fill="none" stroke="#000" stroke-width="1.8" transform="rotate(-18 14 30)"/>`
-        :`<ellipse cx="14" cy="30" rx="5.5" ry="4" fill="#000" transform="rotate(-18 14 30)"/>`;
-      const stem=d>1?`<line x1="19" y1="30" x2="19" y2="10" stroke="#000" stroke-width="1.6"/>`:'';
+        ?`<ellipse cx="14" cy="30" rx="5.5" ry="4" fill="none" stroke="var(--ink)" stroke-width="1.8" transform="rotate(-18 14 30)"/>`
+        :`<ellipse cx="14" cy="30" rx="5.5" ry="4" fill="var(--ink)" transform="rotate(-18 14 30)"/>`;
+      const stem=d>1?`<line x1="19" y1="30" x2="19" y2="10" stroke="var(--ink)" stroke-width="1.6"/>`:'';
       let flag='';
-      if(d>=8)  flag=`<path d="M19 10 Q27 14 25 22" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-      if(d>=16) flag+=`<path d="M19 22 Q27 26 25 34" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      if(d>=8)  flag=`<path d="M19 10 Q27 14 25 22" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      if(d>=16) flag+=`<path d="M19 22 Q27 26 25 34" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
       body=head+stem+flag;
     }
     let dotEl='';
@@ -114,7 +114,7 @@ export const CmpSheet = {
         else if(d===4) dcx=26,dcy=22;
         else if(d===8) dcx=27,dcy=22;
       }
-      dotEl=`<circle cx="${dcx}" cy="${dcy}" r="1.8" fill="#000"/>`;
+      dotEl=`<circle cx="${dcx}" cy="${dcy}" r="1.8" fill="var(--ink)"/>`;
     }
     return `<svg viewBox="0 0 32 44" width="30" height="40">${body}${dotEl}</svg>`;
   },
@@ -143,7 +143,7 @@ export const CmpSheet = {
     const W=mLeft+totalMeasures*mW;
     svgEl.style.width=W+'px';
     svgEl.style.flexShrink='0';
-    const lc=['#c9c9d1','#c9c9d1','#c9c9d1','#c9c9d1','#c9c9d1'];
+    const lc=['var(--staff)','var(--staff)','var(--staff)','var(--staff)','var(--staff)'];
     let s=`<rect width="${W}" height="${H}" fill="transparent"/>`;
     // Staff lines
     for(let i=0;i<5;i++){
@@ -153,7 +153,7 @@ export const CmpSheet = {
     if(clef){
       // Real clef glyph (Unicode music symbols). Each clef has empirical y offset + size.
       const G={treble:{g:'𝄞',y:62,sz:38},bass:{g:'𝄢',y:54,sz:30},alto:{g:'𝄡',y:56,sz:34},tenor:{g:'𝄡',y:50,sz:34}}[clef];
-      s+=`<text x="10" y="${G.y}" font-size="${G.sz}" font-family="'Apple Symbols','Bravura','Times New Roman',serif" fill="#f5c518">${G.g}</text>`;
+      s+=`<text x="10" y="${G.y}" font-size="${G.sz}" font-family="'Apple Symbols','Bravura','Times New Roman',serif" fill="var(--ink)">${G.g}</text>`;
       // Key signature accidentals
       if(keysig&&keysig.acc>0){
         const isSharp=keysig.type==='#';
@@ -165,19 +165,19 @@ export const CmpSheet = {
           const sp=positions[ai];
           const ax=startX+ai*8;
           const ay=ST+16-sp*4+(isSharp?3:2);
-          s+=`<text x="${ax}" y="${ay}" font-size="14" font-family="'Times New Roman',serif" fill="#f5c518">${sym}</text>`;
+          s+=`<text x="${ax}" y="${ay}" font-size="14" font-family="'Times New Roman',serif" fill="var(--ink)">${sym}</text>`;
         }
       }
       // Time sig pushed past key sig
       const tsX=mLeft-12;
-      s+=`<text x="${tsX}" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="#f5c518" text-anchor="middle">${ts.b}</text>`;
-      s+=`<text x="${tsX}" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="#f5c518" text-anchor="middle">${ts.v}</text>`;
+      s+=`<text x="${tsX}" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.b}</text>`;
+      s+=`<text x="${tsX}" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.v}</text>`;
     } else {
       // Neutral/rhythm clef — two vertical bars (hand-drawn, font-independent)
-      s+=`<rect x="10" y="${ST+3}" width="3.5" height="${SB-ST-6}" fill="#f5c518" opacity=".9"/><rect x="17" y="${ST+3}" width="3.5" height="${SB-ST-6}" fill="#f5c518" opacity=".9"/>`;
+      s+=`<rect x="10" y="${ST+3}" width="3.5" height="${SB-ST-6}" fill="var(--ink)" opacity=".9"/><rect x="17" y="${ST+3}" width="3.5" height="${SB-ST-6}" fill="var(--ink)" opacity=".9"/>`;
       // Time sig
-      s+=`<text x="52" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="#f5c518" text-anchor="middle">${ts.b}</text>`;
-      s+=`<text x="52" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="#f5c518" text-anchor="middle">${ts.v}</text>`;
+      s+=`<text x="52" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.b}</text>`;
+      s+=`<text x="52" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.v}</text>`;
     }
     // Measures already computed above for mW sizing
     const isCompound=(ts.v===8&&ts.b%3===0&&ts.b>3);
@@ -191,12 +191,12 @@ export const CmpSheet = {
       // Selection highlight is applied as a separate overlay layer (Cmp._refreshSelectionHighlight)
       // so selecting measures never forces a full note re-render (which flashed on large staves).
       if(surpriseMeasures&&surpriseMeasures.includes(mi)){
-        s+=`<rect x="${mx}" y="${ST-14}" width="${mW}" height="${SB-ST+18}" fill="rgba(245,197,24,.14)" rx="3"/>`;
+        s+=`<rect x="${mx}" y="${ST-14}" width="${mW}" height="${SB-ST+18}" fill="color-mix(in oklch,var(--cur) 14%,transparent)" rx="3"/>`;
       }
       // Measure number (tappable, left-aligned at measure start) — lifted above high leading notes
       let _numY=ST-20;
       { const _mn=measures[mi]||[]; let _hi=-999; for(let _q=0;_q<Math.min(2,_mn.length);_q++){ const _n=_mn[_q]; if(_n&&!_n.rest&&typeof _n.staffPos==='number')_hi=Math.max(_hi,_n.staffPos); } if(_hi>-999){ const _top=(ST+16-_hi*4)-9; if(_top<_numY)_numY=Math.max(2,_top-2); } }
-      s+=`<g data-measure-idx="${mi}" style="cursor:pointer"><rect x="${mx}" y="0" width="${mW}" height="${ST-4}" fill="transparent" pointer-events="all"/><text x="${mx+5}" y="${_numY}" font-size="16" fill="${harmonyTab?'rgba(232,148,42,0.85)':'rgba(255,255,255,0.95)'}" text-anchor="start" font-family="'Arial Black',Arial,sans-serif" font-weight="900">${(pickup>0)?(mi===0?'':mi):(mi+1)}</text></g>`;
+      s+=`<g data-measure-idx="${mi}" style="cursor:pointer"><rect x="${mx}" y="0" width="${mW}" height="${ST-4}" fill="transparent" pointer-events="all"/><text x="${mx+5}" y="${_numY}" font-size="16" fill="${harmonyTab?'var(--p7)':'var(--ink)'}" text-anchor="start" font-family="'Arial Black',Arial,sans-serif" font-weight="900">${(pickup>0)?(mi===0?'':mi):(mi+1)}</text></g>`;
       // Jazz lead-sheet chord label in its own lane above the staff (clear of the
       // measure number below and centered triplet brackets). The pill has an integrated
       // × at its right end: tap the label to replace the chord, tap the × to delete it.
@@ -208,13 +208,13 @@ export const CmpSheet = {
           const pillW=Math.min(textW+18,mW-10); // +18 for the × zone
           const py=ST-32, ph=15;
           // Label area (tap = replace)
-          s+=`<g data-chord-idx="${mi}" style="cursor:pointer"><rect x="${lx}" y="${py}" width="${pillW-15}" height="${ph}" rx="4" fill="rgba(232,148,42,.2)" stroke="rgba(232,148,42,.55)" stroke-width="1.2"/><text x="${lx+(pillW-15)/2}" y="${py+11}" font-size="11" fill="#e8942a" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" letter-spacing="-0.3">${hc.label}</text></g>`;
+          s+=`<g data-chord-idx="${mi}" style="cursor:pointer"><rect x="${lx}" y="${py}" width="${pillW-15}" height="${ph}" rx="4" fill="color-mix(in oklch,var(--p7) 20%,transparent)" stroke="color-mix(in oklch,var(--p7) 55%,transparent)" stroke-width="1.2"/><text x="${lx+(pillW-15)/2}" y="${py+11}" font-size="11" fill="var(--p7)" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" letter-spacing="-0.3">${hc.label}</text></g>`;
           // Integrated × delete zone on the right end (tap = delete)
           const xz=lx+pillW-15;
-          s+=`<g data-chord-del="${mi}" style="cursor:pointer"><rect x="${xz}" y="${py}" width="15" height="${ph}" rx="4" fill="rgba(232,90,60,.28)" stroke="rgba(232,148,42,.55)" stroke-width="1.2"/><text x="${xz+7.5}" y="${py+11}" font-size="11" fill="#ffb3a0" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900">×</text></g>`;
+          s+=`<g data-chord-del="${mi}" style="cursor:pointer"><rect x="${xz}" y="${py}" width="15" height="${ph}" rx="4" fill="color-mix(in oklch,var(--err) 28%,transparent)" stroke="color-mix(in oklch,var(--p7) 55%,transparent)" stroke-width="1.2"/><text x="${xz+7.5}" y="${py+11}" font-size="11" fill="#ffb3a0" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900">×</text></g>`;
         }
       }
-      s+=`<line x1="${mx}" y1="${ST}" x2="${mx}" y2="${SB}" stroke="rgba(201,201,209,.5)" stroke-width="1"/>`;
+      s+=`<line x1="${mx}" y1="${ST}" x2="${mx}" y2="${SB}" stroke="var(--staff)" stroke-width="1"/>`;
       const mNotes=measures[mi]||[];
       const filled=mNotes.reduce((a,n)=>a+n.dur8,0);
       const remaining=ts.cap-filled;
@@ -370,7 +370,7 @@ export const CmpSheet = {
           if(letter){
             const acc=(typeof n.acc==='number')?n.acc:this._keyAccForLetter(letter,keysig);
             const name=letter+(acc===2?'𝄪':acc===-2?'𝄫':acc===1?'♯':acc===-1?'♭':'');
-            lbl=`<text x="${nx+11}" y="${ny+4}" font-size="12" font-weight="700" fill="#39ff14" font-family="Arial,sans-serif" text-anchor="start">${name}</text>`;
+            lbl=`<text x="${nx+11}" y="${ny+4}" font-size="12" font-weight="700" fill="var(--ok)" font-family="Arial,sans-serif" text-anchor="start">${name}</text>`;
           }
         }
         s+=`<g data-note-idx="${gi}" style="cursor:pointer"><rect x="${nx-15}" y="${ST-6}" width="30" height="${SB-ST+18}" fill="transparent" pointer-events="all"/>${inner}${lbl}</g>`;
@@ -382,7 +382,7 @@ export const CmpSheet = {
         const beamY=(typeof groupBeamY[gIdx]==='number')?groupBeamY[gIdx]:71;
         const stemSide=stemUp?+5.4:-5.4;
         const secondaryOffset=stemUp?+5:-5; // direction toward noteheads
-        const bc=g.some(i=>mNotes[i].current)?'#f5c518':'rgba(244,244,246,.75)';
+        const bc=g.some(i=>mNotes[i].current)?'var(--cur)':'color-mix(in oklch,var(--ink) 75%,transparent)';
         const x1=pos[g[0]]+stemSide,xN=pos[g[g.length-1]]+stemSide;
         s+=`<rect x="${x1}" y="${beamY}" width="${xN-x1}" height="3" fill="${bc}"/>`;
         const is16=g.map(i=>mNotes[i].d===16);const inRun=new Set();
@@ -423,13 +423,13 @@ export const CmpSheet = {
       // Repeat sign: two dots before the thin barline
       const dotX=ex-12;
       const midUp=ST+(SB-ST)/3, midLo=ST+(SB-ST)*2/3;
-      s+=`<circle cx="${dotX}" cy="${midUp}" r="3" fill="#f5c518"/>`;
-      s+=`<circle cx="${dotX}" cy="${midLo}" r="3" fill="#f5c518"/>`;
+      s+=`<circle cx="${dotX}" cy="${midUp}" r="3" fill="var(--ink)"/>`;
+      s+=`<circle cx="${dotX}" cy="${midLo}" r="3" fill="var(--ink)"/>`;
     }
-    s+=`<line x1="${ex-4}" y1="${ST}" x2="${ex-4}" y2="${SB}" stroke="#c9c9d1" stroke-opacity=".85" stroke-width="1.5"/>`;
-    s+=`<line x1="${ex}" y1="${ST}" x2="${ex}" y2="${SB}" stroke="#c9c9d1" stroke-opacity=".85" stroke-width="4.5"/>`;
+    s+=`<line x1="${ex-4}" y1="${ST}" x2="${ex-4}" y2="${SB}" stroke="var(--staff)" stroke-opacity=".85" stroke-width="1.5"/>`;
+    s+=`<line x1="${ex}" y1="${ST}" x2="${ex}" y2="${SB}" stroke="var(--staff)" stroke-opacity=".85" stroke-width="4.5"/>`;
     // Playhead (hidden until play)
-    s+=`<g id="cmp-playhead" transform="translate(68,0)"><polygon points="-6,22 6,22 0,32" fill="#f5c518" opacity="0.95"/><line x1="0" y1="32" x2="0" y2="70" stroke="#f5c518" stroke-width="2" opacity="0.95"/></g>`;
+    s+=`<g id="cmp-playhead" transform="translate(68,0)"><polygon points="-6,22 6,22 0,32" fill="var(--cur)" opacity="0.95"/><line x1="0" y1="32" x2="0" y2="70" stroke="var(--cur)" stroke-width="2" opacity="0.95"/></g>`;
     svgEl.setAttribute('viewBox',`0 0 ${W} ${H}`);
     svgEl.setAttribute('height',H);
     svgEl.style.overflow='visible';
@@ -550,11 +550,11 @@ export const CmpSheet = {
     const sp=n.staffPos||0;
     const ny=ST+16-sp*4; // each staffPos unit = 4px (half-line)
     const isCur=n.current;
-    const fill=isCur?'#f5c518':'rgba(244,244,246,.75)';
+    const fill=isCur?'var(--cur)':'color-mix(in oklch,var(--ink) 75%,transparent)';
     const open=n.d<=2;
     const stemUp=!!n._stemUp;
     let s='';
-    if(isCur) s+=`<ellipse cx="${nx}" cy="${ny}" rx="15" ry="10" fill="rgba(245,197,24,.11)"/>`;
+    if(isCur) s+=`<ellipse cx="${nx}" cy="${ny}" rx="15" ry="10" fill="color-mix(in oklch,var(--cur) 14%,transparent)"/>`;
     // Ledger lines — drawn at every other staffPos when notehead is outside the staff (|sp| > 4).
     if(sp>4){
       for(let lp=6;lp<=sp;lp+=2){
@@ -610,7 +610,7 @@ export const CmpSheet = {
   },
 
   _drawRest(dur8,cap,cx,ST,SB,dot,isCur){
-    const mid=ST+(SB-ST)/2, col=isCur?'#f5c518':'rgba(244,244,246,.85)';
+    const mid=ST+(SB-ST)/2, col=isCur?'var(--cur)':'color-mix(in oklch,var(--ink) 85%,transparent)';
     let body='',dx=0,dy=0;
     if(dur8>=cap){body=`<rect x="${cx-8}" y="${ST+8}" width="16" height="5" fill="${col}"/>`;dx=cx+11;dy=ST+6;}
     else if(dur8>=4){body=`<rect x="${cx-8}" y="${mid}" width="16" height="5" fill="${col}"/>`;dx=cx+11;dy=mid-3;}
@@ -618,7 +618,7 @@ export const CmpSheet = {
     else if(dur8>=1){body=`<path d="M${cx-5} ${mid+8} L${cx+4} ${mid-8}" stroke="${col}" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="${cx-3}" cy="${mid-4}" r="2.2" fill="${col}"/><path d="M${cx-3} ${mid-4} Q${cx+2} ${mid-6} ${cx+4} ${mid-8}" stroke="${col}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;dx=cx+8;dy=mid-4;}
     else{body=`<path d="M${cx-5} ${mid+11} L${cx+5} ${mid-10}" stroke="${col}" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="${cx-2}" cy="${mid-6}" r="2.1" fill="${col}"/><path d="M${cx-2} ${mid-6} Q${cx+3} ${mid-8} ${cx+5} ${mid-10}" stroke="${col}" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="${cx-4}" cy="${mid+1}" r="2.1" fill="${col}"/><path d="M${cx-4} ${mid+1} Q${cx+1} ${mid-1} ${cx+3} ${mid-3}" stroke="${col}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;dx=cx+9;dy=mid-6;}
     if(dot) body+=`<circle cx="${dx}" cy="${dy}" r="1.7" fill="${col}"/>`;
-    return (isCur?`<ellipse cx="${cx}" cy="${mid}" rx="15" ry="10" fill="rgba(245,197,24,.11)"/>`:'')+body;
+    return (isCur?`<ellipse cx="${cx}" cy="${mid}" rx="15" ry="10" fill="color-mix(in oklch,var(--cur) 14%,transparent)"/>`:'')+body;
   },
 
   _drawTies(notes,measures,mLeft,mW,ts){
@@ -630,7 +630,7 @@ export const CmpSheet = {
       if(p1===null||p2===null)continue;
       const ny=(this.NY[notes[i-1].p]||50)+8;
       const mx=(p1+p2)/2;
-      s+=`<path d="M${p1} ${ny} Q${mx} ${ny+10} ${p2} ${ny}" stroke="rgba(244,244,246,.45)" stroke-width="1.5" fill="none"/>`;
+      s+=`<path d="M${p1} ${ny} Q${mx} ${ny+10} ${p2} ${ny}" stroke="color-mix(in oklch,var(--ink) 45%,transparent)" stroke-width="1.5" fill="none"/>`;
     }
     return s;
   },

@@ -3,32 +3,32 @@
 #toasts{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none;width:min(360px,90vw);}
 .toast{
 background:linear-gradient(135deg,#fef3c7,#fde68a);
-border:3px solid #f5c518;border-radius:20px;
+border:3px solid var(--accent);border-radius:20px;
 padding:14px 18px;display:flex;align-items:center;gap:14px;
-box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 0 4px rgba(245,197,24,.2);
-color:#212127;
+box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 0 4px color-mix(in oklch,var(--accent) 20%,transparent);
+color:var(--ink);
 animation:t-in .42s cubic-bezier(.5,1.7,.4,1);
 transform-origin:center bottom;font-family:inherit;
 }
-.toast.e{background:linear-gradient(135deg,#fecaca,#fca5a5);border-color:#dc2626;}
-.toast.s{background:linear-gradient(135deg,#bbf7d0,#86efac);border-color:#16a34a;}
+.toast.e{background:linear-gradient(135deg,#fecaca,#fca5a5);border-color:var(--err);}
+.toast.s{background:linear-gradient(135deg,#bbf7d0,#86efac);border-color:var(--ok);}
 .t-ic{font-size:38px;line-height:1;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));}
 .t-body{flex:1;min-width:0;}
-.t-title{font-size:16px;font-weight:700;color:#212127;line-height:1.15;}
-.t-sub{font-size:12px;color:#3f3f46;margin-top:3px;line-height:1.25;font-weight:600;}
+.t-title{font-size:16px;font-weight:700;color:var(--ink);line-height:1.15;}
+.t-sub{font-size:12px;color:var(--ink);margin-top:3px;line-height:1.25;font-weight:600;}
 @keyframes t-in{0%{transform:scale(.4) rotate(-10deg);opacity:0;}55%{transform:scale(1.1) rotate(3deg);opacity:1;}80%{transform:scale(.95) rotate(-1deg);}100%{transform:scale(1) rotate(0);opacity:1;}}
 @keyframes t-out{0%{transform:scale(1) rotate(0);opacity:1;}100%{transform:scale(.6) translateY(8px) rotate(6deg);opacity:0;}}
 /* Phase 5: speech-bubble tail for mascot-attached toasts */
 .toast.bubble{position:relative;}
-.toast.bubble.bub-left::after{content:'';position:absolute;top:50%;right:-16px;transform:translateY(-50%);width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid #f5c518;filter:drop-shadow(2px 0 3px rgba(0,0,0,.25));}
-.toast.bubble.bub-right::after{content:'';position:absolute;top:50%;left:-16px;transform:translateY(-50%);width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-right:16px solid #f5c518;filter:drop-shadow(-2px 0 3px rgba(0,0,0,.25));}
-.toast.bubble.bub-up::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:14px solid #f5c518;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));}
-.toast.bubble.bub-left.e::after{border-left-color:#dc2626;}
-.toast.bubble.bub-left.s::after{border-left-color:#16a34a;}
-.toast.bubble.bub-right.e::after{border-right-color:#dc2626;}
-.toast.bubble.bub-right.s::after{border-right-color:#16a34a;}
-.toast.bubble.bub-up.e::after{border-top-color:#dc2626;}
-.toast.bubble.bub-up.s::after{border-top-color:#16a34a;}
+.toast.bubble.bub-left::after{content:'';position:absolute;top:50%;right:-16px;transform:translateY(-50%);width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid var(--accent);filter:drop-shadow(2px 0 3px rgba(0,0,0,.25));}
+.toast.bubble.bub-right::after{content:'';position:absolute;top:50%;left:-16px;transform:translateY(-50%);width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-right:16px solid var(--accent);filter:drop-shadow(-2px 0 3px rgba(0,0,0,.25));}
+.toast.bubble.bub-up::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:14px solid var(--accent);filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));}
+.toast.bubble.bub-left.e::after{border-left-color:var(--err);}
+.toast.bubble.bub-left.s::after{border-left-color:var(--ok);}
+.toast.bubble.bub-right.e::after{border-right-color:var(--err);}
+.toast.bubble.bub-right.s::after{border-right-color:var(--ok);}
+.toast.bubble.bub-up.e::after{border-top-color:var(--err);}
+.toast.bubble.bub-up.s::after{border-top-color:var(--ok);}
 /* Phase 5: giraffe dance poses (Option C — whole-body translate/rotate, neck scaleY composes) */
 .cmp-giraffe{transition:transform .14s cubic-bezier(.5,1.7,.4,1);}
 .cmp-giraffe.gp-bounce{transform:translateY(-5px);}

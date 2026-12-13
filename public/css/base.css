@@ -4,31 +4,26 @@
 html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;}
 
 /* ===== TOKENS ===== */
-:root{
-color-scheme:dark;
---bg:#0a0a0b;
---surf:#151519;
---surf2:#1e1e22;
---red:#e8142a;
---red2:rgba(232,20,42,.28);
---gold:#f5c518;
---gold2:rgba(245,197,24,.22);
---jade:#00d97e;
---jade2:rgba(0,217,126,.22);
---ink:#f4f4f6;
---dim:rgba(244,244,246,.55);
---dimmer:rgba(244,244,246,.22);
---gR:0 0 14px rgba(232,20,42,.6);
---gG:0 0 14px rgba(245,197,24,.6);
---gJ:0 0 14px rgba(0,217,126,.6);
+:root,#view-learn,#view-me,#view-transcribe,.learn-modules,.lh-topic-sheet,.lm-round-picker{
+/* Old names, kept as aliases of the Chroma tokens (tokens.css) so older rules follow the theme. */
+--surf2:var(--surf-2);
+--red:var(--err);
+--red2:color-mix(in oklch,var(--err) 28%,transparent);
+--gold:var(--accent);
+--gold2:color-mix(in oklch,var(--accent) 22%,transparent);
+--jade:var(--ok);
+--jade2:color-mix(in oklch,var(--ok) 22%,transparent);
+--dim:var(--ink-2);
+--dimmer:var(--line-2);
+--gR:none;--gG:none;--gJ:none;
 }
 
 /* ===== BASE ===== */
 body{
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+font-family:var(--font);
 letter-spacing:-.005em;
-background-color:#0a0a0b;background-color:var(--bg);
-color:#f4f4f6;color:var(--ink);
+background-color:var(--bg);
+color:var(--ink);
 -webkit-font-smoothing:antialiased;
 -webkit-tap-highlight-color:transparent;
 touch-action:manipulation;
@@ -42,10 +37,10 @@ display:none;flex-direction:column;overflow-y:auto;
 }
 .view.active{display:flex;}
 #view-compose.active{display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-#view-compose{background:radial-gradient(ellipse at top,#2f2f37 0%,#1b1b1e 40%,#0e0e10 100%);}
+#view-compose{background:var(--bg);}
 #cmp-s3{background:transparent;display:flex;flex-direction:column;}
-#cmp-s3 .cmp-topbar{background:#151519;flex-shrink:0;}
-#cmp-s3 .cmp-tabs{background:#151519 !important;flex-shrink:0;}
+#cmp-s3 .cmp-topbar{background:var(--bg);flex-shrink:0;}
+#cmp-s3 .cmp-tabs{background:var(--bg) !important;flex-shrink:0;}
 #cmp-s3 .cmp-input-area{background:transparent !important;}
 #cmp-s3 .cmp-staff-wrap{background:transparent !important;}
 

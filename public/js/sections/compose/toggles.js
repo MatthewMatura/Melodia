@@ -72,7 +72,7 @@ extend(Cmp, {
       if(!badge){
         badge=document.createElement('span');
         badge.className='drum-style-badge';
-        badge.style.cssText='position:absolute;top:-2px;right:-2px;background:#f5c518;color:#212127;font-size:9px;font-weight:700;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:inherit;pointer-events:none;';
+        badge.style.cssText='position:absolute;top:-2px;right:-2px;background:var(--accent);color:var(--accent-ink);font-size:9px;font-weight:700;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:inherit;pointer-events:none;';
         btn.appendChild(badge);
       }
       badge.textContent=this._drumStyle;

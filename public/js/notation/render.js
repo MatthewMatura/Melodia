@@ -109,7 +109,7 @@ extend(Cmp, {
       addBtn.title='Add part';
       addBtn.setAttribute('aria-label','Add part');
       addBtn.textContent='＋';
-      addBtn.style.cssText='position:sticky;left:0;display:flex;align-items:center;justify-content:center;margin:-30px 0 4px 14px;width:36px;height:36px;border-radius:50%;border:2px dashed rgba(245,197,24,.4);background:rgba(245,197,24,.06);cursor:pointer;font-size:22px;color:rgba(245,197,24,.7);line-height:1;z-index:4;flex-shrink:0;';
+      addBtn.style.cssText='position:sticky;left:0;display:flex;align-items:center;justify-content:center;margin:-30px 0 4px 14px;width:36px;height:36px;border-radius:50%;border:2px dashed color-mix(in oklch,var(--accent) 40%,transparent);background:color-mix(in oklch,var(--accent) 06%,transparent);cursor:pointer;font-size:22px;color:color-mix(in oklch,var(--accent) 70%,transparent);line-height:1;z-index:4;flex-shrink:0;';
       addBtn.onclick=()=>Cmp.addPart();
       const wrap2=document.querySelector('.cmp-staff-wrap');
       if(wrap2) wrap2.appendChild(addBtn);

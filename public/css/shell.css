@@ -28,6 +28,7 @@
 @media (min-width:641px){
   .view{left:76px!important}
   .cmp-menu-btn{display:none!important}
+  .cmp-topbar{min-height:56px}
 }
 /* Phone: floating glass dock; screens stop above it. The old menu button stays for Transcribe. */
 @media (max-width:640px){

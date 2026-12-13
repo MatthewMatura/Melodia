@@ -26,5 +26,12 @@
   --p6:oklch(var(--pL) var(--pC) 205);--p7:oklch(var(--pL) var(--pC) 55);--p8:oklch(var(--pL) var(--pC) 265);
   --p9:oklch(var(--pL) var(--pC) 115);--p10:oklch(var(--pL) var(--pC) 325);--p11:oklch(var(--pL) var(--pC) 175);
   --ok:var(--p4);--err:var(--p0);
+  /* Accent = ink (no brand colour). --cur marks the current note and playhead; --staff is the stave line colour. */
+  --accent:var(--ink);--accent-ink:var(--inv);--cur:var(--p1);--staff:color-mix(in oklch,var(--ink) 55%,transparent);
 }
 @media (prefers-reduced-motion:reduce){:root{--t-fast:0ms;--t-med:0ms;--t-slow:0ms;}}
+
+/* Screens not restyled yet (Learn, Me, Transcribe) stay dark in every theme until their restyle. */
+:root :is(#view-learn,#view-me,#view-transcribe,.learn-modules,.lh-topic-sheet,.lm-round-picker){
+  --pL:.76;--pC:.15;--bg:#08080a;--surf:#111114;--surf-2:#1a1a1e;--line:rgba(255,255,255,.07);--line-2:rgba(255,255,255,.14);
+  --ink:#f5f5f4;--ink-2:#9b9ba1;--ink-3:#5c5c63;--inv:#08080a;color-scheme:dark;}

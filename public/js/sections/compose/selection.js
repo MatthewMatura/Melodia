@@ -39,9 +39,9 @@ extend(Cmp, {
       const rect=(x,w,fill)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',ST-14);r.setAttribute('width',w);r.setAttribute('height',SB-ST+18);r.setAttribute('fill',fill);g.appendChild(r);};
       sel.forEach(mi=>{
         const mx=mLeft+mi*mW;
-        rect(mx,mW,'rgba(245,197,24,.16)');
-        rect(mx,2.5,'rgba(245,197,24,.8)');
-        rect(mx+mW-2.5,2.5,'rgba(245,197,24,.8)');
+        rect(mx,mW,'color-mix(in oklch,var(--cur) 16%,transparent)');
+        rect(mx,2.5,'var(--cur)');
+        rect(mx+mW-2.5,2.5,'var(--cur)');
       });
       svg.insertBefore(g, svg.firstChild);
     });

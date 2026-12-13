@@ -124,9 +124,9 @@ extend(Cmp, {
         svg+=`<text class="cof-acc" x="${ax.toFixed(1)}" y="${ay.toFixed(1)}">${k.acc}${sym}</text>`;
       }
     }
-    svg+=`<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="#151519" stroke="rgba(245,197,24,.4)" stroke-width="1.5"/>`;
-    svg+=`<text x="${cx}" y="${cy-7}" font-size="10" fill="#f5c518">CIRCLE</text>`;
-    svg+=`<text x="${cx}" y="${cy+7}" font-size="10" fill="#f5c518">OF 5THS</text>`;
+    svg+=`<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="var(--surf)" stroke="color-mix(in oklch,var(--accent) 40%,transparent)" stroke-width="1.5"/>`;
+    svg+=`<text x="${cx}" y="${cy-7}" font-size="10" fill="var(--ink)">CIRCLE</text>`;
+    svg+=`<text x="${cx}" y="${cy+7}" font-size="10" fill="var(--ink)">OF 5THS</text>`;
     svg+=`</svg>`;
     wrap.innerHTML=svg;
     wrap.querySelectorAll('.cof-wedge').forEach(el=>{
