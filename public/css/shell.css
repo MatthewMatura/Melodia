@@ -1,0 +1,41 @@
+/* Mojo Studios: app shell (Phase 2, "Chroma"): side rail (desktop, iPad), floating dock (phone), Settings menu.
+   base.css still sets the old --bg/--surf/--ink on :root for the older screens, so the shell re-declares its own
+   values per theme here. Sections move onto tokens.css in a later step. */
+.ms-rail,.ms-dock,.ms-set{--bg:#08080a;--surf:#111114;--ink:#f5f5f4;font-family:var(--font);letter-spacing:-.01em;color:var(--ink)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) :is(.ms-rail,.ms-dock,.ms-set){--bg:#f6f5f2;--surf:#ffffff;--ink:#0b0b0c}}
+:root[data-theme="light"] :is(.ms-rail,.ms-dock,.ms-set){--bg:#f6f5f2;--surf:#ffffff;--ink:#0b0b0c}
+.ms-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ms-rail{position:fixed;inset:0 auto 0 0;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;border-right:1px solid var(--line);background:var(--bg);z-index:50;box-sizing:border-box;transition:background var(--t-med)}
+.ms-mark{width:36px;height:36px;border-radius:11px;margin-bottom:18px;border:0;padding:0;cursor:pointer;background:conic-gradient(from 0deg,var(--p0),var(--p2),var(--p4),var(--p6),var(--p8),var(--p10),var(--p0));-webkit-mask:radial-gradient(circle at 50% 50%,transparent 7px,#000 7.5px);mask:radial-gradient(circle at 50% 50%,transparent 7px,#000 7.5px)}
+.ms-grow{flex:1}
+.ms-nav{position:relative;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--ink-3);background:none;border:0;padding:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;transition:color var(--t-fast),background var(--t-fast)}
+.ms-nav:hover,.ms-nav.on{color:var(--ink);background:var(--surf-2)}
+.ms-nav:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ms-rail .ms-nav.on::before{content:"";position:absolute;left:-16px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--ink)}
+.ms-nav span{position:absolute;left:54px;padding:4px 10px;border-radius:8px;background:var(--ink);color:var(--inv);font-size:var(--fs-xs);font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transform:translateX(-4px);transition:all var(--t-fast) var(--ease);z-index:1}
+.ms-rail .ms-nav:hover span,.ms-rail .ms-nav:focus-visible span{opacity:1;transform:none}
+.ms-dock{display:none}
+.ms-set{position:fixed;left:88px;bottom:24px;width:320px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:14px;border-radius:var(--r-md);background:var(--surf);border:1px solid var(--line-2);box-shadow:0 24px 48px -12px rgba(0,0,0,.5);z-index:70;transform-origin:left bottom;animation:ms-set-in var(--t-med) var(--ease)}
+.ms-set[hidden]{display:none}
+@keyframes ms-set-in{from{opacity:0;transform:scale(.96) translateY(6px)}}
+.ms-set-h{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);font-weight:500;margin:2px 4px 10px}
+.ms-set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px;font-size:var(--fs-sm)}
+.ms-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:var(--r-pill);padding:3px}
+.ms-seg button{font:inherit;font-size:var(--fs-xs);font-weight:500;border:0;background:none;color:var(--ink-2);padding:5px 11px;border-radius:var(--r-pill);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ms-seg button.on{background:var(--ink);color:var(--inv)}
+.ms-seg .ms-ic{width:14px;height:14px}
+/* Desktop and iPad: screens sit to the right of the rail; the rail replaces the old menu button. */
+@media (min-width:641px){
+  .view{left:76px!important}
+  .cmp-menu-btn{display:none!important}
+}
+/* Phone: floating glass dock; screens stop above it. The old menu button stays for Transcribe. */
+@media (max-width:640px){
+  .ms-rail{display:none}
+  .view{bottom:84px!important}
+  .ms-dock{display:flex;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);gap:2px;padding:6px;border-radius:22px;background:color-mix(in oklch,var(--surf) 78%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-2);box-shadow:0 20px 40px -10px rgba(0,0,0,.45);z-index:60}
+  .ms-dock .ms-nav{width:46px;height:46px}
+  .ms-dock .ms-nav span{display:none}
+  .ms-dock .ms-nav.on{background:var(--ink);color:var(--inv)}
+  .ms-set{left:12px;right:12px;bottom:92px;width:auto;max-width:none;transform-origin:center bottom}
+}

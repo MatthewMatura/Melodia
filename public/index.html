@@ -8,6 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0a0b">
 <title>Mojo Studios</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<script>try{var t=localStorage.getItem('mojo:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/compose.css">
 <link rel="stylesheet" href="css/toast.css">
@@ -18,9 +22,54 @@
 <link rel="stylesheet" href="css/transcribe.css">
 <link rel="stylesheet" href="css/me.css">
 <link rel="stylesheet" href="css/modern-skin.css">
+<link rel="stylesheet" href="css/shell.css">
 
 </head>
 <body>
+<!-- App shell (Phase 2): rail on desktop and iPad, dock on phone, Settings menu -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+ <symbol id="i-sight" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="i-reps" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+ <symbol id="i-compose" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="i-transcribe" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></symbol>
+ <symbol id="i-learn" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></symbol>
+ <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+ <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+</defs></svg>
+<aside class="ms-rail" aria-label="Sections">
+  <button class="ms-mark" data-nav="home" aria-label="Home"></button>
+  <button class="ms-nav" data-nav="home" aria-label="Home"><svg class="ms-ic"><use href="#i-home"/></svg><span>Home</span></button>
+  <button class="ms-nav" data-nav="sightread" aria-label="Sight-Read"><svg class="ms-ic"><use href="#i-sight"/></svg><span>Sight-Read</span></button>
+  <button class="ms-nav" data-nav="reps" aria-label="Reps"><svg class="ms-ic"><use href="#i-reps"/></svg><span>Reps</span></button>
+  <button class="ms-nav" data-nav="compose" aria-label="Compose"><svg class="ms-ic"><use href="#i-compose"/></svg><span>Compose</span></button>
+  <button class="ms-nav" data-nav="transcribe" aria-label="Transcribe"><svg class="ms-ic"><use href="#i-transcribe"/></svg><span>Transcribe</span></button>
+  <button class="ms-nav" data-nav="learn" aria-label="Learn"><svg class="ms-ic"><use href="#i-learn"/></svg><span>Learn</span></button>
+  <div class="ms-grow"></div>
+  <button class="ms-nav" data-settings aria-label="Settings"><svg class="ms-ic"><use href="#i-gear"/></svg><span>Settings</span></button>
+  <button class="ms-nav" data-nav="me" aria-label="Me"><svg class="ms-ic"><use href="#i-me"/></svg><span>Me</span></button>
+</aside>
+<nav class="ms-dock" aria-label="Sections">
+  <button class="ms-nav" data-nav="home" aria-label="Home"><svg class="ms-ic"><use href="#i-home"/></svg><span>Home</span></button>
+  <button class="ms-nav" data-nav="sightread" aria-label="Sight-Read"><svg class="ms-ic"><use href="#i-sight"/></svg><span>Sight-Read</span></button>
+  <button class="ms-nav" data-nav="reps" aria-label="Reps"><svg class="ms-ic"><use href="#i-reps"/></svg><span>Reps</span></button>
+  <button class="ms-nav" data-nav="compose" aria-label="Compose"><svg class="ms-ic"><use href="#i-compose"/></svg><span>Compose</span></button>
+  <button class="ms-nav" data-nav="learn" aria-label="Learn"><svg class="ms-ic"><use href="#i-learn"/></svg><span>Learn</span></button>
+  <button class="ms-nav" data-nav="me" aria-label="Me"><svg class="ms-ic"><use href="#i-me"/></svg><span>Me</span></button>
+  <button class="ms-nav" data-settings aria-label="Settings"><svg class="ms-ic"><use href="#i-gear"/></svg><span>Settings</span></button>
+</nav>
+<div class="ms-set" id="ms-set" role="dialog" aria-label="Settings" hidden>
+  <div class="ms-set-h">Settings</div>
+  <div class="ms-set-row"><span>Appearance</span><div class="ms-seg" id="ms-theme">
+    <button data-t="auto"><svg class="ms-ic"><use href="#i-auto"/></svg>Auto</button>
+    <button data-t="light"><svg class="ms-ic"><use href="#i-sun"/></svg>Light</button>
+    <button data-t="dark"><svg class="ms-ic"><use href="#i-moon"/></svg>Dark</button>
+  </div></div>
+</div>
+
 
 <div id="toasts"></div>
 

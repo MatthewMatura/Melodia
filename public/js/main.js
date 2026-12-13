@@ -38,3 +38,4 @@ import './app/hooks.js';
 import './sections/play/open-song.js';
 import './sections/reps.js';
 import '../transcribe.js';
+import './ui/shell-nav.js';

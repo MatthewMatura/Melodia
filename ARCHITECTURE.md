@@ -31,6 +31,7 @@ The app is one object, `Cmp` (in `js/app/cmp.js`). Each section module adds its 
 | | `app/hooks.js` | Learn review card on navigation, app version stamp, home render after load |
 | UI shell | `ui/toast.js` | `Toast`: messages and the mascot speech bubble |
 | | `ui/shell-events.js` | Button press feedback, speech warm-up |
+| | `ui/shell-nav.js` | Side rail and phone dock navigation, Settings menu, theme (`mojo:theme`); loaded last |
 | Storage | `core/storage.js` | `S` (JSON under `pb_` keys), `U` (user record: XP, badges, streak) |
 | Data | `data/badges.js`, `data/learn-data.js` | Badge list; Learn content |
 | Notation engine | `notation/sheet.js` | `CmpSheet`: staff geometry, clefs, key signatures, glyphs (Bravura font) |
