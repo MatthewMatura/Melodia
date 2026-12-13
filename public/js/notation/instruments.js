@@ -63,7 +63,7 @@ function abs(n, clef, keysig) {
   return { st, midi: (Math.floor(st / 7) + 1) * 12 + SEMI[L] + eff };
 }
 // Key as circle-of-fifths number (+ sharps, - flats), and back to a keysig object
-const fifths = k => (k && k.acc ? (k.type === '#' ? k.acc : -k.acc) : 0);
+export const fifths = k => (k && k.acc ? (k.type === '#' ? k.acc : -k.acc) : 0);
 const MAJ = ['C♭', 'G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯'];
 const MIN = ['A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'];
 export function transposeKey(k, semis) {
@@ -74,7 +74,7 @@ export function transposeKey(k, semis) {
 }
 
 // Concert note -> written note (staffPos/acc in the written clef and key)
-function toWritten(n, cClef, cKey, inst, wClef, wKey) {
+export function toWritten(n, cClef, cKey, inst, wClef, wKey) {
   const a = abs(n, cClef, cKey), st = a.st + inst.x.d, midi = a.midi + inst.x.s;
   const L = 'CDEFGAB'[((st % 7) + 7) % 7], eff = midi - ((Math.floor(st / 7) + 1) * 12 + SEMI[L]);
   return { staffPos: st - center(wClef), acc: eff === CmpSheet._keyAccForLetter(L, wKey) ? null : eff, L, eff, oct: Math.floor(st / 7) };

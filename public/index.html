@@ -483,6 +483,8 @@
 <div class="cmp-melody-actions">
 <button class="cmp-edit-btn" onclick="Cmp.addPart()"><svg class="ic l" aria-hidden="true"><use href="#i-plus"/></svg>Add Part</button>
 <button class="cmp-edit-btn" style="color:var(--err);border-color:color-mix(in oklch,var(--err) 40%,transparent)" onclick="Cmp.removePart()"><svg class="ic l" aria-hidden="true"><use href="#i-minus"/></svg>Delete Part</button>
+<select id="cmp-ens-sel" class="cmp-edit-btn cmp-parts-sel" aria-label="Start from an ensemble" onchange="if(this.value)Cmp.applyEnsemble(this.value);this.value=''"><option value="">Ensemble…</option></select>
+<select id="cmp-trans-sel" class="cmp-edit-btn cmp-parts-sel" aria-label="Transpose the whole score" onchange="if(this.value!=='')Cmp.transposeScore(+this.value);this.value=''"></select>
 </div>
 </div>
 <div class="cmp-mascot-slot">

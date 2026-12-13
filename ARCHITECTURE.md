@@ -49,6 +49,7 @@ The app is one object, `Cmp` (in `js/app/cmp.js`). Each section module adds its 
 | | `sections/compose/time-signature.js` | Time signature pickers |
 | | `sections/compose/selection.js` | Measure selection, copy and paste |
 | | `sections/compose/toggles.js` | Triplets, loop, metronome, drums, pitch labels, counting |
+| | `sections/compose/ensembles.js` | Ensembles, part names and order, transpose whole score |
 | | `sections/compose/surprise.js`, `rhythm-validator.js` | Random rhythms and melodies, and their checker |
 | | `sections/compose/file.js` | Save, load, title, tap tempo, repeat |
 | Play mode | `sections/play/open-song.js` | `openSong()`: opens a saved transcription, play-only until Edit; `window.SONG_LIBRARY` |

@@ -239,7 +239,7 @@ extend(Cmp, {
 
   // Phase 9A+B: parts management
   addPart(){
-    if(this.parts.length>=8){Toast.show({ic:'⚠',title:'Max 8 parts',sub:'',type:'e'});return;}
+    if(this.parts.length>=16){Toast.show({ic:'⚠',title:'Max 16 parts',sub:'',type:'e'});return;}
     this._pushUndo();
     const seed={clef:this._clef||null, keysig:this._keysig||null};
     this.parts.push({notes:[],clef:seed.clef,keysig:seed.keysig,tone:'piano'});
