@@ -4,7 +4,7 @@
 html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;}
 
 /* ===== TOKENS ===== */
-:root,#view-learn,#view-me,#view-transcribe,.learn-modules,.lh-topic-sheet,.lm-round-picker{
+:root{
 /* Old names, kept as aliases of the Chroma tokens (tokens.css) so older rules follow the theme. */
 --surf2:var(--surf-2);
 --red:var(--err);

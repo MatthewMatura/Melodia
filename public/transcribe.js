@@ -483,15 +483,16 @@
     const pxs=60, W=Math.max(wrap.clientWidth||300,Math.ceil(r.duration*pxs)), H=170, dpr=window.devicePixelRatio||1;
     cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
     const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    const cs=getComputedStyle(cv), INK=cs.getPropertyValue('--ink').trim()||'#fff', HUE=cs.getPropertyValue('--p9').trim()||'#f472b6'; // theme colours (Transcribe owns A)
     const ms=r.notes.map(n=>n.midi); let lo=Math.min(...ms)-3, hi=Math.max(...ms)+3; if(hi-lo<14){const c=(hi+lo)/2;lo=c-7;hi=c+7;}
     const fx=f=>f/r.fps*pxs, fy=m=>H-8-(m-lo)/(hi-lo)*(H-16);
     const P=60*r.fps/st.bpm, bpb={'4/4':4,'3/4':3,'2/4':2}[st.ts];
     for(let k=0,t=r.beat.phase%P;t<r.pitch.length;t+=P,k++){
-      g.fillStyle=k%bpb===0?'rgba(255,255,255,.14)':'rgba(255,255,255,.05)'; g.fillRect(Math.round(fx(t)),0,1,H);
+      g.fillStyle=INK; g.globalAlpha=k%bpb===0?.14:.05; g.fillRect(Math.round(fx(t)),0,1,H);
     }
-    g.fillStyle='rgba(244,114,182,.35)';
+    g.fillStyle=HUE; g.globalAlpha=.35;
     for(let t=0;t<r.pitch.length;t++){const p=r.pitch[t];if(p===p)g.fillRect(fx(t),fy(p)-1,1.5,2);}
-    g.fillStyle='#f472b6';
+    g.fillStyle=HUE; g.globalAlpha=1;
     for(const n of r.notes){const y=fy(n.midi);g.beginPath();g.roundRect?g.roundRect(fx(n.start),y-4,Math.max(3,fx(n.end-n.start)-1),8,3):g.rect(fx(n.start),y-4,Math.max(3,fx(n.end-n.start)-1),8);g.fill();}
   }
 

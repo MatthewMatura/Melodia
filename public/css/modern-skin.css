@@ -4,7 +4,7 @@
 @media(min-width:640px){.lh-grid{grid-template-columns:repeat(3,1fr)!important;}}
 
 /* ===== Modern skin: calm neutral UI, colour reserved for actions and rewards. Loaded last on purpose. ===== */
-:root,#view-learn,#view-me,#view-transcribe,.learn-modules,.lh-topic-sheet,.lm-round-picker{--ms-bg:var(--bg);--ms-card:var(--surf);--ms-card2:var(--surf-2);--ms-line:var(--line);--ms-text:var(--ink);--ms-sub:var(--ink-2);--ms-gold:var(--accent);}
+:root{--ms-bg:var(--bg);--ms-card:var(--surf);--ms-card2:var(--surf-2);--ms-line:var(--line);--ms-text:var(--ink);--ms-sub:var(--ink-2);--ms-gold:var(--accent);}
 /* Top bar */
 .cmp-topbar,#cmp-s3 .cmp-topbar{background:color-mix(in oklch,var(--bg) 92%,transparent)!important;border-bottom:1px solid var(--ms-line)!important;-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);}
 .cmp-compose-title{color:var(--ms-text)!important;text-transform:none!important;letter-spacing:-.01em!important;font-size:17px!important;font-weight:600!important;}
