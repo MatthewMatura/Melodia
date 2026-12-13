@@ -19,7 +19,7 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 
 ## Status (2026-12-13)
 
-- Phase 2 steps 1-3 are live (rail/dock/Settings, Home bento, every section on the Chroma tokens with Light/Dark). Next: step 4 (motion).
+- Phase 2 steps 1-3 are live (rail/dock/Settings, Home bento, every section on the Chroma tokens with Light/Dark). Step 4 (motion) ✅ too (`css/motion.css`; the playing note lights up in its pitch colour, in `notation/sheet.js`). Next: step 5 (layout fixes: Mojo overlapping buttons on phone, Learn lesson covering the rail) and swapping emoji button icons for the SVG set.
 
 - Phase 1 (modules) is done and live.
 - Removed on Matt's request: Bux, savings bank, Shop, stickers, closet, composing challenges, Compose's Submit
@@ -43,7 +43,7 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
   - Mojo and Sage stay as characters. Keep their current look.
   - Next steps, one push each, with Matt checking each: (1) load tokens.css plus the fonts in the app, and add the rail, the dock
     and Settings with the theme switch ✅ done 2026-12-13 (`css/shell.css`, `js/ui/shell-nav.js`; the theme only changes the shell
-    until step 3, because base.css still sets the old dark colours; on phone the old menu button stays, for Transcribe); (2) the Home bento ✅ done 2026-12-13 (follows the theme; Mojo sits in the hero; `js/app/home.js`, `css/home.css`); (3) restyle each section: Compose + Sight-Read ✅ 2026-12-13 (old colours remapped to tokens; `--accent` = ink, `--cur` = current note/playhead, `--staff`; emoji button icons still to swap for SVG); Reps came along with Compose ✅; Learn ✅, Transcribe + Me ✅ 2026-12-13. **Step 3 done.** Leftovers for step 3 polish: swap emoji button icons for the SVG set, Mojo/layout fixes go to step 5; (4) motion; (5) layout fixes, including
+    until step 3, because base.css still sets the old dark colours; on phone the old menu button stays, for Transcribe); (2) the Home bento ✅ done 2026-12-13 (follows the theme; Mojo sits in the hero; `js/app/home.js`, `css/home.css`); (3) restyle each section: Compose + Sight-Read ✅ 2026-12-13 (old colours remapped to tokens; `--accent` = ink, `--cur` = current note/playhead, `--staff`; emoji button icons still to swap for SVG); Reps came along with Compose ✅; Learn ✅, Transcribe + Me ✅ 2026-12-13. **Step 3 done.** Leftovers for step 3 polish: swap emoji button icons for the SVG set, Mojo/layout fixes go to step 5; (4) motion ✅ 2026-12-13; (5) layout fixes, including
     Mojo overlapping the note buttons on phone. Afterwards, decide whether to remove design.html.
 - Avatar and admin panel are gone. Matt may rebuild an admin panel after the redesign.
 

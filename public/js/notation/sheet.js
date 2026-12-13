@@ -550,11 +550,14 @@ export const CmpSheet = {
     const sp=n.staffPos||0;
     const ny=ST+16-sp*4; // each staffPos unit = 4px (half-line)
     const isCur=n.current;
-    const fill=isCur?'var(--cur)':'color-mix(in oklch,var(--ink) 75%,transparent)';
+    // Chroma: the note being played lights up in its pitch-class colour (--p0 = C ... --p11 = B).
+    const _pcL={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[String(n.p||'')[0]];
+    const curCol=_pcL==null?'var(--cur)':`var(--p${(_pcL+(/#/.test(n.p)?1:/^.b/.test(n.p)?-1:0)+12)%12})`;
+    const fill=isCur?curCol:'color-mix(in oklch,var(--ink) 75%,transparent)';
     const open=n.d<=2;
     const stemUp=!!n._stemUp;
     let s='';
-    if(isCur) s+=`<ellipse cx="${nx}" cy="${ny}" rx="15" ry="10" fill="color-mix(in oklch,var(--cur) 14%,transparent)"/>`;
+    if(isCur) s+=`<ellipse class="ms-cur-glow" cx="${nx}" cy="${ny}" rx="15" ry="10" fill="color-mix(in oklch,${curCol} 22%,transparent)"/>`;
     // Ledger lines — drawn at every other staffPos when notehead is outside the staff (|sp| > 4).
     if(sp>4){
       for(let lp=6;lp<=sp;lp+=2){

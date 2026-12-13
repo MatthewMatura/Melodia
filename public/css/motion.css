@@ -1,0 +1,42 @@
+/* Mojo Studios: motion (Phase 2, step 4). Short, eased, and off when the device asks for reduced motion
+   (tokens.css sets the --t-* durations to 0 then; the animations below are also switched off). */
+/* Screens fade in when opened; colours ease when the theme changes. Opacity only: a transform on .view would
+   re-anchor the fixed pop-ups inside it. */
+.view.active{animation:ms-fade var(--t-med) var(--ease) both}
+.view,.cmp-topbar,#cmp-s3 .cmp-tabs{transition:background-color var(--t-med),color var(--t-med)}
+@keyframes ms-fade{from{opacity:0}}
+@keyframes ms-rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes ms-pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* Home: hero and tiles rise in, one after another */
+#view-home.active .hm-eyebrow,#view-home.active .hm-h1,#view-home.active .hm-cta{animation:ms-rise var(--t-slow) var(--ease) both}
+#view-home.active .hm-h1{animation-delay:60ms}
+#view-home.active .hm-cta{animation-delay:120ms}
+#view-home.active .hm-tile{animation:ms-rise var(--t-slow) var(--ease) both}
+#view-home.active .hm-tile:nth-child(1){animation-delay:160ms}
+#view-home.active .hm-tile:nth-child(2){animation-delay:210ms}
+#view-home.active .hm-tile:nth-child(3){animation-delay:260ms}
+#view-home.active .hm-tile:nth-child(4){animation-delay:310ms}
+#view-home.active .hm-tile:nth-child(5){animation-delay:360ms}
+.hm-tile:hover .hm-pc{animation:ms-pop var(--t-med) var(--ease)}
+/* Learn: topic cards rise in */
+#view-learn.active .lh-card{animation:ms-rise var(--t-slow) var(--ease) both}
+#view-learn.active .lh-card:nth-child(2){animation-delay:40ms}
+#view-learn.active .lh-card:nth-child(3){animation-delay:80ms}
+#view-learn.active .lh-card:nth-child(4){animation-delay:120ms}
+#view-learn.active .lh-card:nth-child(5){animation-delay:160ms}
+#view-learn.active .lh-card:nth-child(6){animation-delay:200ms}
+/* Rail and dock: press, and the chosen icon pops */
+.ms-nav:active,.ms-mark:active{transform:scale(.9)}
+.ms-nav,.ms-mark{transition:color var(--t-fast),background var(--t-fast),transform var(--t-fast) var(--ease)}
+.ms-nav.on .ms-ic{animation:ms-pop var(--t-med) var(--ease)}
+.ms-rail .ms-nav.on::before{animation:ms-bar var(--t-med) var(--ease)}
+@keyframes ms-bar{from{transform:scaleY(0)}}
+/* Buttons across the sections: a quick, soft press */
+#cmp-s3 button,#view-transcribe button,#view-me button,.lm-option,.lh-mod-card{transition:transform var(--t-fast) var(--ease),background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+#cmp-s3 button:active,#view-transcribe button:active,#view-me button:active{transform:scale(.96)}
+/* Score: the note being played glows in its own colour */
+.ms-cur-glow{transform-box:fill-box;transform-origin:center;animation:ms-glow var(--t-slow) var(--ease) both}
+@keyframes ms-glow{from{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){
+  .view.active,#view-home.active *,#view-learn.active .lh-card,.ms-nav.on .ms-ic,.ms-rail .ms-nav.on::before,.ms-cur-glow,.hm-tile:hover .hm-pc{animation:none!important}
+}
