@@ -170,14 +170,14 @@ export const CmpSheet = {
       }
       // Time sig pushed past key sig
       const tsX=mLeft-12;
-      s+=`<text x="${tsX}" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.b}</text>`;
-      s+=`<text x="${tsX}" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.v}</text>`;
+      if(!state.noTs)s+=`<text x="${tsX}" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.b}</text>`;
+      if(!state.noTs)s+=`<text x="${tsX}" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.v}</text>`;
     } else {
       // Neutral/rhythm clef — two vertical bars (hand-drawn, font-independent)
       s+=`<rect x="10" y="${ST+3}" width="3.5" height="${SB-ST-6}" fill="var(--ink)" opacity=".9"/><rect x="17" y="${ST+3}" width="3.5" height="${SB-ST-6}" fill="var(--ink)" opacity=".9"/>`;
       // Time sig
-      s+=`<text x="52" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.b}</text>`;
-      s+=`<text x="52" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.v}</text>`;
+      if(!state.noTs)s+=`<text x="52" y="${ST+14}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.b}</text>`;
+      if(!state.noTs)s+=`<text x="52" y="${ST+27}" font-size="13" font-family="'Times New Roman',serif" fill="var(--ink)" text-anchor="middle">${ts.v}</text>`;
     }
     // Measures already computed above for mW sizing
     const isCompound=(ts.v===8&&ts.b%3===0&&ts.b>3);
@@ -196,7 +196,7 @@ export const CmpSheet = {
       // Measure number (tappable, left-aligned at measure start) — lifted above high leading notes
       let _numY=ST-20;
       { const _mn=measures[mi]||[]; let _hi=-999; for(let _q=0;_q<Math.min(2,_mn.length);_q++){ const _n=_mn[_q]; if(_n&&!_n.rest&&typeof _n.staffPos==='number')_hi=Math.max(_hi,_n.staffPos); } if(_hi>-999){ const _top=(ST+16-_hi*4)-9; if(_top<_numY)_numY=Math.max(2,_top-2); } }
-      s+=`<g data-measure-idx="${mi}" style="cursor:pointer"><rect x="${mx}" y="0" width="${mW}" height="${ST-4}" fill="transparent" pointer-events="all"/><text x="${mx+5}" y="${_numY}" font-size="16" fill="${harmonyTab?'var(--p7)':'var(--ink)'}" text-anchor="start" font-family="'Arial Black',Arial,sans-serif" font-weight="900">${(pickup>0)?(mi===0?'':mi):(mi+1)}</text></g>`;
+      s+=`<g data-measure-idx="${mi}" style="cursor:pointer"><rect x="${mx}" y="0" width="${mW}" height="${ST-4}" fill="transparent" pointer-events="all"/><text x="${mx+5}" y="${_numY}" font-size="16" fill="${harmonyTab?'var(--p7)':'var(--ink)'}" text-anchor="start" font-family="'Arial Black',Arial,sans-serif" font-weight="900">${(pickup>0)?(mi===0?'':mi+(state.mNumBase||0)):(mi+1+(state.mNumBase||0))}</text></g>`;
       // Jazz lead-sheet chord label in its own lane above the staff (clear of the
       // measure number below and centered triplet brackets). The pill has an integrated
       // × at its right end: tap the label to replace the chord, tap the × to delete it.

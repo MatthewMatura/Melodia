@@ -48,3 +48,19 @@
 .cmb-ic .ic{width:36px;height:36px;stroke-width:1.4}
 .lh-card-emoji .ic{width:26px;height:26px}
 .lh-card-emoji{filter:none}
+/* Print / PDF (js/sections/compose/print.js): only the print sheet, always ink on white */
+#print-sheet{display:none}
+@media print{
+  @page{margin:12mm}
+  body>*:not(#print-sheet){display:none!important}
+  body{background:#fff!important}
+  #print-sheet{display:block;--ink:#111;--staff:#333;--bg:#fff;--surf:#fff;--cur:#111;color:#111;font-family:Geist,system-ui,sans-serif}
+  #print-sheet header{text-align:center;margin-bottom:10px}
+  #print-sheet h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:28pt;margin:0}
+  #print-sheet header p{margin:2px 0 0;font-size:10pt;color:#555}
+  .ps-sys{break-inside:avoid;margin-bottom:22px}
+  .ps-staff{position:relative}
+  .ps-staff+.ps-staff{margin-top:-14px}
+  .ps-staff svg{display:block;height:auto;overflow:visible}
+  .ps-name{position:absolute;left:0;top:0;font-size:8pt;color:#555}
+}
