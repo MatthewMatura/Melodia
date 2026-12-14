@@ -17,12 +17,11 @@
 
 Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 
-## ▶ Next session: start here (Matt's requests, 2026-12-14)
+## ▶ Next session: start here
 
-1. Home: remove the "Start sight-reading" and "Compose" buttons under "What are we playing today?" (`.hm-cta` in index.html). Redundant.
-2. Sight-Read page redesign. Matt: "looks sloppy and not cool. Think like a designer. People have got to say wow." Show a short design plan or sample first.
-   - Bug: the playing-note highlight doesn't follow playback; only the first note lights up and stays lit. Check how transport.js sets `n.current` and re-renders in Sight-Read, and the halo code near `ellipse[rx="15"]` in sheet.js.
-   - What Matt's screenshot (1920 desktop) shows: Compose part controls (Piano tag, arrows, pencil, Mute/Solo, instrument menu, Clef, Part view, delete) and the "+" add-part button showing in Sight-Read (hide them there); settings pills of uneven height; broken-glyph icons on "Treble" and "Repeat" (symbol characters missing from the font: use SVG icons); Mojo floating in a large empty area; a white paper card plus a separate white transport panel on an off-white page (boxes inside boxes); uneven bar widths (bar 1 crammed with two triplet groups, bar 3 a lone whole note given the same width); pink triplet brackets; transport buttons "123" / "Aa" unclear; tall playhead line at the far right.
+- ✅ 2026-12-14: Home `.hm-cta` buttons removed. Sight-Read redesign push 1 live (`css/sightread.css`, sheet title in `sightread.js` `_updateSrLabels`, `mojo:srNo` counter; playback lighting in `transport.js` RAF via `g[data-x]` .lit/.done, also in Compose).
+- Waiting on Matt's check of push 1. Push 2 (approved plan): proportional bar widths (sheet.js spacing), Mojo bobs to the beat and cheers at the end (hidden on phone for now), big serif 1 2 3 4 count-in over the sheet, end card "Again / New music". Phone toolbar wraps to 3 rows (could become a Settings sheet).
+- Look direction: flat.io, but cooler with more character.
 
 ## Status (2026-12-14)
 
