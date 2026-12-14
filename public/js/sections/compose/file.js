@@ -90,6 +90,10 @@ extend(Cmp, {
     try{saves=JSON.parse(localStorage.getItem('melodia:saves')||'{}');}catch(e){return;}
     const s=saves[id];if(!s)return;
     this._currentSaveId=id;
+    this._openComp(s);
+  },
+  // Open a composition object (a save, or an imported MusicXML file)
+  _openComp(s,toastTitle){
     this._undoStack=[];
     this._surpriseBlockCount=0;this._showAddMore(false);
     this.stop();
@@ -123,7 +127,7 @@ extend(Cmp, {
       this.render();
     }
     this.closeLoadModal();
-    Toast.show({ic:'📂',title:'Loaded',sub:`"${s.title||'Untitled'}"`});
+    Toast.show({ic:'📂',title:toastTitle||'Loaded',sub:`"${s.title||'Untitled'}"`});
   },
 
   _deleteSave(id){

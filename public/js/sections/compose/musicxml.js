@@ -11,7 +11,7 @@ const CLEF = { treble: ['G', 2], bass: ['F', 4], alto: ['C', 3], tenor: ['C', 4]
 const KIND = { maj: 'major', min: 'minor', '7': 'dominant', maj7: 'major-seventh', m7: 'minor-seventh', dim: 'diminished', aug: 'augmented', sus4: 'suspended-fourth' };
 // Chord root spelled on the circle of fifths, so it can follow a transposing part
 const ROOT_F = { F: -1, C: 0, G: 1, D: 2, A: 3, E: 4, B: 5 };
-function rootIn(root, semis) {
+export function rootIn(root, semis) {
   const m = /^([A-G])([#b♯♭]?)/.exec(root || 'C'); if (!m) return { step: 'C', alter: 0 };
   let f = ROOT_F[m[1]] + (/[#♯]/.test(m[2]) ? 7 : /[b♭]/.test(m[2]) ? -7 : 0);
   let sh = ((semis * 7) % 12 + 12) % 12; if (sh > 6) sh -= 12; f += sh;

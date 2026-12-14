@@ -21,7 +21,7 @@ export const MAX_PARTS = 16;
 export const ensembleOptionsHtml = () => Object.entries(ENSEMBLES).map(([id, [n]]) => `<option value="${id}">${n}</option>`).join('');
 
 // Concert clef the notes are stored in: low instruments in bass clef, viola stays in alto.
-const storeClef = (inst, wclef) => {
+export const storeClef = (inst, wclef) => {
   if (wclef) return wclef;
   if (inst.clef === 'alto') return 'alto';
   return (inst.e[0] + inst.e[1]) / 2 < 57 ? 'bass' : 'treble';

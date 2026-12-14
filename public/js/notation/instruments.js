@@ -55,7 +55,7 @@ export const instOptionsHtml = () => INST_GROUPS.map(([g, ids]) =>
 export const instOf = p => INSTRUMENTS[p && (p.inst || p.tone)] || null;
 
 const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-const center = clef => ((clef === 'bass' || clef === 'tenor') ? 3 : 4) * 7 + CmpSheet.LETTER_STEP[CmpSheet.CLEF_CENTER[clef]];
+export const center = clef => ((clef === 'bass' || clef === 'tenor') ? 3 : 4) * 7 + CmpSheet.LETTER_STEP[CmpSheet.CLEF_CENTER[clef]];
 // staffPos + acc in a clef/key -> absolute diatonic step (C0 = 0) and MIDI number
 export function abs(n, clef, keysig) {
   const st = center(clef) + n.staffPos, L = 'CDEFGAB'[((st % 7) + 7) % 7];
