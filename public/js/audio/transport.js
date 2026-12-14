@@ -66,6 +66,12 @@ extend(Cmp, {
         const frac=b.t>a.t?(t-a.t)/(b.t-a.t):0;
         const x=a.x+(b.x-a.x)*frac;
         ph.setAttribute('transform',`translate(${x},0)`);
+        // Light the sounding note(s): the note groups at this step's x; earlier notes are marked done.
+        const li=elapsed<0?-1:i; // -1 = count-in: nothing lit yet
+        if(li!==this._litI||!document.querySelector('#cmp-staves-container g.lit,#cmp-staves-container g.done')){
+          this._litI=li;
+          document.querySelectorAll('#cmp-staves-container g[data-x]').forEach(g=>{const gx=+g.dataset.x;g.classList.toggle('lit',li>=0&&Math.abs(gx-a.x)<1);g.classList.toggle('done',li>=0&&gx<a.x-1);});
+        }
         const _phB=document.getElementById('cmp-playhead-bar');
         if(_phB)_phB.style.transform=`translateX(${x}px)`;
         // Auto-follow: anchor the playhead ~30% from the left so 2+ measures stay visible
@@ -610,6 +616,7 @@ extend(Cmp, {
     if(head){head.style.transform='';}
     const sw=document.querySelector('.cmp-staff-wrap');if(sw){sw.style.borderColor='';sw.classList.remove('locked');sw.scrollTo({left:0,behavior:'instant'});}
     this._surpriseMeasures=[];
+    this._litI=null;
     this.notes.forEach(n=>n.current=false);
     if(this.notes.length)this.notes[0].current=true;
     this._selectedIdx=this.notes.length?0:null;

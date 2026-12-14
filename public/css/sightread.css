@@ -1,0 +1,105 @@
+/* Sight-Read: one white score sheet on a soft canvas (flat.io-like), a pill toolbar on top,
+   a floating glass player bar below. Everything is scoped to #cmp-s3.sightread except the
+   playback note lighting, which Compose shares. */
+
+/* ---- Playback lighting (all score views) ---- */
+.cmp-staff-wrap g[data-x]{transition:opacity var(--t-med) var(--ease)}
+.cmp-staff-wrap.playing g.done{opacity:.42}
+.cmp-staff-wrap.playing g.lit{filter:drop-shadow(0 0 6px color-mix(in oklch,var(--cur) 55%,transparent))}
+.cmp-staff-wrap.playing g.lit :is(ellipse,path,text,polygon):not([fill="none"]):not([fill="transparent"]){fill:var(--cur)}
+.cmp-staff-wrap.playing g.lit :is(line,path,ellipse)[stroke]{stroke:var(--cur)}
+/* the edit cursor note must not stay lit while the music plays */
+.cmp-staff-wrap.playing g[data-x]:not(.lit) [fill="var(--cur)"]{fill:var(--ink)}
+.cmp-staff-wrap.playing g[data-x]:not(.lit) [stroke="var(--cur)"]{stroke:var(--ink)}
+.cmp-staff-wrap.playing g[data-x]:not(.lit) .ms-cur-glow{display:none}
+
+/* ---- Sight-Read: no edit cursor at all ---- */
+#cmp-s3.sightread g[data-x]:not(.lit) [fill="var(--cur)"]{fill:var(--ink)}
+#cmp-s3.sightread g[data-x]:not(.lit) [stroke="var(--cur)"]{stroke:var(--ink)}
+#cmp-s3.sightread g[data-x]:not(.lit) .ms-cur-glow{display:none}
+
+/* ---- Hide Compose-only part controls ---- */
+.sr-head{display:none}
+#cmp-s3.sightread .cmp-part-label-row,
+#cmp-s3.sightread #cmp-add-part-btn{display:none !important}
+
+/* ---- Toolbar: one pill bar, equal-height segments ---- */
+#cmp-s3.sightread .sightread-controls{
+  width:max-content;max-width:calc(100% - 24px);margin:14px auto 0;padding:4px;gap:2px;
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-pill);
+  box-shadow:0 1px 2px color-mix(in oklch,var(--ink) 6%,transparent)}
+#cmp-s3.sightread .sightread-controls::-webkit-scrollbar{display:none}
+#cmp-s3.sightread .sightread-controls :is(.cmp-edit-btn,.cmp-surprise-btn){
+  flex:0 0 auto;min-width:0;height:38px;padding:0 16px;margin:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);
+  font:600 13px/1 var(--font);white-space:nowrap;box-shadow:none;transform:none}
+#cmp-s3.sightread .sightread-controls :is(.cmp-edit-btn,.cmp-surprise-btn):hover{background:var(--surf-2)}
+#cmp-s3.sightread .sightread-controls .ic{width:16px;height:16px;margin:0;opacity:.75}
+#cmp-s3.sightread .sightread-controls .sr-new{background:var(--ink);color:var(--inv);margin-left:6px}
+#cmp-s3.sightread .sightread-controls .sr-new:hover{background:color-mix(in oklch,var(--ink) 85%,var(--cur))}
+#cmp-s3.sightread .sightread-controls .sr-new .ic{opacity:1}
+
+/* ---- The sheet ---- */
+#cmp-s3.sightread .cmp-input-left{position:relative;padding:0 0 8px}
+#cmp-s3.sightread .cmp-input-area{border:0;box-shadow:none}
+#cmp-s3.sightread .cmp-staff-wrap{
+  --ink:#16161a;
+  position:relative;width:calc(100% - 48px);max-width:1120px;margin:22px auto 0;align-self:center;
+  padding:0 28px 6px;min-height:0;height:auto;background:#fff;border:0;border-radius:18px;
+  box-shadow:0 1px 2px rgba(20,20,30,.06),0 18px 50px -18px rgba(20,20,30,.28)}
+#cmp-s3.sightread .sr-head{
+  display:block;position:sticky;left:0;padding:34px 8px 2px;text-align:center;color:#16161a}
+#cmp-s3.sightread .sr-title{font-family:var(--font-display);font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.01em}
+#cmp-s3.sightread .sr-title em{font-style:italic;color:color-mix(in oklch,#16161a 55%,transparent)}
+#cmp-s3.sightread .sr-sub{margin-top:8px;font:500 12px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#6b6b76}
+#cmp-s3.sightread #cmp-staves-container{padding:6px 0 0}
+#cmp-s3.sightread .cmp-part-block{margin-bottom:4px;gap:0}
+/* triplet brackets in ink, not pink */
+#cmp-s3.sightread svg [fill="#ff5fb0"]{fill:#16161a}
+#cmp-s3.sightread svg [stroke="#ff5fb0"]{stroke:#16161a}
+
+/* Playhead: a soft column only as tall as the staff */
+#cmp-s3.sightread #cmp-playhead-bar{
+  top:28px;height:46px;width:26px;margin-left:-13px;border:0;border-radius:8px;
+  background:color-mix(in oklch,var(--cur) 13%,transparent)}
+#cmp-s3.sightread #cmp-playhead-bar::before{display:none}
+
+/* Mojo peeks over the sheet's top-right corner */
+#cmp-s3.sightread .cmp-input-left>.rhythm-only.cmp-rhythm-stack{
+  position:absolute;z-index:4;top:-6px;right:max(10px,calc(50% - 600px));left:auto;width:max-content;
+  transform:scale(.52);transform-origin:top right;pointer-events:none}
+
+/* ---- Player bar: floating glass ---- */
+#cmp-s3.sightread .cmp-playbar{
+  position:sticky;bottom:14px;z-index:6;width:calc(100% - 48px);max-width:1120px;min-height:0;margin:18px auto 0;
+  padding:10px 14px !important;border:1px solid var(--line);border-radius:22px;
+  background:color-mix(in oklch,var(--surf) 82%,transparent);backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px -12px rgba(20,20,30,.25)}
+#cmp-s3.sightread .cmp-playbar>div{gap:12px !important}
+#cmp-s3.sightread .cmp-playbar .cmp-play-btn{width:40px;height:40px;border:1px solid var(--line)}
+#cmp-s3.sightread .cmp-playbar #cmp-play-btn{width:48px;height:48px;border:0;background:var(--ink);color:var(--inv)}
+#cmp-s3.sightread .cmp-playbar .cmp-surprise-btn{height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:var(--r-pill);font:600 13px/1 var(--font)}
+/* toggles with words, not just glyphs */
+#cmp-s3.sightread :is(#cmp-counting-btn,#cmp-pitch-btn,#cmp-metro-btn,#cmp-drum-btn){
+  width:auto;padding:0 13px 0 11px;border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font)}
+#cmp-s3.sightread #cmp-counting-btn::after{content:'Counts'}
+#cmp-s3.sightread #cmp-pitch-btn::after{content:'Names'}
+#cmp-s3.sightread #cmp-metro-btn::after{content:'Metronome'}
+#cmp-s3.sightread #cmp-drum-btn::after{content:'Drums'}
+
+@media (max-width:1100px){#cmp-s3.sightread .cmp-tempo-presets{display:none}}
+@media (max-width:600px){
+  #cmp-s3.sightread .sightread-controls{flex-wrap:wrap;justify-content:center;border-radius:22px;width:auto}
+  #cmp-s3.sightread .cmp-tempo-range{width:96px;min-width:0}
+  #cmp-s3.sightread .cmp-playbar>div>div{flex-wrap:wrap;flex-shrink:1 !important}
+  #cmp-s3.sightread .cmp-input-left>.rhythm-only.cmp-rhythm-stack{display:none}
+  #cmp-s3.sightread .cmp-staff-wrap,#cmp-s3.sightread .cmp-playbar{width:calc(100% - 20px)}
+  #cmp-s3.sightread .cmp-staff-wrap{padding:0 12px 4px;border-radius:14px}
+  #cmp-s3.sightread .sr-head{padding-top:26px}
+  #cmp-s3.sightread .cmp-input-left>.rhythm-only.cmp-rhythm-stack{transform:scale(.36);right:6px;top:-10px}
+  #cmp-s3.sightread .cmp-tempo-presets{display:none}
+  #cmp-s3.sightread :is(#cmp-counting-btn,#cmp-pitch-btn,#cmp-metro-btn,#cmp-drum-btn)::after{content:none}
+  #cmp-s3.sightread :is(#cmp-counting-btn,#cmp-pitch-btn,#cmp-metro-btn,#cmp-drum-btn){width:40px;padding:0;justify-content:center}
+}

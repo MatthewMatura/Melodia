@@ -373,7 +373,7 @@ export const CmpSheet = {
             lbl=`<text x="${nx+11}" y="${ny+4}" font-size="12" font-weight="700" fill="var(--ok)" font-family="Arial,sans-serif" text-anchor="start">${name}</text>`;
           }
         }
-        s+=`<g data-note-idx="${gi}" style="cursor:pointer"><rect x="${nx-15}" y="${ST-6}" width="30" height="${SB-ST+18}" fill="transparent" pointer-events="all"/>${inner}${lbl}</g>`;
+        s+=`<g data-note-idx="${gi}" data-x="${nx}" style="cursor:pointer"><rect x="${nx-15}" y="${ST-6}" width="30" height="${SB-ST+18}" fill="transparent" pointer-events="all"/>${inner}${lbl}</g>`;
       });
       // Beams: per-group beamY (stems-down → below noteheads; stems-up → above). Stem side flips with direction.
       // Secondary (for 16ths): for stems-down → ABOVE primary (closer to noteheads); for stems-up → BELOW primary.

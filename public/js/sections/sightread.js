@@ -69,7 +69,12 @@ extend(Cmp, {
     const set=(id,html)=>{const b=document.getElementById(id);if(b)b.innerHTML=html;};
     const glyph={treble:'𝄞',bass:'𝄢',alto:'𝄡',tenor:'𝄡'};
     const cl=this._legacyClef||'treble';
-    set('cmp-sr-clef-btn',R.clef?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':`<span class="cmp-clef-glyph-inline">${glyph[cl]||'𝄞'}</span>${cl[0].toUpperCase()+cl.slice(1)}`);
+    set('cmp-sr-clef-btn',R.clef?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':`<svg class="ic l" aria-hidden="true"><use href="#i-clef"/></svg>${cl[0].toUpperCase()+cl.slice(1)}`);
+    // Sheet title: "Sight-Reading No. N" + an engraved-style subtitle (G major · 3/4 · 4 bars · Level 2)
+    const no=document.getElementById('sr-no');if(no)no.textContent='No. '+(+localStorage.getItem('mojo:srNo')||1);
+    const ks=this._keysig||{};
+    const sub=document.getElementById('sr-sub');
+    if(sub)sub.textContent=[(ks.name||'C')+' '+(ks.major===false?'minor':'major'),((this.ts&&this.ts.b)||4)+'/'+((this.ts&&this.ts.v)||4),(this._sightBars||4)+' bars',this._levelName(this._sightLevel||2)].join('  ·  ');
     set('cmp-sr-tonic-btn',R.key?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':(''+(((this._keysig&&this._keysig.name)||'C'))+' '+((this._keysig&&this._keysig.major===false)?'minor':'Major')));
     set('cmp-sr-ts-btn',R.ts?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':('<svg class="ic l" aria-hidden="true"><use href="#i-clock"/></svg>'+(((this.ts&&this.ts.b)||4))+'/'+(((this.ts&&this.ts.v)||4))));
     set('cmp-sr-pitchmode-btn',R.scale?'<svg class="ic l" aria-hidden="true"><use href="#i-dice"/></svg>Random':((this._scaleId&&this.SCALES[this._scaleId])?(''+this.SCALES[this._scaleId].name):'Pitch Class'));
@@ -94,6 +99,7 @@ extend(Cmp, {
     if(R.scale){ const so=this.SCALE_ORDER||[]; if(so.length)this._scaleId=so[Math.floor(Math.random()*so.length)]; }
     if(this.parts[this._activePart]){ this.parts[this._activePart].clef=this._legacyClef; this.parts[this._activePart].keysig=this._legacyKeysig; }
     this._updatePickLabels&&this._updatePickLabels();
+    try{localStorage.setItem('mojo:srNo',String((+localStorage.getItem('mojo:srNo')||0)+1));}catch(e){}
     this._updateSrLabels&&this._updateSrLabels();
     const cap=this.ts.cap;
     const clef=this._legacyClef||'treble';
