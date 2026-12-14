@@ -48,3 +48,6 @@
 @media (max-width:900px){.hm-bento{grid-template-columns:repeat(2,1fr)}.s-sight{grid-column:span 2}.s-learn,.s-comp,.s-reps,.s-trans{grid-column:span 1}}
 @media (max-width:640px){.hm-hero{padding-top:max(20px,env(safe-area-inset-top))}.hm-h1{margin-top:12px}.hm-bento{grid-template-columns:1fr}.s-sight,.s-learn,.s-comp,.s-reps,.s-trans{grid-column:span 1}.home-mascot .cmp-beaver{width:96px}}
 @media (prefers-reduced-motion:reduce){.home-mascot *,.hm-bars i{animation:none!important}}
+
+/* Heading sits right under the staff lines; Mojo floats at the top right */
+@media (min-width:641px){.hm-top .home-mascot{position:absolute;right:0;top:0}.hm-h1{margin-top:96px}}

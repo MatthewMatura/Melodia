@@ -335,3 +335,6 @@ transform:scale(.96);
 /* Phone: "Add 4 Bars" sits in the flow under Surprise instead of floating over the part header */
 @media (max-width:640px){#cmp-add-more-wrap-melody,#cmp-add-more-wrap-rhythm{position:static!important;margin-top:4px!important;flex-basis:100%}}
 .cmp-part-solo-view.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cmp-part-block[hidden]{display:none}
+
+/* Sheet music reads like paper in both themes: white page, black staff, lines and notes */
+body #cmp-s3 .cmp-staff-wrap,.cmp-staff-wrap{--ink:#111;--ink-2:#55555a;--ink-3:#9a9aa0;--bg:#fff;--surf:#fff;--staff:#111;--line:rgba(0,0,0,.12);--line-2:rgba(0,0,0,.2);color-scheme:light;color:#111;background:#fff !important;border-color:rgba(0,0,0,.12)}

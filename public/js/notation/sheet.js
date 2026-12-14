@@ -382,7 +382,7 @@ export const CmpSheet = {
         const beamY=(typeof groupBeamY[gIdx]==='number')?groupBeamY[gIdx]:71;
         const stemSide=stemUp?+5.4:-5.4;
         const secondaryOffset=stemUp?+5:-5; // direction toward noteheads
-        const bc=g.some(i=>mNotes[i].current)?'var(--cur)':'color-mix(in oklch,var(--ink) 75%,transparent)';
+        const bc=g.some(i=>mNotes[i].current)?'var(--cur)':'var(--ink)';
         const x1=pos[g[0]]+stemSide,xN=pos[g[g.length-1]]+stemSide;
         s+=`<rect x="${x1}" y="${beamY}" width="${xN-x1}" height="3" fill="${bc}"/>`;
         const is16=g.map(i=>mNotes[i].d===16);const inRun=new Set();
@@ -550,11 +550,9 @@ export const CmpSheet = {
     const sp=n.staffPos||0;
     const ny=ST+16-sp*4; // each staffPos unit = 4px (half-line)
     const isCur=n.current;
-    // Chroma: the note being played lights up in its pitch-class colour (--p0 = C ... --p11 = B).
-    const _pcL={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[String(n.p||'')[0]];
-    const curCol=_pcL==null?'var(--cur)':`var(--p${(_pcL+(/#/.test(n.p)?1:/^.b/.test(n.p)?-1:0)+12)%12})`;
+    const curCol='var(--cur)'; // one highlight colour for the note being played
     // Range flags (instrument range): out of range = red, hard = light red
-    const fill=isCur?curCol:n._rng==='out'?'var(--err)':n._rng==='hard'?'color-mix(in oklch,var(--err) 50%,var(--ink) 25%)':'color-mix(in oklch,var(--ink) 75%,transparent)';
+    const fill=isCur?curCol:n._rng==='out'?'var(--err)':n._rng==='hard'?'color-mix(in oklch,var(--err) 50%,var(--ink) 25%)':'var(--ink)';
     const open=n.d<=2;
     const stemUp=!!n._stemUp;
     let s='';
@@ -614,7 +612,7 @@ export const CmpSheet = {
   },
 
   _drawRest(dur8,cap,cx,ST,SB,dot,isCur){
-    const mid=ST+(SB-ST)/2, col=isCur?'var(--cur)':'color-mix(in oklch,var(--ink) 85%,transparent)';
+    const mid=ST+(SB-ST)/2, col=isCur?'var(--cur)':'var(--ink)';
     let body='',dx=0,dy=0;
     if(dur8>=cap){body=`<rect x="${cx-8}" y="${ST+8}" width="16" height="5" fill="${col}"/>`;dx=cx+11;dy=ST+6;}
     else if(dur8>=4){body=`<rect x="${cx-8}" y="${mid}" width="16" height="5" fill="${col}"/>`;dx=cx+11;dy=mid-3;}
@@ -634,7 +632,7 @@ export const CmpSheet = {
       if(p1===null||p2===null)continue;
       const ny=(this.NY[notes[i-1].p]||50)+8;
       const mx=(p1+p2)/2;
-      s+=`<path d="M${p1} ${ny} Q${mx} ${ny+10} ${p2} ${ny}" stroke="color-mix(in oklch,var(--ink) 45%,transparent)" stroke-width="1.5" fill="none"/>`;
+      s+=`<path d="M${p1} ${ny} Q${mx} ${ny+10} ${p2} ${ny}" stroke="var(--ink)" stroke-width="1.5" fill="none"/>`;
     }
     return s;
   },

@@ -41,7 +41,7 @@ function build(){
   const SC = document.getElementById('hm-score');
   [0, 1, 2].forEach(s => { const b = 10 + s * 26;
     for(let i = 0; i < 5; i++) el('line', { x1: 0, x2: 300, y1: b + i * 4, y2: b + i * 4, stroke: 'var(--line-2)', 'stroke-width': .8 }, SC);
-    for(let k = 0; k < 9; k++) el('ellipse', { cx: 18 + k * 32, cy: b + ((k * 3 + s * 5) % 9) * 2, rx: 3.6, ry: 2.6, fill: P([4,7,11,0,2,4,9,7,4][(k + s * 3) % 9]) }, SC);
+    for(let k = 0; k < 9; k++) el('ellipse', { cx: 18 + k * 32, cy: b + ((k * 3 + s * 5) % 9) * 2, rx: 3.6, ry: 2.6, fill: 'var(--ink)' }, SC);
   });
   // Reps: G major scale ladder
   const L = document.getElementById('hm-ladder');
@@ -61,7 +61,7 @@ function frame(now){
   if(!v || !v.classList.contains('active')){ raf = 0; return; }
   const t = (now - t0) / 1000; wave(t * .8);
   const x = ((t * 110) % 700) - 20; head.setAttribute('x', x);
-  notes.forEach(n => { n.g.style.color = x >= n.x - 8 ? P(n.pc) : 'var(--ink)'; });
+  notes.forEach(n => { n.g.style.color = x >= n.x - 8 ? 'var(--cur)' : 'var(--ink)'; });
   raf = requestAnimationFrame(frame);
 }
 
@@ -71,6 +71,6 @@ Cmp.renderHome = function(){
   if(!built) return;
   const u = U.get(), meta = document.getElementById('hm-meta');
   if(meta) meta.innerHTML = (u.streak ? `<span><b>${u.streak}</b> day streak</span>` : '') + `<span><b>${u.xp || 0}</b> XP</span><span>Treble · 4/4 · 4 bars</span>`;
-  if(calm){ wave(0); notes.forEach(n => n.g.style.color = P(n.pc)); head.style.display = 'none'; return; }
+  if(calm){ wave(0); notes.forEach(n => n.g.style.color = 'var(--ink)'); head.style.display = 'none'; return; }
   if(!raf){ t0 = performance.now(); raf = requestAnimationFrame(frame); }
 };
