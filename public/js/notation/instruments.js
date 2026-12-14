@@ -57,7 +57,7 @@ export const instOf = p => INSTRUMENTS[p && (p.inst || p.tone)] || null;
 const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const center = clef => ((clef === 'bass' || clef === 'tenor') ? 3 : 4) * 7 + CmpSheet.LETTER_STEP[CmpSheet.CLEF_CENTER[clef]];
 // staffPos + acc in a clef/key -> absolute diatonic step (C0 = 0) and MIDI number
-function abs(n, clef, keysig) {
+export function abs(n, clef, keysig) {
   const st = center(clef) + n.staffPos, L = 'CDEFGAB'[((st % 7) + 7) % 7];
   const eff = typeof n.acc === 'number' ? n.acc : CmpSheet._keyAccForLetter(L, keysig);
   return { st, midi: (Math.floor(st / 7) + 1) * 12 + SEMI[L] + eff };
