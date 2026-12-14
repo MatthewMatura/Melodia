@@ -24,7 +24,7 @@ extend(Cmp, {
     const mLeft=66+maxAcc*8;
     const per=Math.max(1,Math.min(4,Math.floor((PAGE_W-mLeft)/Math.max(140,maxNotes*18+30))));
     const mW=(PAGE_W-mLeft)/per;
-    const name=o=>{const inst=instOf(o.p);return inst?inst.name:('Part '+(o.i+1));};
+    const name=o=>{const inst=instOf(o.p);return o.p.name||(inst?inst.name:('Part '+(o.i+1)));};
     const title=(document.getElementById('c-title')?.value||'').trim()||'Untitled';
     const sub=solo!=null?name(views[0]):(written?'Score (transposed)':'Score (concert pitch)');
     let html=`<header><h1>${title.replace(/</g,'&lt;')}</h1><p>${sub}</p></header>`;
