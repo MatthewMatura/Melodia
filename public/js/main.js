@@ -28,6 +28,7 @@ import './sections/compose/surprise.js';
 import './sections/compose/rhythm-validator.js';
 import './sections/compose/toggles.js';
 import './sections/compose/print.js';
+import './sections/compose/ensembles.js';
 import './notation/render.js';
 import './audio/scheduler.js';
 import './audio/tones.js';

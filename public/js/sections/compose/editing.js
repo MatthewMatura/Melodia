@@ -69,7 +69,8 @@ extend(Cmp, {
       parts:this.parts.map(p=>({...p,notes:p.notes.map(n=>({...n}))})),
       _activePart:this._activePart,
       totalMeasures:this.totalMeasures,
-      _tg:{...this._tg}
+      _tg:{...this._tg},
+      _harmonies:(this._harmonies||[]).map(h=>({...h}))
     });
     if(this._undoStack.length>60)this._undoStack.shift();
   },
@@ -241,6 +242,7 @@ extend(Cmp, {
     this._activePart=snap._activePart;
     this.totalMeasures=snap.totalMeasures;
     this._tg=snap._tg;
+    if(snap._harmonies)this._harmonies=snap._harmonies;
     this._selectedIdx=null;
     if(this.notes.length)this.notes[this.notes.length-1].current=true;
     this.render();
