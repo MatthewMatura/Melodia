@@ -1,7 +1,7 @@
 // Note-entry edits on the score model. No DOM here.
 // Time is counted in ticks: 128 to a whole note. A position is { bar, t } (t = ticks from the barline).
 // Every bar always adds up to exactly one bar: writing a note overwrites what it covers and fills gaps with rests.
-import { barTicks, evTicks, pitchParts, alterInKey } from './score.js';
+import { barTicks, evTicks, pitchParts, alterInKey, midi, viewClef } from './score.js';
 
 const STEPS = 'CDEFGAB';
 const ALTER = { '-2': 'bb', '-1': 'b', 0: '', 1: '#', 2: '##' };
@@ -146,7 +146,7 @@ export function clefBottom(clef) {
 
 // A typed letter goes in the octave nearest to the note before it (or the middle of the staff)
 export function pitchForLetter(s, part, pos, letter) {
-  let near = clefBottom(s.parts[part].clef) + 4;
+  let near = clefBottom(viewClef(s.parts[part])) + 4;
   for (let p = prev(s, part, pos); p; p = prev(s, part, p)) {
     const { ev } = eventAt(s, part, p);
     if (ev.p) { near = diatonic(ev.p); break; }
@@ -177,3 +177,49 @@ export const shift = (s, part, steps) => (p, pos) => {
   return steps % 7 ? pitchFor(s, part, pos, d) : makePitch(d, pitchParts(p).alter);
 };
 export const setAlter = alter => p => makePitch(diatonic(p), alter);
+
+// Move a pitch by an interval [steps, semitones]
+export function transpose(p, [steps, semis]) {
+  const d = diatonic(p) + steps;
+  const alter = midi(p) + semis - midi(makePitch(d, 0));
+  if (Math.abs(alter) <= 2) return makePitch(d, alter);
+  // Too many sharps or flats: spell it from the neighbouring step
+  const d2 = d + Math.sign(alter);
+  return makePitch(d2, midi(p) + semis - midi(makePitch(d2, 0)));
+}
+
+export function setKey(s, key, moveNotes) {
+  const fifths = key - s.key;
+  s.key = key;
+  if (!fifths || !moveNotes) return;
+  // The shorter way, up or down
+  let semis = ((fifths * 7) % 12 + 12) % 12;
+  if (semis > 6) semis -= 12;
+  let steps = ((fifths * 4) % 7 + 7) % 7;
+  if (Math.abs(steps - 7 - semis * 7 / 12) < Math.abs(steps - semis * 7 / 12)) steps -= 7;
+  for (const part of s.parts) for (const ev of part.measures.flat()) if (ev.p) ev.p = transpose(ev.p, [steps, semis]);
+}
+
+// Change the time signature and flow the music into bars of the new length
+export function setTime(s, time) {
+  const old = barTicks(s), total = old * nBars(s);
+  const runs = s.parts.map(part => {
+    const out = [];
+    let tied = false;
+    for (const ev of part.measures.flat()) {
+      const len = evTicks(s, ev), last = out.at(-1);
+      if (last && (tied || (!ev.p && !last.p))) last.len += len;
+      else out.push({ p: ev.p, len });
+      tied = !!ev.tie;
+    }
+    if (out.length && !out.at(-1).p) out.pop(); // the new bars start out empty anyway
+    return out;
+  });
+  s.time = time;
+  if (barTicks(s) === old) return;
+  for (const part of s.parts) part.measures = Array.from({ length: Math.ceil(total / barTicks(s)) }, () => [barRest()]);
+  runs.forEach((run, i) => {
+    let pos = { bar: 0, t: 0 };
+    for (const { p, len } of run) pos = write(s, i, pos, p, len);
+  });
+}

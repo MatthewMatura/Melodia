@@ -1,12 +1,12 @@
 import createVerovioModule from '../vendor/verovio/verovio-module.mjs';
 import { VerovioToolkit } from '../vendor/verovio/verovio.mjs';
-import { sampleScore, toMEI, evTicks } from './score.js';
+import { sampleScore, toMEI, evTicks, outOfRange, viewClef } from './score.js';
 import * as E from './edit.js';
+import { openSetup } from './setup.js';
 
 const $ = id => document.getElementById(id);
 const el = $('score');
 let score = sampleScore();
-$('doc-title').textContent = score.title;
 
 const SCALE = 42; // Verovio zoom (%): staff size on screen
 let tk, width = 0;
@@ -25,12 +25,16 @@ function render() {
   tk.setOptions({
     pageWidth: Math.round(Math.max(320, width) * 100 / SCALE), scale: SCALE,
     pageMarginLeft: 40, pageMarginRight: 10, pageMarginTop: 0, pageMarginBottom: 0,
-    adjustPageHeight: true, breaks: 'auto', svgViewBox: true, footer: 'none', header: 'auto',
+    pageHeight: 60000, adjustPageHeight: true, breaks: 'auto', condense: 'none', svgViewBox: true, footer: 'none', header: 'auto',
   });
   tk.loadData(toMEI(score));
   let svg = '';
   for (let p = 1; p <= tk.getPageCount(); p++) svg += tk.renderToSVG(p);
   el.innerHTML = svg + '<div class="caret" id="caret" hidden></div><div class="ghost" id="ghost" hidden></div>';
+  $('doc-title').textContent = score.title || 'Untitled score';
+  score.parts.forEach((p, i) => p.measures.forEach((evs, m) => evs.forEach((ev, j) => {
+    if (ev.p && outOfRange(p, ev.p)) $(`n${i}-${m}-${j}`).classList.add('out');
+  })));
   measure();
   paint();
 }
@@ -133,6 +137,12 @@ const span = () => { const a = lo(); return [a, a === sel.a ? sel.b : sel.a]; };
 
 function put(part, pos, pitch) {
   edit(() => { sel = { part, a: pos, b: pos, caret: E.write(score, part, pos, pitch, len()) }; });
+  checkRange();
+}
+function checkRange() {
+  const part = score.parts[sel.part], p = E.eventAt(score, sel.part, sel.a)?.ev.p;
+  const out = p && outOfRange(part, p);
+  if (out) toast(`Too ${out < 0 ? 'low' : 'high'} for ${part.name}`);
 }
 function needSel() {
   if (!sel) sel = { part: 0, a: { bar: 0, t: 0 }, b: { bar: 0, t: 0 }, caret: null };
@@ -152,7 +162,9 @@ function setLength(d, dt) {
   else paint();
 }
 function pitchEdit(fn) {
-  if (sel) edit(() => E.repitch(score, sel.part, ...span(), fn));
+  if (!sel) return;
+  edit(() => E.repitch(score, sel.part, ...span(), fn));
+  checkRange();
 }
 function tie() {
   if (!sel) return;
@@ -248,6 +260,7 @@ function act(k) {
     redo: () => travel(redo, undo),
     addbar: () => bars(true),
     delbar: () => bars(false),
+    setup: () => openSetup(score, s => edit(() => { score = s; sel = null; })),
     help: () => $('help').showModal(),
   })[k]();
 }
@@ -270,7 +283,7 @@ function hit(e) {
   const onGlyph = x > b.l - 3 && x < b.r + 3 && y > b.t - 2 && y < b.b + 2;
   if (evs[i].p || onGlyph) return { part: s.part, pos };
   const step = Math.round((s.bottom - y) / s.half);
-  return { part: s.part, pos, dia: E.clefBottom(score.parts[s.part].clef) + step, x: s.x[i], y: s.bottom - step * s.half, half: s.half };
+  return { part: s.part, pos, dia: E.clefBottom(viewClef(score.parts[s.part])) + step, x: s.x[i], y: s.bottom - step * s.half, half: s.half };
 }
 el.addEventListener('click', e => {
   const h = hit(e);
@@ -288,14 +301,14 @@ el.addEventListener('pointermove', e => {
   if (!g.hidden) Object.assign(g.style, { left: h.x + 'px', top: h.y + 'px', width: h.half * 2.6 + 'px', height: h.half * 1.9 + 'px' });
 });
 el.addEventListener('pointerleave', () => { if ($('ghost')) $('ghost').hidden = true; });
-document.querySelector('.tools').addEventListener('click', e => {
+document.querySelector('.bar').addEventListener('click', e => {
   const b = e.target.closest('[data-do]');
   if (b && tk) act(b.dataset.do);
 });
 
 /* ---------- keyboard ---------- */
 addEventListener('keydown', e => {
-  if (!tk || $('help').open || e.altKey || e.target.closest?.('input,textarea,[contenteditable]')) return;
+  if (!tk || document.querySelector('dialog[open]') || e.altKey || e.target.closest?.('input,textarea,[contenteditable]')) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   let run;
   if (e.ctrlKey || e.metaKey) {

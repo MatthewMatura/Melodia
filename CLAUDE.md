@@ -52,14 +52,14 @@ private lessons). The old app (v1) is on branch `claude/tender-feynman-bw0v94` (
 - Static site, no build step. `wrangler.jsonc` serves `public/`; every push to `main` deploys.
 - `public/js/main.js` (ES modules) loads **Verovio** (`public/vendor/verovio/`, LGPL, self-hosted) to draw the music.
 - `public/js/score.js` holds the score model; `toMEI()` turns it into MEI for Verovio. Our model is the source of truth.
-- `public/js/edit.js` holds every edit to the model (no DOM). Bars always stay full: write through `write()`.
+- `public/js/edit.js` holds every edit to the model (no DOM); `instruments.js` the instrument list; `setup.js` the Score setup window. Bars always stay full: write through `write()`.
 - Self-host every dependency (fonts, sounds, libraries): no CDNs.
 
 ## Milestones (one push each; stop after each for Matt's OK)
 
 1. ✅ Shell: the editor page showing a sample score.
 2. ✅ Note entry: click on the staff + keyboard shortcuts; bars fill and split automatically; undo, copy/paste.
-3. Score setup: title, composer, key, time, tempo; add/remove/reorder instruments (key, clef, range, range flags).
+3. ✅ Score setup: title, composer, key, time, tempo; add/remove/reorder instruments (key, clef, range, range flags).
 4. Parts in any key (main goal): concert/transposed toggle, single-part view, print/PDF of the score and every part.
 5. Library: save/open/delete in the browser; MusicXML import and export.
 6. Playback with the playing note highlighted.

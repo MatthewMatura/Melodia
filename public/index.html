@@ -33,7 +33,10 @@
     <button type="button" data-do="delbar" title="Delete the bar" aria-label="Delete the bar"><svg viewBox="0 0 22 24"><path d="M4 5v14M18 5v14M7.500 12h7"/></svg></button>
     <button type="button" data-do="help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 22 24"><path d="M7.500 9a3.500 3.500 0 115 3.200c-1.200.6-1.500 1.200-1.500 2.500"/><circle cx="11" cy="18.500" r=".8" fill="currentColor"/></svg></button>
   </div>
-  <div class="doc-title" id="doc-title">Untitled score</div>
+  <button type="button" class="setup-btn" data-do="setup" title="Score setup" aria-label="Score setup">
+    <span class="doc-title" id="doc-title">Untitled score</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg>
+  </button>
 </header>
 <main class="canvas">
   <article class="page" id="page">
@@ -41,6 +44,26 @@
   </article>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="setup" aria-label="Score setup">
+  <form>
+    <h2>Score setup</h2>
+    <div class="fields two">
+      <label>Title<input name="title" autocomplete="off"></label>
+      <label>Composer<input name="composer" autocomplete="off"></label>
+    </div>
+    <div class="fields">
+      <label>Key<select name="key"></select></label>
+      <label>Time<select name="time"></select></label>
+      <label>Tempo<input name="tempo" type="number" min="20" max="300" required></label>
+    </div>
+    <label class="check" hidden><input type="checkbox" name="move"> Move the notes to the new key too</label>
+    <h3>Instruments</h3>
+    <ol id="insts"></ol>
+    <select name="add" aria-label="Add an instrument"></select>
+    <p class="note">Ranges are as the player reads them. Notes out of range turn red.</p>
+    <div class="ends"><button type="button" class="plain" id="setup-cancel">Cancel</button><button>Done</button></div>
+  </form>
+</dialog>
 <dialog id="help">
   <h2>Shortcuts</h2>
   <dl>
