@@ -38,13 +38,22 @@ Token usage on Claude Code is critical. Every rule below serves it.
 
 ## The project
 
-**Mojo Studios v2 (rebuild started 2026-12-26):** Matt's own notation editor for writing scores and making parts in any
-key, replacing flat.io. It's a teacher tool first; student features come later. Matt is a music teacher (piano and strings,
-private lessons). The old app (v1) is on branch `claude/tender-feynman-bw0v94` (c8899f3). Use it for ideas only.
+**Mojo Studios is a practice coach (new direction, 2026-12-26).** Matt keeps flat.io for arranging. His problem is students not
+practicing well at home: they need to be told what to do next, as if an experienced teacher were there. Matt is a music
+teacher (piano and strings, private lessons). The old app (v1) is on branch `claude/tender-feynman-bw0v94` (c8899f3): ideas only.
+
+How the coach must work (Matt's rules):
+- The student just plays; the app listens and decides what's next. No preset bars, menus or choices. Every student is different.
+- After a run: one good thing, one thing to fix, then straight into the next step. Leave no gap to wonder what to do, or to quit.
+- Slow is the main rule: students always need to be made to go slower. The app sets the speed; faster is earned.
+- No red/green or marks while they play: too distracting. A soft position marker and rare short reminders only.
+- When unsure what it heard, say nothing rather than mark a right note wrong.
+- Sound is analysed on the device, never saved or sent. Free tools only. No sign-in.
+- Strings first (one note at a time), piano later.
 
 - Look: clean like flat.io. A white score page on a light grey canvas and one slim toolbar. No mascot or clutter.
   Laptop first (mouse and keyboard); iPad second. Matt rejected busy designs: keep it simple.
-- Note input: click on the staff, plus keyboard shortcuts (A-G pitch, 1-7 duration, arrows, rest/dot/tie/accidentals, undo).
+- Score editor (built, on hold; keep it): click on the staff, plus keyboard shortcuts (A-G pitch, 1-7 duration, arrows, rest/dot/tie/accidentals, undo).
 - Saving: in the browser, plus MusicXML export and import. No sign-in yet. Free tools only.
 
 ## How it's built
@@ -53,17 +62,18 @@ private lessons). The old app (v1) is on branch `claude/tender-feynman-bw0v94` (
 - `public/js/main.js` (ES modules) loads **Verovio** (`public/vendor/verovio/`, LGPL, self-hosted) to draw the music.
 - `public/js/score.js` holds the score model; `toMEI()` turns it into MEI for Verovio. Our model is the source of truth.
 - `public/js/edit.js` holds every edit to the model (no DOM); `instruments.js` the instrument list; `setup.js` the Score setup window. Bars always stay full: write through `write()`.
+- `public/js/coach/`: `hear.js` microphone sound -> notes; `follow.js` places notes in the music (stops, repeats, skips);
+  `diagnose.js` picks what matters and the next step; `page.js` the page. Check changes with `node tests/ear.mjs` (made-up violin sounds).
 - Self-host every dependency (fonts, sounds, libraries): no CDNs.
 
 ## Milestones (one push each; stop after each for Matt's OK)
 
-1. ✅ Shell: the editor page showing a sample score.
-2. ✅ Note entry: click on the staff + keyboard shortcuts; bars fill and split automatically; undo, copy/paste.
-3. ✅ Score setup: title, composer, key, time, tempo; add/remove/reorder instruments (key, clef, range, range flags).
-4. Parts in any key (main goal): concert/transposed toggle, single-part view, print/PDF of the score and every part.
-5. Library: save/open/delete in the browser; MusicXML import and export.
-6. Playback with the playing note highlighted.
-Later: chord symbols, dynamics and articulations, lyrics, MIDI input, students and assignments.
+1. ✅ Listening test (`/listen.html`): hears a string player and says what to practice. Matt must judge it on a real instrument.
+2. Coach loop: a spoken 10-minute session that keeps choosing the next step (repeat, slower, fewer notes, move on, back in context).
+3. Load flat.io pieces (MusicXML import) and optional reminders pinned to bars.
+4. Student links; remembers each student's trouble spots on their own device.
+Later: piano (USB/MIDI first, then microphone), recordings of Matt's voice.
+On hold: the score editor (`/`), done up to score setup; parts in any key, print and playback were next.
 
 ## Workflow
 
