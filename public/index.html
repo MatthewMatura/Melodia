@@ -9,14 +9,58 @@
 <body>
 <header class="bar">
   <div class="brand"><span class="mark" aria-hidden="true"></span>Mojo Studios</div>
+  <div class="tools" role="toolbar" aria-label="Note tools">
+    <button type="button" data-do="dur1" title="Whole note (1)" aria-label="Whole note"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="none" stroke-width="1.7"/></svg></button>
+    <button type="button" data-do="dur2" title="Half note (2)" aria-label="Half note"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="none" stroke-width="1.7"/><path d="M11.7 17V3.5"/></svg></button>
+    <button type="button" data-do="dur4" title="Quarter note (3)" aria-label="Quarter note"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="currentColor"/><path d="M11.7 17V3.5"/></svg></button>
+    <button type="button" data-do="dur8" title="Eighth note (4)" aria-label="Eighth note"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="currentColor"/><path d="M11.7 17V3.5"/><path d="M11.7 3.5c.6 2.6 4.6 2.8 4 6.4"/></svg></button>
+    <button type="button" data-do="dur16" title="16th note (5)" aria-label="16th note"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="currentColor"/><path d="M11.7 17V3.5"/><path d="M11.7 3.5c.6 2.6 4.6 2.8 4 6.4"/><path d="M11.7 6.5c.6 2.6 4.6 2.8 4 6.4"/></svg></button>
+    <button type="button" data-do="dur32" title="32nd note (6)" aria-label="32nd note"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="currentColor"/><path d="M11.7 17V3.5"/><path d="M11.7 3.5c.6 2.6 4.6 2.8 4 6.4"/><path d="M11.7 6.5c.6 2.6 4.6 2.8 4 6.4"/><path d="M11.7 9.5c.6 2.6 4.6 2.8 4 6.4"/></svg></button>
+    <button type="button" data-do="dur64" title="64th note (7)" aria-label="64th note"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="currentColor"/><path d="M11.7 17V3.5"/><path d="M11.7 3.5c.6 2.6 4.6 2.8 4 6.4"/><path d="M11.7 6.5c.6 2.6 4.6 2.8 4 6.4"/><path d="M11.7 9.5c.6 2.6 4.6 2.8 4 6.4"/><path d="M11.7 12.5c.6 2.6 4.6 2.8 4 6.4"/></svg></button>
+    <button type="button" data-do="dot" title="Dot (.)" aria-label="Dot"><svg viewBox="0 0 22 24"><ellipse cx="8" cy="18" rx="4" ry="2.9" transform="rotate(-20 8 18)" fill="currentColor"/><path d="M11.7 17V3.5"/><circle cx="17" cy="17.5" r="1.7" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" data-do="rest" title="Rest (R)" aria-label="Rest"><svg viewBox="0 0 22 24"><path d="M8.5 3.5l5 6c-3 2.4-2.6 4 .8 7.5-4.600-1.200-5.800 1-2.800 4" stroke-width="2"/></svg></button>
+    <i></i>
+    <button type="button" data-do="sharp" title="Sharp (#)" aria-label="Sharp"><svg viewBox="0 0 22 24"><path d="M9 5v15M13 4v15M6 10.500l10-2.500M6 16l10-2.500"/></svg></button>
+    <button type="button" data-do="flat" title="Flat (-)" aria-label="Flat"><svg viewBox="0 0 22 24"><path d="M8 3v16c4-2.500 6.500-4.500 6.500-7 0-3-4-2.800-6.500 0"/></svg></button>
+    <button type="button" data-do="natural" title="Natural (N)" aria-label="Natural"><svg viewBox="0 0 22 24"><path d="M8 3v13.500l6-2M14 21V7.500l-6 2"/></svg></button>
+    <button type="button" data-do="tie" title="Tie (T)" aria-label="Tie"><svg viewBox="0 0 22 24"><path d="M3 10c4 6 12 6 16 0-4 4.200-12 4.200-16 0z" fill="currentColor"/></svg></button>
+    <i></i>
+    <button type="button" data-do="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 22 24"><path d="M8 6L4 10l4 4M4 10h9a4.500 4.500 0 010 9h-3"/></svg></button>
+    <button type="button" data-do="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 22 24"><path d="M14 6l4 4-4 4M18 10H9a4.500 4.500 0 000 9h3"/></svg></button>
+    <button type="button" data-do="delete" title="Delete (Backspace)" aria-label="Delete"><svg viewBox="0 0 22 24"><path d="M8 6h11v12H8l-5-6zM11 9.500l5 5M16 9.500l-5 5"/></svg></button>
+    <i></i>
+    <button type="button" data-do="addbar" title="Add a bar" aria-label="Add a bar"><svg viewBox="0 0 22 24"><path d="M4 5v14M18 5v14M11 8.500v7M7.500 12h7"/></svg></button>
+    <button type="button" data-do="delbar" title="Delete the bar" aria-label="Delete the bar"><svg viewBox="0 0 22 24"><path d="M4 5v14M18 5v14M7.500 12h7"/></svg></button>
+    <button type="button" data-do="help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 22 24"><path d="M7.500 9a3.500 3.500 0 115 3.200c-1.200.6-1.500 1.200-1.500 2.500"/><circle cx="11" cy="18.500" r=".8" fill="currentColor"/></svg></button>
+  </div>
   <div class="doc-title" id="doc-title">Untitled score</div>
-  <div class="bar-end"></div>
 </header>
 <main class="canvas">
   <article class="page" id="page">
     <div class="score" id="score"><p class="loading">Loading the score…</p></div>
   </article>
 </main>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="help">
+  <h2>Shortcuts</h2>
+  <dl>
+    <dt>Click the staff</dt><dd>Add a note on a rest</dd>
+    <dt>A–G</dt><dd>Write a note</dd>
+    <dt>R</dt><dd>Write a rest</dd>
+    <dt>1–7</dt><dd>Whole to 64th note</dd>
+    <dt>.</dt><dd>Dot</dd>
+    <dt>↑ ↓</dt><dd>Move by step (Shift: octave)</dd>
+    <dt># &nbsp;- &nbsp;N</dt><dd>Sharp, flat, natural</dd>
+    <dt>T</dt><dd>Tie</dd>
+    <dt>← →</dt><dd>Move (Shift: select more)</dd>
+    <dt>Backspace</dt><dd>Delete</dd>
+    <dt>Ctrl + C, X, V</dt><dd>Copy, cut, paste</dd>
+    <dt>Ctrl + Z</dt><dd>Undo (Shift: redo)</dd>
+    <dt>Ctrl + A</dt><dd>Select the whole part</dd>
+    <dt>Esc</dt><dd>Clear the selection</dd>
+  </dl>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

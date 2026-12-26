@@ -20,8 +20,11 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 ## ▶ Next session: start here
 
 - v2 spec agreed 2026-12-26 (see CLAUDE.md). Milestone 1 ✅: shell + sample score (Ode to Joy, violin + cello) drawn by Verovio 6.5.0.
-- Next: milestone 2 (note entry). Matt OKd milestone 1 on 2026-12-26: go ahead. Plan: keep a cursor (part, bar, index) in our model; map clicks with
-  Verovio's SVG element ids (`n{part}-{bar}-{i}`) and the staff's y position to a pitch; re-render after each edit.
+- Milestone 2 ✅ (2026-12-26, waiting for Matt's OK): note entry. Click a rest's column to write, click a note to select; shortcuts are in the "?" box.
+  `edit.js` = model edits in ticks (128 to a whole note); `main.js` = selection/caret, hit-testing, undo.
+- Not in yet: chords / two notes at once (needed for piano; ask Matt where it goes), two-staff piano parts, saving (milestone 5: a reload loses edits).
+- Next, after Matt's OK: milestone 3 (score setup). `barTicks()` and bar rests already handle other time signatures;
+  changing the time signature needs a re-bar function.
 - Old app (v1): branch `claude/tender-feynman-bw0v94`, commit c8899f3. Git tags can't be pushed from these sessions.
 - v1 lessons: Matt rejected 3 busy visual directions. Simpler is better.
 
@@ -35,3 +38,4 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 - Several tasks in one message: do them as one batch, with one test and one push.
 - Playwright: drive nav with `el.click()` in page.evaluate (the rail and dock both match `[data-nav]`, so page.click waits on the hidden one).
 - Mid-task messages that change scope cost a re-plan. Where possible, send the full list at once.
+- Wrong environment picked: `switch_environment` to "Mojo Studios" fixes it in the same session (Matt approves once). No need to restart.
