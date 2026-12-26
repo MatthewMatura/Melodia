@@ -38,16 +38,31 @@ Token usage on Claude Code is critical. Every rule below serves it.
 
 ## The project
 
-**Rebuilding from scratch (started 2026-12-26).** Matt cleared the repo. The old app (v1) is kept on the branch
-`claude/tender-feynman-bw0v94` (commit c8899f3): look there for ideas or code, but don't copy it back unasked.
-What the new app is, how it's built and the plan are not decided yet: agree a short spec with Matt first, then
-write them here.
+**Mojo Studios v2 (rebuild started 2026-12-26):** Matt's own notation editor for writing scores and making parts in any
+key, replacing flat.io. It's a teacher tool first; student features come later. Matt is a music teacher (piano and strings,
+private lessons). The old app (v1) is on branch `claude/tender-feynman-bw0v94` (c8899f3). Use it for ideas only.
 
-Matt is a music teacher (piano and strings, private lessons, formerly public school). Free tools only: no paid services.
+- Look: clean like flat.io. A white score page on a light grey canvas and one slim toolbar. No mascot or clutter.
+  Laptop first (mouse and keyboard); iPad second. Matt rejected busy designs: keep it simple.
+- Note input: click on the staff, plus keyboard shortcuts (A-G pitch, 1-7 duration, arrows, rest/dot/tie/accidentals, undo).
+- Saving: in the browser, plus MusicXML export and import. No sign-in yet. Free tools only.
 
-## How it's built (for now)
+## How it's built
 
-- `wrangler.jsonc` serves `public/` as a static site. Every push to `main` deploys.
+- Static site, no build step. `wrangler.jsonc` serves `public/`; every push to `main` deploys.
+- `public/js/main.js` (ES modules) loads **Verovio** (`public/vendor/verovio/`, LGPL, self-hosted) to draw the music.
+- `public/js/score.js` holds the score model; `toMEI()` turns it into MEI for Verovio. Our model is the source of truth.
+- Self-host every dependency (fonts, sounds, libraries): no CDNs.
+
+## Milestones (one push each; stop after each for Matt's OK)
+
+1. ✅ Shell: the editor page showing a sample score.
+2. Note entry: click on the staff + keyboard shortcuts; bars fill and split automatically; undo, copy/paste.
+3. Score setup: title, composer, key, time, tempo; add/remove/reorder instruments (key, clef, range, range flags).
+4. Parts in any key (main goal): concert/transposed toggle, single-part view, print/PDF of the score and every part.
+5. Library: save/open/delete in the browser; MusicXML import and export.
+6. Playback with the playing note highlighted.
+Later: chord symbols, dynamics and articulations, lyrics, MIDI input, students and assignments.
 
 ## Workflow
 
