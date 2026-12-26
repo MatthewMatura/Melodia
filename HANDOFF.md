@@ -20,7 +20,7 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 ## ▶ Next session: start here
 
 - v2 spec agreed 2026-12-26 (see CLAUDE.md). Milestone 1 ✅: shell + sample score (Ode to Joy, violin + cello) drawn by Verovio 6.5.0.
-- Next: milestone 2 (note entry), once Matt OKs milestone 1. Plan: keep a cursor (part, bar, index) in our model; map clicks with
+- Next: milestone 2 (note entry). Matt OKd milestone 1 on 2026-12-26: go ahead. Plan: keep a cursor (part, bar, index) in our model; map clicks with
   Verovio's SVG element ids (`n{part}-{bar}-{i}`) and the staff's y position to a pitch; re-render after each edit.
 - Old app (v1): branch `claude/tender-feynman-bw0v94`, commit c8899f3. Git tags can't be pushed from these sessions.
 - v1 lessons: Matt rejected 3 busy visual directions. Simpler is better.
