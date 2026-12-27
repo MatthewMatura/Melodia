@@ -8,8 +8,8 @@ const FLATS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B�
 const name = p => p.replace(/\d/, '').replace('##', ' double sharp').replace('#', '♯').replace(/(?<=.)bb/, ' double flat').replace(/(?<=.)b/, '♭');
 const heardName = (m, flats) => (flats ? FLATS : SHARPS)[((Math.round(m) % 12) + 12) % 12];
 
-// bpm = the metronome they played with, if any
-export function diagnose(music, heard, bpm = 0) {
+// bpm = the metronome they played with, if any. fixedPitch = piano: the player can't be out of tune
+export function diagnose(music, heard, bpm = 0, fixedPitch = false) {
   const f = follow(music, heard);
   if (!f || heard.length < 3) return { kind: 'silent', say: 'I couldn’t hear you. Move closer to the microphone and play it again.', troubles: [] };
   const hits = f.path.map((p, i) => ({ ...p, i, ...heard[i] })).filter(h => h.at != null);
@@ -26,7 +26,7 @@ export function diagnose(music, heard, bpm = 0) {
   const flats = music.some(n => /^.b/.test(n.p));
   const wrong = hits.filter(h => Math.abs(h.off - tuning) >= 0.6 && h.end - h.start > 0.1);
   for (const h of wrong) add(h.at, 'wrong', 3, { heard: heardName(music[h.at].midi + h.off - tuning, flats) });
-  for (const h of hits) {
+  if (!fixedPitch) for (const h of hits) {
     const c = Math.round((h.off - tuning) * 100);
     if (Math.abs(c) >= 28 && Math.abs(c) < 60 && h.end - h.start > 0.2) add(h.at, c > 0 ? 'sharp' : 'flat', 1 + Math.abs(c) / 60, { cents: c });
   }
@@ -103,7 +103,7 @@ export function diagnose(music, heard, bpm = 0) {
 
   if (!top || score(top) < 1.5) {
     return { ...out, kind: 'clean', from: 0, to: music.length - 1,
-      next: Math.abs(out.tuning) > 30 ? `Your strings are a little ${out.tuning > 0 ? 'high' : 'low'}. Tune up, then play it once more.` : 'That was clean. Again from the top, just a little faster.' };
+      next: !fixedPitch && Math.abs(out.tuning) > 30 ? `Your strings are a little ${out.tuning > 0 ? 'high' : 'low'}. Tune up, then play it once more.` : 'That was clean. Again from the top, just a little faster.' };
   }
   // The clearest thing to say at that spot
   const t = top.find(x => x.kind === 'fixed') || [...top].sort((a, b) => b.weight - a.weight)[0];

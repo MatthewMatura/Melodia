@@ -17,7 +17,9 @@ function lowpass(rate, hz = 1500) {
 }
 
 export class Hearing {
-  constructor(sampleRate) {
+  // struck = piano: every note starts with a jump in level and then dies away
+  constructor(sampleRate, struck = false) {
+    this.struck = struck;
     this.step = Math.max(1, Math.round(sampleRate / 24000)); // work at about 24 kHz
     this.rate = sampleRate / this.step;
     this.maxLag = Math.ceil(this.rate / LOW);
@@ -105,6 +107,18 @@ export class Hearing {
       return;
     }
     c.away = [];
+    if (this.struck) {
+      const low = Math.min(...c.recent);
+      c.recent.push(level);
+      if (c.recent.length > 6) c.recent.shift();
+      if (t - c.start > 0.12 && level > low * 1.35) {
+        this.finish(t - 0.02);
+        this.cur = this.fresh(t - 0.02, level, m);
+        return;
+      }
+      c.m.push(m); c.end = t; c.level = Math.max(c.level, level);
+      return;
+    }
     // The same pitch played again: the sound dips, then comes back
     c.recent.push(level);
     if (c.recent.length > 6) c.recent.shift();

@@ -49,7 +49,7 @@ How the coach must work (Matt's rules):
 - No red/green or marks while they play: too distracting. A soft position marker and rare short reminders only.
 - When unsure what it heard, say nothing rather than mark a right note wrong.
 - Sound is analysed on the device, never saved or sent. Free tools only. No sign-in.
-- Strings first (one note at a time), piano later.
+- One note at a time for now: strings and piano. Matt tests on a **piano**. Chords and two hands later.
 
 - Look: clean like flat.io. A white score page on a light grey canvas and one slim toolbar. No mascot or clutter.
   Laptop first (mouse and keyboard); iPad second. Matt rejected busy designs: keep it simple.
@@ -63,7 +63,7 @@ How the coach must work (Matt's rules):
 - `public/js/score.js` holds the score model; `toMEI()` turns it into MEI for Verovio. Our model is the source of truth.
 - `public/js/edit.js` holds every edit to the model (no DOM); `instruments.js` the instrument list; `setup.js` the Score setup window. Bars always stay full: write through `write()`.
 - `public/js/coach/`: `hear.js` microphone sound -> notes; `follow.js` places notes in the music (stops, repeats, skips);
-  `diagnose.js` picks what matters and the next step; `metronome.js` the click (4500 Hz; `hear.js` filters it out); `page.js` the page. Check changes with `node tests/ear.mjs` (made-up violin sounds).
+  `diagnose.js` picks what matters and the next step; `metronome.js` the click (4500 Hz; `hear.js` filters it out); `page.js` the page. Check changes with `node tests/ear.mjs` (made-up violin sounds) and `node tests/piano.mjs`.
 - Self-host every dependency (fonts, sounds, libraries): no CDNs.
 
 ## Milestones (one push each; stop after each for Matt's OK)
@@ -72,7 +72,7 @@ How the coach must work (Matt's rules):
 2. Coach loop: a spoken 10-minute session that keeps choosing the next step (repeat, slower, fewer notes, move on, back in context).
 3. Load flat.io pieces (MusicXML import) and optional reminders pinned to bars.
 4. Student links; remembers each student's trouble spots on their own device.
-Later: piano (USB/MIDI first, then microphone), recordings of Matt's voice.
+Later: piano chords and two hands (USB/MIDI first, then microphone), recordings of Matt's voice.
 On hold: the score editor (`/`), done up to score setup; parts in any key, print and playback were next.
 
 ## Workflow

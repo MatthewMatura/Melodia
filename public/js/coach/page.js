@@ -17,12 +17,12 @@ const COUNT_BARS = 2;
 let bpm = 60;
 let tk, score, music, width, session = null, focus = null, result = null;
 
-// Ode to Joy on the D string: first position on all three instruments
+// Ode to Joy on the D string: first position on the strings, right hand on the piano
 function load() {
   const inst = $('inst').value, s = sampleScore();
   const shift = inst === 'Cello' ? [-14, -24] : [-7, -12];
   const measures = s.parts[0].measures.map(m => m.map(ev => ({ ...ev, p: ev.p && transpose(ev.p, shift) })));
-  score = { ...s, tempo: bpm, parts: [{ ...newParts(inst)[0], measures }] };
+  score = { ...s, tempo: bpm, parts: [{ ...newParts(inst)[0], grand: false, measures }] };
   music = partNotes(score);
   focus = null;
   draw();
@@ -49,6 +49,7 @@ function mark(j) {
   Object.assign(here.style, { left: h.left - o.left - 5 + 'px', width: h.width + 10 + 'px', top: top + 'px', height: tall + 'px' });
 }
 
+const isPiano = () => $('inst').value === 'Piano';
 function setBpm(v) {
   bpm = Math.min(160, Math.max(30, Math.round(v) || bpm));
   $('bpm').value = bpm;
@@ -94,7 +95,7 @@ async function start() {
   show('Play it for me from the top.', 'Two bars of clicks, then you play.');
   await speak('Play it for me from the top. Two bars of clicks, then you play.');
 
-  const hearing = new Hearing(ctx.sampleRate), src = ctx.createMediaStreamSource(stream), tap = new AudioWorkletNode(ctx, 'tap');
+  const hearing = new Hearing(ctx.sampleRate, isPiano()), src = ctx.createMediaStreamSource(stream), tap = new AudioWorkletNode(ctx, 'tap');
   const s = session = { ctx, stream, hearing, count: 0, shift: null };
   const perBar = score.time[0], countIn = COUNT_BARS * perBar;
   s.click = metronome(ctx, bpm, perBar, i => {
@@ -148,7 +149,7 @@ function finish() {
   s.stream.getTracks().forEach(t => t.stop());
   s.ctx.close();
   const heard = s.hearing.all();
-  result = diagnose(music, heard, bpm);
+  result = diagnose(music, heard, bpm, isPiano());
   const first = result.say || [result.praise, result.what].filter(Boolean).join(' ');
   show(first, result.next || '');
   focus = result.from != null && result.kind !== 'clean' ? result : null;
