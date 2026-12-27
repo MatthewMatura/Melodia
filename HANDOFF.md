@@ -26,7 +26,8 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 - 2026-12-27: metronome picker (30-160, starts at 60) and a two-bar count-off added; the click keeps going while they play. The coach says so if they
   play faster or slower than it. If a real speaker's click confuses the listening, lower the click volume or the filter in `hear.js`.
 - Piano option added (one note at a time): `Hearing(rate, struck)` finds notes by their attack, and `diagnose(..., fixedPitch)` skips tuning comments.
-- **Do first (Matt, 2026-12-27): piano pedal.** `hear.js` reads one pitch at a time, so notes ringing under the pedal confuse it. Proposed plan (get Matt's yes):
+- **Do first (Matt, 2026-12-27): piano pedal.** `hear.js` reads one pitch at a time, so ringing notes may confuse it. But made-up piano with
+  notes ringing 1-3 s still got 23 of 25 right, so ask Matt for a real pedal report before rebuilding anything (step 1 may not be needed). Proposed plan (get Matt's yes):
   1. Hear through the pedal: at each hammer strike, compare the spectrum just after with just before and find the pitch of what is *new*.
      Test by running `tests/piano.mjs` with `hold` at 1-3 s. The same method is the way to chords later.
   2. Coach the pedal: pedal marks in the score; notice old notes still ringing after a pedal change (blurry) or a dry gap where it should connect;
