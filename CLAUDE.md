@@ -49,6 +49,7 @@ How the coach must work (Matt's rules):
 - No red/green or marks while they play: too distracting. A soft position marker and rare short reminders only.
 - When unsure what it heard, say nothing rather than mark a right note wrong.
 - Sound is analysed on the device, never saved or sent. Free tools only. No sign-in.
+- Pedal is an integral part of piano playing: the app must hear through it, and later coach it, as teachers do.
 - One note at a time for now: strings and piano. Matt tests on a **piano**. Chords and two hands later.
 
 - Look: clean like flat.io. A white score page on a light grey canvas and one slim toolbar. No mascot or clutter.
