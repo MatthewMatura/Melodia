@@ -7,11 +7,14 @@ import { newParts } from '../instruments.js';
 import { Hearing } from './hear.js';
 import { partNotes, follow } from './follow.js';
 import { diagnose, describe } from './diagnose.js';
+import { metronome } from './metronome.js';
 
 const $ = id => document.getElementById(id);
 const el = $('score');
 const SCALE = 46;
 const QUIET = 3.5;   // seconds of silence that mean "finished"
+const COUNT_BARS = 2;
+let bpm = 60;
 let tk, score, music, width, session = null, focus = null, result = null;
 
 // Ode to Joy on the D string: first position on all three instruments
@@ -19,7 +22,7 @@ function load() {
   const inst = $('inst').value, s = sampleScore();
   const shift = inst === 'Cello' ? [-14, -24] : [-7, -12];
   const measures = s.parts[0].measures.map(m => m.map(ev => ({ ...ev, p: ev.p && transpose(ev.p, shift) })));
-  score = { ...s, parts: [{ ...newParts(inst)[0], measures }] };
+  score = { ...s, tempo: bpm, parts: [{ ...newParts(inst)[0], measures }] };
   music = partNotes(score);
   focus = null;
   draw();
@@ -46,7 +49,14 @@ function mark(j) {
   Object.assign(here.style, { left: h.left - o.left - 5 + 'px', width: h.width + 10 + 'px', top: top + 'px', height: tall + 'px' });
 }
 
-function show(say, next = '') { $('say').textContent = say; $('next').textContent = next; }
+function setBpm(v) {
+  bpm = Math.min(160, Math.max(30, Math.round(v) || bpm));
+  $('bpm').value = bpm;
+  score.tempo = bpm;
+  draw();
+}
+
+function show(say, next = '') { $('say').classList.remove('count'); $('say').textContent = say; $('next').textContent = next; }
 // Speak, and wait until it is finished so the microphone doesn't hear it
 function speak(text) {
   return new Promise(done => {
@@ -63,6 +73,7 @@ function speak(text) {
 async function start() {
   const go = $('go');
   go.disabled = true;
+  $('tempo').hidden = true;
   $('inst').disabled = true;
   $('teacher').hidden = true;
   let stream, ctx;
@@ -80,15 +91,25 @@ async function start() {
     return idle('Start');
   }
   if (focus) { focus = null; draw(); }
-  show('Play it for me from the top.', 'Just play. I’m listening.');
-  await speak('Play it for me from the top.');
+  show('Play it for me from the top.', 'Two bars of clicks, then you play.');
+  await speak('Play it for me from the top. Two bars of clicks, then you play.');
 
   const hearing = new Hearing(ctx.sampleRate), src = ctx.createMediaStreamSource(stream), tap = new AudioWorkletNode(ctx, 'tap');
-  const s = session = { ctx, stream, hearing, count: 0, shift: null, at: null };
+  const s = session = { ctx, stream, hearing, count: 0, shift: null };
+  const perBar = score.time[0], countIn = COUNT_BARS * perBar;
+  s.click = metronome(ctx, bpm, perBar, i => {
+    if (session !== s) return;
+    if (i < countIn) {
+      show(String(i % perBar + 1), i < countIn - perBar ? 'Get ready…' : 'Next bar, you play');
+      $('say').classList.add('count');
+    } else if (i === countIn) show('Play', 'Stay with the click. I’m listening.');
+  });
+  // Listen from just before their first beat; anything played during the count-off is ignored
+  const from = s.click.start + (countIn - 0.5) * s.click.beat;
   let loud = 0;
   tap.port.onmessage = e => {
     if (session !== s) return;
-    hearing.push(e.data);
+    if (ctx.currentTime > from) hearing.push(e.data);
     let m = 0;
     for (const v of e.data) m = Math.max(m, Math.abs(v));
     loud = Math.max(m, loud * 0.9);
@@ -116,16 +137,18 @@ function idle(label) {
   const go = $('go');
   go.textContent = label; go.className = ''; go.disabled = false;
   $('inst').disabled = false;
+  $('tempo').hidden = false;
   $('level').hidden = true;
 }
 function finish() {
   const s = session;
   session = null;
   clearInterval(s.timer);
+  s.click.stop();
   s.stream.getTracks().forEach(t => t.stop());
   s.ctx.close();
   const heard = s.hearing.all();
-  result = diagnose(music, heard);
+  result = diagnose(music, heard, bpm);
   const first = result.say || [result.praise, result.what].filter(Boolean).join(' ');
   show(first, result.next || '');
   focus = result.from != null && result.kind !== 'clean' ? result : null;
@@ -136,7 +159,7 @@ function finish() {
 }
 function report(heard) {
   const lines = result.troubles.map(t => describe(t, music));
-  const facts = result.bpm ? `Speed: about ${result.bpm}. Tuning: ${result.tuning > 0 ? '+' : ''}${result.tuning} cents overall. Notes heard: ${heard.length} (the music has ${music.length}).`
+  const facts = result.bpm ? `Speed: about ${result.bpm} (metronome ${bpm}). Tuning: ${result.tuning > 0 ? '+' : ''}${result.tuning} cents overall. Notes heard: ${heard.length} (the music has ${music.length}).`
     : `Notes heard: ${heard.length} (the music has ${music.length}).`;
   const box = $('detail');
   box.replaceChildren();
@@ -150,6 +173,9 @@ function report(heard) {
 }
 
 $('go').addEventListener('click', () => (session ? finish() : start()));
+$('slower').addEventListener('click', () => setBpm(bpm - 5));
+$('faster').addEventListener('click', () => setBpm(bpm + 5));
+$('bpm').addEventListener('change', () => setBpm(+$('bpm').value));
 $('inst').addEventListener('change', load);
 $('copy').addEventListener('click', async () => {
   await navigator.clipboard.writeText($('teacher').report);
@@ -161,7 +187,7 @@ $('copy').addEventListener('click', async () => {
   try {
     tk = new VerovioToolkit(await createVerovioModule());
     load();
-    show('Pick your instrument, then press Start.', 'I’ll listen to you play and tell you what to do next.');
+    show('Pick your instrument and speed, then press Start.', 'I’ll listen to you play and tell you what to do next.');
     $('go').disabled = false;
     let t;
     new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { if (el.clientWidth !== width) draw(); }, 120); }).observe(el);

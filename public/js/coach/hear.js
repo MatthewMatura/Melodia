@@ -4,6 +4,18 @@ const HOP = 0.01;            // seconds between pitch readings
 const LOW = 60, HIGH = 2000; // Hz
 const median = a => [...a].sort((x, y) => x - y)[a.length >> 1];
 
+// Low-pass filter that takes the metronome click (4500 Hz) out of the microphone sound
+function lowpass(rate, hz = 1500) {
+  const w = 2 * Math.PI * hz / rate, k = Math.sin(w) / Math.SQRT2, c = Math.cos(w), a0 = 1 + k;
+  const b = (1 - c) / 2 / a0, a1 = -2 * c / a0, a2 = (1 - k) / a0;
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  return x => {
+    const y = b * (x + 2 * x1 + x2) - a1 * y1 - a2 * y2;
+    x2 = x1; x1 = x; y2 = y1; y1 = y;
+    return y;
+  };
+}
+
 export class Hearing {
   constructor(sampleRate) {
     this.step = Math.max(1, Math.round(sampleRate / 24000)); // work at about 24 kHz
@@ -14,6 +26,7 @@ export class Hearing {
     this.size = this.win + this.maxLag + 1;
     this.hop = Math.round(this.rate * HOP);
     this.buf = new Float32Array(0);
+    this.lp1 = lowpass(sampleRate); this.lp2 = lowpass(sampleRate);
     this.acc = 0; this.accN = 0;
     this.pos = 0;        // time of buf[0], in samples
     this.floor = 0.01;   // room noise
@@ -28,7 +41,7 @@ export class Hearing {
     out.set(this.buf);
     let n = this.buf.length;
     for (const x of block) {
-      this.acc += x;
+      this.acc += this.lp2(this.lp1(x));
       if (++this.accN === this.step) { out[n++] = this.acc / this.step; this.acc = 0; this.accN = 0; }
     }
     let at = 0;

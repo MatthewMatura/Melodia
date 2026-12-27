@@ -63,7 +63,7 @@ How the coach must work (Matt's rules):
 - `public/js/score.js` holds the score model; `toMEI()` turns it into MEI for Verovio. Our model is the source of truth.
 - `public/js/edit.js` holds every edit to the model (no DOM); `instruments.js` the instrument list; `setup.js` the Score setup window. Bars always stay full: write through `write()`.
 - `public/js/coach/`: `hear.js` microphone sound -> notes; `follow.js` places notes in the music (stops, repeats, skips);
-  `diagnose.js` picks what matters and the next step; `page.js` the page. Check changes with `node tests/ear.mjs` (made-up violin sounds).
+  `diagnose.js` picks what matters and the next step; `metronome.js` the click (4500 Hz; `hear.js` filters it out); `page.js` the page. Check changes with `node tests/ear.mjs` (made-up violin sounds).
 - Self-host every dependency (fonts, sounds, libraries): no CDNs.
 
 ## Milestones (one push each; stop after each for Matt's OK)

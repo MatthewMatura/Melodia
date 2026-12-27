@@ -19,6 +19,12 @@
   <section class="coach" aria-live="polite">
     <p class="say" id="say">Loading…</p>
     <p class="next" id="next"></p>
+    <div class="tempo" id="tempo" role="group" aria-label="Metronome">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2.5h6L16 17.5H4zM5 13h10M10 13l5-8"/></svg>
+      <button type="button" id="slower" aria-label="Slower" title="Slower">−</button>
+      <input id="bpm" type="number" inputmode="numeric" min="30" max="160" value="60" aria-label="Beats per minute">
+      <button type="button" id="faster" aria-label="Faster" title="Faster">+</button>
+    </div>
     <button type="button" id="go" disabled>Start</button>
     <div class="level" id="level" hidden><span></span></div>
   </section>

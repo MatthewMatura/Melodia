@@ -23,6 +23,8 @@ Start prompt for a new session: **"Read CLAUDE.md, then HANDOFF.md."**
 - Coach milestone 1 is live at `/listen.html`, **waiting for Matt to try it on a real instrument**. So far only tested on made-up sounds.
   If it mishears: ask Matt to press "Copy this report" and paste it. It lists every heard note (start, length, pitch), enough to tune
   `hear.js` (thresholds in `track`) or the weights in `diagnose.js`. Add each real mistake to `tests/ear.mjs` as a case.
+- 2026-12-27: metronome picker (30-160, starts at 60) and a two-bar count-off added; the click keeps going while they play. The coach says so if they
+  play faster or slower than it. If a real speaker's click confuses the listening, lower the click volume or the filter in `hear.js`.
 - Next, once Matt trusts it: milestone 2 (coach loop). `diagnose()` already returns `kind`, `from`, `to` for the next step;
   the loop needs to follow a part of the piece, a count-in, tempo steps and a speaking queue.
 - Editor on hold: model holds concert pitch, except octave instruments keep their written octave (`concertShift`, `transpose`).
